@@ -7,6 +7,7 @@ const activeProps = { className: "text-sm font-medium text-foreground" };
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
 
   return (
     <nav className="sticky top-0 z-50 border-b border-hairline bg-background/80 backdrop-blur-md">
