@@ -1,7 +1,6 @@
 import posImage from "@/assets/product-pos.jpg";
 import schoolImage from "@/assets/product-school.jpg";
 import pharmacyImage from "@/assets/product-pharmacy.jpg";
-import enterpriseImage from "@/assets/product-enterprise.jpg";
 
 export type Product = {
   slug: string;
