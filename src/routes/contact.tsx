@@ -41,7 +41,7 @@ function Contact() {
     <>
       <section className="border-b border-hairline py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">Contact</h2>
+          <p className="font-display text-sm font-medium uppercase tracking-widest text-primary">Contact</p>
           <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Tell us about your project.
           </h1>
