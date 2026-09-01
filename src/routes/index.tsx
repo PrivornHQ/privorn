@@ -6,13 +6,13 @@ import { services } from "@/lib/services";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Privorn Technologies — Technology Built for Growth" },
+      { title: "Privorn — Technology Built for Growth" },
       {
         name: "description",
         content:
-          "Privorn Technologies builds software products, custom development, websites, AI solutions and business automation for organizations that want to operate smarter.",
+          "Privorn builds software products, custom development, websites, AI solutions and business automation for organizations that want to operate smarter.",
       },
-      { property: "og:title", content: "Privorn Technologies — Technology Built for Growth" },
+      { property: "og:title", content: "Privorn — Technology Built for Growth" },
       {
         property: "og:description",
         content: "Software products, custom development, AI solutions and automation for growing businesses.",
@@ -33,13 +33,13 @@ function Home() {
             <div className="max-w-[56ch] lg:max-w-[42ch]">
               <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground ring-1 ring-border">
                 <span className="size-1.5 rounded-full bg-primary" />
-                PRIVORN · Software &amp; Solutions
+                Privorn · Software &amp; Solutions
               </span>
               <h1 className="mt-7 text-balance font-display text-5xl font-semibold leading-[1.05] tracking-tight text-foreground lg:text-7xl">
                 Technology Built for Growth.
               </h1>
               <p className="mt-6 text-pretty text-lg leading-relaxed text-muted-foreground">
-                Privorn Technologies builds powerful software, intelligent automation, websites, AI solutions, and custom digital systems
+                Privorn builds powerful software, intelligent automation, websites, AI solutions, and custom digital systems
                 that help businesses operate smarter and grow.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
@@ -88,7 +88,7 @@ function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[56ch] lg:max-w-[48ch]">
-              <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">About Privorn Technologies</h2>
+              <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">About Privorn</h2>
               <p className="mt-6 text-pretty text-2xl leading-snug text-foreground">
                 We develop our own innovative software products while engineering custom solutions tailored to how each
                 business and organization actually operates.
@@ -150,7 +150,7 @@ function Home() {
           </h2>
           <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-lg text-muted-foreground">
             Whether you need custom software, a professional website, an AI chatbot, business automation, or a complete
-            technology solution, Privorn Technologies is ready to help.
+            technology solution, Privorn is ready to help.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link

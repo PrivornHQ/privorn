@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <span className="font-display text-xl font-semibold tracking-tight text-foreground">PRIVORN</span>
+            <span className="font-display text-xl font-semibold tracking-tight text-foreground">Privorn</span>
             <p className="mt-6 max-w-[35ch] text-sm text-muted-foreground">
               An established technology firm developing proprietary software products and custom digital solutions for the
               modern enterprise.
@@ -59,7 +59,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-20 flex flex-col justify-between border-t border-hairline pt-8 md:flex-row">
-          <p className="text-xs text-muted-foreground">© 2026 Privorn Technologies. All rights reserved.</p>
+          <p className="text-xs text-muted-foreground">© 2026 Privorn Technology Solutions. All rights reserved.</p>
           <div className="mt-4 flex gap-6 md:mt-0">
             <a href="#" className="text-xs text-muted-foreground transition-colors hover:text-primary">
               Twitter

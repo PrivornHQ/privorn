@@ -9,15 +9,15 @@ export const Route = createFileRoute("/products/$slug")({
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Product not found — Privorn Technologies" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Product not found — Privorn" }, { name: "robots", content: "noindex" }] };
     }
     const { product } = loaderData;
     const url = `https://privorn.lovable.app/products/${params.slug}`;
     return {
       meta: [
-        { title: `${product.name} — Privorn Technologies` },
+        { title: `${product.name} — Privorn` },
         { name: "description", content: product.short },
-        { property: "og:title", content: `${product.name} — Privorn Technologies` },
+        { property: "og:title", content: `${product.name} — Privorn` },
         { property: "og:description", content: product.short },
         { property: "og:type", content: "product" },
         { property: "og:url", content: url },
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/products/$slug")({
             name: product.name,
             description: product.short,
             url,
-            brand: { "@type": "Brand", name: "Privorn Technologies" },
+            brand: { "@type": "Brand", name: "Privorn" },
           }),
         },
       ],

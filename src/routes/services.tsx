@@ -4,13 +4,13 @@ import { services } from "@/lib/services";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Custom Software, AI & Automation | Privorn Technologies" },
+      { title: "Services — Custom Software, AI & Automation | Privorn" },
       {
         name: "description",
         content:
           "Custom software development, websites and web applications, AI and chatbots, business automation, system integration and technology consulting.",
       },
-      { property: "og:title", content: "Privorn Technologies Services" },
+      { property: "og:title", content: "Privorn Services" },
       {
         property: "og:description",
         content: "Software, web, AI, automation, integration and consulting delivered by one accountable team.",
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/services")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "Privorn Technologies Services",
+          name: "Privorn Services",
           itemListElement: services.map((service, index) => ({
             "@type": "ListItem",
             position: index + 1,
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/services")({
               "@type": "Service",
               name: service.title,
               description: service.short,
-              provider: { "@type": "Organization", name: "Privorn Technologies" },
+              provider: { "@type": "Organization", name: "Privorn" },
               url: "https://privorn.lovable.app/services",
             },
           })),

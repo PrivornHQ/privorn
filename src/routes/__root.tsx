@@ -80,13 +80,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Privorn Technologies — Technology Built for Growth" },
+      { title: "Privorn — Technology Built for Growth" },
       {
         name: "description",
-        content: "Privorn Technologies builds software products, custom systems, websites, AI solutions and business automation.",
+        content: "Privorn builds software products, custom systems, websites, AI solutions and business automation.",
       },
-      { name: "author", content: "Privorn Technologies" },
-      { property: "og:title", content: "Privorn Technologies — Technology Built for Growth" },
+      { name: "author", content: "Privorn" },
+      { property: "og:title", content: "Privorn — Technology Built for Growth" },
       {
         property: "og:description",
         content: "Software products, custom development, AI solutions and automation for growing businesses.",

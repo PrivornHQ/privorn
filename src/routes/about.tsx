@@ -3,13 +3,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Privorn Technologies — Software Products & Custom Solutions" },
+      { title: "About Privorn — Software Products & Custom Solutions" },
       {
         name: "description",
         content:
-          "Privorn Technologies is a technology company building its own software products and custom digital solutions for businesses and organizations.",
+          "Privorn is a technology company building its own software products and custom digital solutions for businesses and organizations.",
       },
-      { property: "og:title", content: "About Privorn Technologies" },
+      { property: "og:title", content: "About Privorn" },
       {
         property: "og:description",
         content: "Who we are, our mission, our vision and how we build technology that lasts.",
@@ -46,12 +46,12 @@ function About() {
     <>
       <section className="border-b border-hairline py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <p className="font-display text-sm font-medium uppercase tracking-widest text-primary">About Privorn Technologies</p>
+          <p className="font-display text-sm font-medium uppercase tracking-widest text-primary">About Privorn</p>
           <h1 className="mt-6 max-w-[22ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Who we are.
           </h1>
           <p className="mt-6 max-w-[60ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-            Privorn Technologies is a technology company that develops its own software products and delivers custom digital solutions for
+            Privorn is a technology company that develops its own software products and delivers custom digital solutions for
             businesses and organizations. We combine product thinking with engineering rigor, building systems that stay
             reliable as our clients scale.
           </p>
@@ -71,7 +71,7 @@ function About() {
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-medium text-foreground">Why businesses choose Privorn Technologies</h2>
+          <h2 className="font-display text-3xl font-medium text-foreground">Why businesses choose Privorn</h2>
           <div className="mt-12 grid gap-10 sm:grid-cols-2">
             {reasons.map((r) => (
               <div key={r.title}>
