@@ -48,20 +48,20 @@
   --primary: oklch(0.74 0.145 168);
   --primary-foreground: oklch(0.18 0.026 259);
 
-  --secondary: oklch(0.24 0.006 285.9);
+  --secondary: oklch(0.26 0.026 259);
   --secondary-foreground: oklch(0.985 0 0);
-  /* #71717a */
-  --muted: oklch(0.24 0.006 285.9);
-  --muted-foreground: oklch(0.552 0.014 285.9);
-  --accent: oklch(0.78 0.13 182);
-  --accent-foreground: oklch(0.145 0.004 285.9);
+  --muted: oklch(0.26 0.026 259);
+  --muted-foreground: oklch(0.68 0.018 255);
+  --accent: oklch(0.74 0.145 168);
+  --accent-foreground: oklch(0.18 0.026 259);
   --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 8%);
-  --hairline: oklch(1 0 0 / 5%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.78 0.13 182);
+  --border: oklch(1 0 0 / 10%);
+  --hairline: oklch(1 0 0 / 6%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.74 0.145 168);
 }
+
 
 @layer base {
   * {
@@ -99,3 +99,20 @@
     padding-inline: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
   }
 }
+
+@utility grid-field {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 3.5%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 3.5%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%);
+}
+
+@utility glow-field {
+  background: radial-gradient(
+    ellipse 60% 55% at 75% 15%,
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    transparent 70%
+  );
+}
+
