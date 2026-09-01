@@ -4,13 +4,13 @@ import { products } from "@/lib/products";
 export const Route = createFileRoute("/products/")({
   head: () => ({
     meta: [
-      { title: "Products — Privorn Software Suite" },
+      { title: "Products — Privorn Technologies Software Suite" },
       {
         name: "description",
         content:
-          "Explore Privorn's software products: PrivoPOS, PrivoSchool and PrivoPharm.",
+          "Explore Privorn Technologies' software products: PrivoPOS, PrivoSchool and PrivoPharm.",
       },
-      { property: "og:title", content: "Privorn Products" },
+      { property: "og:title", content: "Privorn Technologies Products" },
       { property: "og:description", content: "Software products built in-house and proven in production." },
     ],
   }),
