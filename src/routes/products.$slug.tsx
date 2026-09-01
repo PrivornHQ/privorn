@@ -29,10 +29,15 @@ function ProductPage() {
 
   return (
     <>
-      <section className="border-b border-hairline py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+      <section className="relative overflow-hidden border-b border-hairline py-20 lg:py-28">
+        <div className="pointer-events-none absolute inset-0 grid-field" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <div>
-            <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">Privorn Product</h2>
+            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-primary ring-1 ring-primary/30">
+              <span className="size-1.5 rounded-full bg-primary" />
+              {product.status}
+            </span>
+
             <h1 className="mt-6 text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
               {product.name}
             </h1>
