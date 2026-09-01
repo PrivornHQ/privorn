@@ -1,0 +1,62 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { products } from "@/lib/products";
+
+export const Route = createFileRoute("/products/")({
+  head: () => ({
+    meta: [
+      { title: "Products — Privorn Software Suite" },
+      {
+        name: "description",
+        content:
+          "Explore Privorn's software products: Privorn POS, School Management System, Pharmacy Management System and Enterprise Hub.",
+      },
+      { property: "og:title", content: "Privorn Products" },
+      { property: "og:description", content: "Software products built in-house and proven in production." },
+    ],
+  }),
+  component: ProductsIndex,
+});
+
+function ProductsIndex() {
+  return (
+    <>
+      <section className="border-b border-hairline py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">Our Products</h2>
+          <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
+            Built in-house, proven in the field.
+          </h1>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+          {products.map((product) => (
+            <article
+              key={product.slug}
+              className="rounded-lg bg-surface p-6 ring-1 ring-hairline transition-colors hover:ring-primary/40"
+            >
+              <img
+                src={product.image}
+                alt={`${product.name} interface preview`}
+                loading="lazy"
+                width={800}
+                height={512}
+                className="mb-6 aspect-[16/10] w-full rounded-md object-cover"
+              />
+              <h2 className="text-lg font-medium text-foreground">{product.name}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{product.short}</p>
+              <Link
+                to="/products/$slug"
+                params={{ slug: product.slug }}
+                className="mt-6 inline-block text-xs font-semibold uppercase tracking-widest text-primary transition-colors hover:text-foreground"
+              >
+                Explore
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

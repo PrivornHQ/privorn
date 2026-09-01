@@ -1,0 +1,70 @@
+import { Link } from "@tanstack/react-router";
+import { useRef } from "react";
+import { products } from "@/lib/products";
+
+export function ProductRail() {
+  const railRef = useRef<HTMLDivElement>(null);
+
+  const scrollBy = (dir: 1 | -1) => {
+    const el = railRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: "smooth" });
+  };
+
+  return (
+    <section className="overflow-hidden py-24">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mb-12 flex items-center justify-between gap-6">
+          <h2 className="font-display text-3xl font-medium text-foreground">Our Products</h2>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              aria-label="Previous products"
+              onClick={() => scrollBy(-1)}
+              className="flex size-10 items-center justify-center rounded-full text-muted-foreground ring-1 ring-border transition-colors hover:text-foreground hover:ring-input"
+            >
+              &larr;
+            </button>
+            <button
+              type="button"
+              aria-label="Next products"
+              onClick={() => scrollBy(1)}
+              className="flex size-10 items-center justify-center rounded-full text-muted-foreground ring-1 ring-border transition-colors hover:text-foreground hover:ring-input"
+            >
+              &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative">
+        <div ref={railRef} className="no-scrollbar rail-gutter flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2">
+          {products.map((product) => (
+            <article
+              key={product.slug}
+              className="w-[300px] shrink-0 snap-start rounded-lg bg-surface p-6 ring-1 ring-hairline transition-colors hover:ring-primary/40 sm:w-[320px]"
+            >
+              <img
+                src={product.image}
+                alt={`${product.name} interface preview`}
+                loading="lazy"
+                width={800}
+                height={512}
+                className="mb-6 aspect-[16/10] w-full rounded-md object-cover outline-1 -outline-offset-1 outline-white/5"
+              />
+              <h3 className="text-lg font-medium text-foreground">{product.name}</h3>
+              <p className="mt-2 max-w-[40ch] text-sm text-muted-foreground">{product.short}</p>
+              <Link
+                to="/products/$slug"
+                params={{ slug: product.slug }}
+                className="mt-6 inline-block text-xs font-semibold uppercase tracking-widest text-primary transition-colors hover:text-foreground"
+              >
+                Explore
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
