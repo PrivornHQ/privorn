@@ -65,13 +65,6 @@ export function SiteHeader() {
                         {p.name}
                       </Link>
                     ))}
-                    <Link
-                      to="/products"
-                      onClick={() => setProductsOpen(false)}
-                      className="mt-1 block border-t border-hairline px-3 py-2 text-sm font-medium text-foreground transition-colors hover:text-primary"
-                    >
-                      All products
-                    </Link>
                   </div>
                 </div>
               )}
