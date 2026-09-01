@@ -135,13 +135,6 @@ export function SiteHeader() {
                       {p.name}
                     </Link>
                   ))}
-                  <Link
-                    to="/products"
-                    onClick={() => setOpen(false)}
-                    className="py-2 text-sm font-medium text-foreground transition-colors hover:text-primary"
-                  >
-                    All products
-                  </Link>
                 </div>
               </div>
             </div>
