@@ -104,8 +104,23 @@ function Home() {
               </span>
             </Link>
           </div>
+
+          <dl className="mt-14 grid gap-8 border-t border-hairline pt-10 sm:grid-cols-4">
+            {[
+              { value: "4", label: "Products in the line" },
+              { value: "6", label: "Service capabilities" },
+              { value: "100%", label: "Deployments with training" },
+              { value: "24/7", label: "Support after launch" },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <dt className="font-display text-3xl font-semibold tracking-tight text-primary">{stat.value}</dt>
+                <dd className="mt-2 text-sm text-muted-foreground">{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
+
 
       <ProductRail />
 
