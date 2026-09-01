@@ -1,7 +1,6 @@
 import posImage from "@/assets/product-pos.jpg";
 import schoolImage from "@/assets/product-school.jpg";
 import pharmacyImage from "@/assets/product-pharmacy.jpg";
-import enterpriseImage from "@/assets/product-enterprise.jpg";
 
 export type Product = {
   slug: string;
@@ -19,9 +18,9 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "pos",
-    name: "Privorn POS",
+    name: "PrivoPOS",
     status: "Available Now",
-    tagline: "Unified retail and hospitality operations.",
+    tagline: "Point of Sale & Business Management.",
     short: "Unified retail management with real-time inventory and analytics.",
     image: posImage,
     overview:
@@ -43,7 +42,7 @@ export const products: Product[] = [
   },
   {
     slug: "school-management",
-    name: "School Management System",
+    name: "PrivoSchool",
     status: "Coming Soon",
     tagline: "A complete operating system for schools.",
     short: "A complete operating system for modern educational environments.",
@@ -67,7 +66,7 @@ export const products: Product[] = [
   },
   {
     slug: "pharmacy-management",
-    name: "Pharmacy Management System",
+    name: "PrivoPharm",
     status: "In Development",
     tagline: "Precision inventory and compliance for pharmacies.",
     short: "Precision compliance and supply chain tracking for pharmacies.",
@@ -88,30 +87,6 @@ export const products: Product[] = [
       { title: "Distributors", description: "Wholesalers managing large batch-tracked inventories." },
     ],
     screenshots: ["Dispensing counter", "Stock & expiry board", "Supplier orders"],
-  },
-  {
-    slug: "enterprise-hub",
-    name: "Enterprise Hub",
-    status: "Available Now",
-    tagline: "Internal tools for growing organizations.",
-    short: "Customizable internal toolsets for growing organizations.",
-    image: enterpriseImage,
-    overview:
-      "Enterprise Hub is Privorn's configurable internal platform. Teams get dashboards, approvals, records and workflow automation tailored to how the organization actually works, without commissioning a system from scratch.",
-    features: [
-      { title: "Custom modules", description: "Build the records and workflows your operation depends on." },
-      { title: "Approvals", description: "Multi-step approval chains with full audit history." },
-      { title: "Dashboards", description: "Operational metrics assembled from your own data sources." },
-      { title: "Integrations", description: "Connect ERPs, payment platforms and third-party APIs." },
-      { title: "Role-based access", description: "Granular permissions for departments, teams and individuals." },
-      { title: "Automation", description: "Scheduled and event-driven tasks that remove manual work." },
-    ],
-    audience: [
-      { title: "Growing companies", description: "Teams outgrowing spreadsheets and disconnected tools." },
-      { title: "Organizations & NGOs", description: "Groups needing structured records and reporting." },
-      { title: "Operations teams", description: "Departments running repeatable, approval-heavy processes." },
-    ],
-    screenshots: ["Operations dashboard", "Workflow builder", "Reporting view"],
   },
 ];
 
