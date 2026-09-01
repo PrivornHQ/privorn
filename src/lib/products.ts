@@ -6,6 +6,7 @@ import enterpriseImage from "@/assets/product-enterprise.jpg";
 export type Product = {
   slug: string;
   name: string;
+  status: string;
   tagline: string;
   short: string;
   image: string;
@@ -19,6 +20,7 @@ export const products: Product[] = [
   {
     slug: "pos",
     name: "Privorn POS",
+    status: "Available Now",
     tagline: "Unified retail and hospitality operations.",
     short: "Unified retail management with real-time inventory and analytics.",
     image: posImage,
@@ -42,6 +44,7 @@ export const products: Product[] = [
   {
     slug: "school-management",
     name: "School Management System",
+    status: "Coming Soon",
     tagline: "A complete operating system for schools.",
     short: "A complete operating system for modern educational environments.",
     image: schoolImage,
@@ -65,6 +68,7 @@ export const products: Product[] = [
   {
     slug: "pharmacy-management",
     name: "Pharmacy Management System",
+    status: "In Development",
     tagline: "Precision inventory and compliance for pharmacies.",
     short: "Precision compliance and supply chain tracking for pharmacies.",
     image: pharmacyImage,
@@ -88,6 +92,7 @@ export const products: Product[] = [
   {
     slug: "enterprise-hub",
     name: "Enterprise Hub",
+    status: "Available Now",
     tagline: "Internal tools for growing organizations.",
     short: "Customizable internal toolsets for growing organizations.",
     image: enterpriseImage,
