@@ -22,27 +22,46 @@ export function SiteHeader() {
             <Link to="/about" className={navLinkClass} activeProps={activeProps}>
               About
             </Link>
-            <div className="group relative">
-              <Link to="/products" className={`${navLinkClass} flex items-center gap-1`} activeProps={activeProps}>
+            <div className="relative">
+              <button
+                type="button"
+                aria-expanded={productsOpen}
+                aria-haspopup="menu"
+                onClick={() => setProductsOpen((v) => !v)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.parentElement?.contains(e.relatedTarget)) setProductsOpen(false);
+                }}
+                className={`${navLinkClass} flex items-center gap-1`}
+              >
                 Products
-                <span className="size-3 shrink-0 opacity-50" aria-hidden="true">
+                <span className={`size-3 shrink-0 opacity-50 transition-transform ${productsOpen ? "rotate-180" : ""}`} aria-hidden="true">
                   <span className="block h-full w-full -translate-y-0.5 rotate-45 border-b border-r border-current" />
                 </span>
-              </Link>
-              <div className="invisible absolute left-0 top-full w-64 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <div className="rounded-md border border-border bg-surface p-2 shadow-xl">
-                  {products.map((p) => (
+              </button>
+              {productsOpen && (
+                <div className="absolute left-0 top-full w-64 pt-3">
+                  <div className="rounded-md border border-border bg-surface p-2 shadow-xl">
+                    {products.map((p) => (
+                      <Link
+                        key={p.slug}
+                        to="/products/$slug"
+                        params={{ slug: p.slug }}
+                        onClick={() => setProductsOpen(false)}
+                        className="block rounded-sm px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+                      >
+                        {p.name}
+                      </Link>
+                    ))}
                     <Link
-                      key={p.slug}
-                      to="/products/$slug"
-                      params={{ slug: p.slug }}
-                      className="block rounded-sm px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+                      to="/products"
+                      onClick={() => setProductsOpen(false)}
+                      className="mt-1 block border-t border-hairline px-3 py-2 text-sm font-medium text-foreground transition-colors hover:text-primary"
                     >
-                      {p.name}
+                      All products
                     </Link>
-                  ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
             <Link to="/services" className={navLinkClass} activeProps={activeProps}>
               Services
