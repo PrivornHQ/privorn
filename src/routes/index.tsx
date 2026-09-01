@@ -1,24 +1,138 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import heroImage from "@/assets/hero-schematic.jpg";
+import { ProductRail } from "@/components/site/ProductRail";
+import { services } from "@/lib/services";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Privorn — Technology Built for Growth" },
+      {
+        name: "description",
+        content:
+          "Privorn builds software products, custom development, websites, AI solutions and business automation for organizations that want to operate smarter.",
+      },
+      { property: "og:title", content: "Privorn — Technology Built for Growth" },
+      {
+        property: "og:description",
+        content: "Software products, custom development, AI solutions and automation for growing businesses.",
+      },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="relative overflow-hidden py-20 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="max-w-[56ch] lg:max-w-[40ch]">
+              <h1 className="text-balance font-display text-5xl font-semibold leading-tight tracking-tight text-foreground lg:text-7xl">
+                Technology Built for Growth.
+              </h1>
+              <p className="mt-6 text-pretty text-lg leading-relaxed text-muted-foreground">
+                Privorn builds powerful software, intelligent automation, websites, AI solutions, and custom digital systems
+                that help businesses operate smarter and grow.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Link
+                  to="/products"
+                  className="inline-flex items-center rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background ring-1 ring-foreground transition-colors hover:bg-primary hover:ring-primary"
+                >
+                  Explore Our Products
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center rounded-sm px-6 py-3 text-sm font-medium text-foreground ring-1 ring-border transition-colors hover:bg-white/5"
+                >
+                  Start a Project
+                </Link>
+              </div>
+            </div>
+            <div className="relative hidden lg:block">
+              <img
+                src={heroImage}
+                alt="Abstract technical schematic of glowing circuits and machined components"
+                width={1024}
+                height={1024}
+                className="h-[500px] w-[500px] rounded-md object-cover ring-1 ring-border"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-hairline bg-surface/30 py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-[56ch] lg:max-w-[48ch]">
+              <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">About Privorn</h2>
+              <p className="mt-6 text-pretty text-2xl leading-snug text-foreground">
+                We develop our own innovative software products while engineering custom solutions tailored to how each
+                business and organization actually operates.
+              </p>
+            </div>
+            <Link
+              to="/about"
+              className="inline-flex w-fit items-center gap-2 rounded-sm border-b border-primary/30 pb-1 text-sm font-medium text-foreground transition-colors hover:border-primary"
+            >
+              Learn More About Us
+              <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/20">
+                <span className="size-1.5 rounded-full bg-primary" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <ProductRail />
+
+      <section className="border-t border-hairline py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mb-16">
+            <h2 className="text-center font-display text-3xl font-medium text-foreground">What We Do</h2>
+          </div>
+          <div className="grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <div key={service.title} className="bg-background p-10">
+                <div className="mb-6 flex size-8 items-center justify-center rounded bg-primary/10 text-primary">
+                  <span className={service.glyph} />
+                </div>
+                <h3 className="font-medium text-foreground">{service.title}</h3>
+                <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">{service.short}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative bg-surface py-24">
+        <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
+          <h2 className="font-display text-4xl font-semibold tracking-tight text-foreground">
+            Let's Build Something Powerful.
+          </h2>
+          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-lg text-muted-foreground">
+            Whether you need custom software, a professional website, an AI chatbot, business automation, or a complete
+            technology solution, Privorn is ready to help.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Link
+              to="/contact"
+              className="rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground ring-1 ring-primary transition-colors hover:bg-primary/90"
+            >
+              Start a Project
+            </Link>
+            <Link
+              to="/contact"
+              className="rounded-sm px-8 py-4 text-sm font-medium text-foreground ring-1 ring-border transition-colors hover:bg-white/5"
+            >
+              Contact Us
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

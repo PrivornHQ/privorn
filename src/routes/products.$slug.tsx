@@ -1,0 +1,147 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { getProduct } from "@/lib/products";
+
+export const Route = createFileRoute("/products/$slug")({
+  loader: ({ params }) => {
+    const product = getProduct(params.slug);
+    if (!product) throw notFound();
+    return { product };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return { meta: [{ title: "Product not found — Privorn" }, { name: "robots", content: "noindex" }] };
+    }
+    const { product } = loaderData;
+    return {
+      meta: [
+        { title: `${product.name} — Privorn` },
+        { name: "description", content: product.short },
+        { property: "og:title", content: `${product.name} — Privorn` },
+        { property: "og:description", content: product.short },
+      ],
+    };
+  },
+  component: ProductPage,
+});
+
+function ProductPage() {
+  const { product } = Route.useLoaderData();
+
+  return (
+    <>
+      <section className="border-b border-hairline py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+          <div>
+            <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">Privorn Product</h2>
+            <h1 className="mt-6 text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
+              {product.name}
+            </h1>
+            <p className="mt-6 max-w-[52ch] text-pretty text-lg leading-relaxed text-muted-foreground">
+              {product.tagline}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
+                to="/contact"
+                className="inline-flex rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background ring-1 ring-foreground transition-colors hover:bg-primary hover:ring-primary"
+              >
+                Request a Demo
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex rounded-sm px-6 py-3 text-sm font-medium text-foreground ring-1 ring-border transition-colors hover:bg-white/5"
+              >
+                Contact Us
+              </Link>
+            </div>
+          </div>
+          <img
+            src={product.image}
+            alt={`${product.name} interface`}
+            width={800}
+            height={512}
+            className="w-full rounded-lg object-cover ring-1 ring-border"
+          />
+        </div>
+      </section>
+
+      <section className="border-b border-hairline bg-surface/30 py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">Overview</h2>
+          <p className="mt-6 max-w-[70ch] text-pretty text-xl leading-snug text-foreground">{product.overview}</p>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h2 className="font-display text-3xl font-medium text-foreground">Key features</h2>
+          <div className="mt-12 grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+            {product.features.map((feature) => (
+              <div key={feature.title} className="bg-background p-10">
+                <div className="mb-6 flex size-8 items-center justify-center rounded bg-primary/10 text-primary">
+                  <span className="size-4 border-2 border-current rounded-sm" />
+                </div>
+                <h3 className="font-medium text-foreground">{feature.title}</h3>
+                <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-hairline bg-surface/30 py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h2 className="font-display text-3xl font-medium text-foreground">Screenshots</h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-3">
+            {product.screenshots.map((label) => (
+              <div
+                key={label}
+                className="grid aspect-[4/3] place-items-center rounded-lg bg-surface ring-1 ring-hairline"
+              >
+                <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h2 className="font-display text-3xl font-medium text-foreground">Who it's for</h2>
+          <div className="mt-12 grid gap-10 sm:grid-cols-3">
+            {product.audience.map((item) => (
+              <div key={item.title}>
+                <h3 className="font-medium text-foreground">{item.title}</h3>
+                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-surface py-24">
+        <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
+          <h2 className="font-display text-4xl font-semibold tracking-tight text-foreground">
+            Get started with {product.name}.
+          </h2>
+          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-lg text-muted-foreground">
+            Book a walkthrough with our team and see how {product.name} fits your organization.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Link
+              to="/contact"
+              className="rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Request a Demo
+            </Link>
+            <Link
+              to="/products"
+              className="rounded-sm px-8 py-4 text-sm font-medium text-foreground ring-1 ring-border transition-colors hover:bg-white/5"
+            >
+              All Products
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
