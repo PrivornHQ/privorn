@@ -5,9 +5,23 @@ import { products } from "@/lib/products";
 const navLinkClass = "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
 const activeProps = { className: "text-sm font-medium text-foreground" };
 
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <span
+      className={`size-3.5 shrink-0 opacity-60 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </span>
+  );
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
   return (
     <nav className="sticky top-0 z-50 border-b border-hairline bg-background/80 backdrop-blur-md">
@@ -35,9 +49,7 @@ export function SiteHeader() {
                 className={`${navLinkClass} flex items-center gap-1`}
               >
                 Products
-                <span className={`size-3 shrink-0 opacity-50 transition-transform ${productsOpen ? "rotate-180" : ""}`} aria-hidden="true">
-                  <span className="block h-full w-full -translate-y-0.5 rotate-45 border-b border-r border-current" />
-                </span>
+                <Chevron open={productsOpen} />
               </button>
               {productsOpen && (
                 <div className="absolute left-0 top-full w-64 pt-3">
@@ -103,21 +115,42 @@ export function SiteHeader() {
             <Link to="/about" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
               About
             </Link>
-            <Link to="/products" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
-              Products
-            </Link>
-            <div className="flex flex-col border-l border-border pl-4">
-              {products.map((p) => (
-                <Link
-                  key={p.slug}
-                  to="/products/$slug"
-                  params={{ slug: p.slug }}
-                  onClick={() => setOpen(false)}
-                  className="py-2 text-sm text-muted-foreground"
-                >
-                  {p.name}
-                </Link>
-              ))}
+            <div className="flex flex-col">
+              <button
+                type="button"
+                aria-expanded={mobileProductsOpen}
+                onClick={() => setMobileProductsOpen((v) => !v)}
+                className="flex items-center justify-between py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Products
+                <Chevron open={mobileProductsOpen} />
+              </button>
+              <div
+                className={`grid overflow-hidden transition-all duration-300 ease-out ${
+                  mobileProductsOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="flex min-h-0 flex-col gap-1 border-l border-border pl-4 pt-1">
+                  {products.map((p) => (
+                    <Link
+                      key={p.slug}
+                      to="/products/$slug"
+                      params={{ slug: p.slug }}
+                      onClick={() => setOpen(false)}
+                      className="py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {p.name}
+                    </Link>
+                  ))}
+                  <Link
+                    to="/products"
+                    onClick={() => setOpen(false)}
+                    className="py-2 text-sm font-medium text-foreground transition-colors hover:text-primary"
+                  >
+                    All products
+                  </Link>
+                </div>
+              </div>
             </div>
             <Link to="/services" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
               Services
