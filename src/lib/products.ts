@@ -88,30 +88,6 @@ export const products: Product[] = [
     ],
     screenshots: ["Dispensing counter", "Stock & expiry board", "Supplier orders"],
   },
-  {
-    slug: "enterprise-hub",
-    name: "Enterprise Hub",
-    status: "Available Now",
-    tagline: "Internal tools for growing organizations.",
-    short: "Customizable internal toolsets for growing organizations.",
-    image: enterpriseImage,
-    overview:
-      "Enterprise Hub is Privorn's configurable internal platform. Teams get dashboards, approvals, records and workflow automation tailored to how the organization actually works, without commissioning a system from scratch.",
-    features: [
-      { title: "Custom modules", description: "Build the records and workflows your operation depends on." },
-      { title: "Approvals", description: "Multi-step approval chains with full audit history." },
-      { title: "Dashboards", description: "Operational metrics assembled from your own data sources." },
-      { title: "Integrations", description: "Connect ERPs, payment platforms and third-party APIs." },
-      { title: "Role-based access", description: "Granular permissions for departments, teams and individuals." },
-      { title: "Automation", description: "Scheduled and event-driven tasks that remove manual work." },
-    ],
-    audience: [
-      { title: "Growing companies", description: "Teams outgrowing spreadsheets and disconnected tools." },
-      { title: "Organizations & NGOs", description: "Groups needing structured records and reporting." },
-      { title: "Operations teams", description: "Departments running repeatable, approval-heavy processes." },
-    ],
-    screenshots: ["Operations dashboard", "Workflow builder", "Reporting view"],
-  },
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
