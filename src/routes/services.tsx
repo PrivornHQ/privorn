@@ -15,8 +15,32 @@ export const Route = createFileRoute("/services")({
         property: "og:description",
         content: "Software, web, AI, automation, integration and consulting delivered by one accountable team.",
       },
+      { property: "og:url", content: "https://privorn.lovable.app/services" },
+    ],
+    links: [{ rel: "canonical", href: "https://privorn.lovable.app/services" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Privorn Services",
+          itemListElement: services.map((service, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "Service",
+              name: service.title,
+              description: service.short,
+              provider: { "@type": "Organization", name: "Privorn" },
+              url: "https://privorn.lovable.app/services",
+            },
+          })),
+        }),
+      },
     ],
   }),
+
   component: Services,
 });
 
@@ -25,7 +49,7 @@ function Services() {
     <>
       <section className="border-b border-hairline py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">What We Do</h2>
+          <p className="font-display text-sm font-medium uppercase tracking-widest text-primary">What We Do</p>
           <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Services built around your operation.
           </h1>
