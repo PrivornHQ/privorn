@@ -18,9 +18,9 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "pos",
-    name: "Privorn POS",
+    name: "PrivoPOS",
     status: "Available Now",
-    tagline: "Unified retail and hospitality operations.",
+    tagline: "Point of Sale & Business Management.",
     short: "Unified retail management with real-time inventory and analytics.",
     image: posImage,
     overview:
@@ -42,7 +42,7 @@ export const products: Product[] = [
   },
   {
     slug: "school-management",
-    name: "School Management System",
+    name: "PrivoSchool",
     status: "Coming Soon",
     tagline: "A complete operating system for schools.",
     short: "A complete operating system for modern educational environments.",
@@ -66,7 +66,7 @@ export const products: Product[] = [
   },
   {
     slug: "pharmacy-management",
-    name: "Pharmacy Management System",
+    name: "PrivoPharm",
     status: "In Development",
     tagline: "Precision inventory and compliance for pharmacies.",
     short: "Precision compliance and supply chain tracking for pharmacies.",
