@@ -7,20 +7,38 @@ export const Route = createFileRoute("/products/$slug")({
     if (!product) throw notFound();
     return { product };
   },
-  head: ({ loaderData }) => {
+  head: ({ params, loaderData }) => {
     if (!loaderData) {
       return { meta: [{ title: "Product not found — Privorn" }, { name: "robots", content: "noindex" }] };
     }
     const { product } = loaderData;
+    const url = `https://privorn.lovable.app/products/${params.slug}`;
     return {
       meta: [
         { title: `${product.name} — Privorn` },
         { name: "description", content: product.short },
         { property: "og:title", content: `${product.name} — Privorn` },
         { property: "og:description", content: product.short },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: product.name,
+            description: product.short,
+            url,
+            brand: { "@type": "Brand", name: "Privorn" },
+          }),
+        },
       ],
     };
   },
+
   component: ProductPage,
 });
 

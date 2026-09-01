@@ -15,8 +15,32 @@ export const Route = createFileRoute("/services")({
         property: "og:description",
         content: "Software, web, AI, automation, integration and consulting delivered by one accountable team.",
       },
+      { property: "og:url", content: "https://privorn.lovable.app/services" },
+    ],
+    links: [{ rel: "canonical", href: "https://privorn.lovable.app/services" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Privorn Services",
+          itemListElement: services.map((service, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "Service",
+              name: service.title,
+              description: service.short,
+              provider: { "@type": "Organization", name: "Privorn" },
+              url: "https://privorn.lovable.app/services",
+            },
+          })),
+        }),
+      },
     ],
   }),
+
   component: Services,
 });
 
