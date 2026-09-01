@@ -8,7 +8,7 @@ export const Route = createFileRoute("/products/")({
       {
         name: "description",
         content:
-          "Explore Privorn's software products: Privorn POS, School Management System, Pharmacy Management System and Enterprise Hub.",
+          "Explore Privorn's software products: PrivoPOS, PrivoSchool and PrivoPharm.",
       },
       { property: "og:title", content: "Privorn Products" },
       { property: "og:description", content: "Software products built in-house and proven in production." },
