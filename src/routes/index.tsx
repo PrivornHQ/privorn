@@ -25,11 +25,17 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="relative overflow-hidden py-20 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="relative overflow-hidden py-20 lg:py-28">
+        <div className="pointer-events-none absolute inset-0 grid-field" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 glow-field" aria-hidden="true" />
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="max-w-[56ch] lg:max-w-[40ch]">
-              <h1 className="text-balance font-display text-5xl font-semibold leading-tight tracking-tight text-foreground lg:text-7xl">
+            <div className="max-w-[56ch] lg:max-w-[42ch]">
+              <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground ring-1 ring-border">
+                <span className="size-1.5 rounded-full bg-primary" />
+                Privorn · Software &amp; Solutions
+              </span>
+              <h1 className="mt-7 text-balance font-display text-5xl font-semibold leading-[1.05] tracking-tight text-foreground lg:text-7xl">
                 Technology Built for Growth.
               </h1>
               <p className="mt-6 text-pretty text-lg leading-relaxed text-muted-foreground">
@@ -39,9 +45,9 @@ function Home() {
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link
                   to="/products"
-                  className="inline-flex items-center rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background ring-1 ring-foreground transition-colors hover:bg-primary hover:ring-primary"
+                  className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground ring-1 ring-primary transition-colors hover:bg-primary/90"
                 >
-                  Explore Our Products
+                  Explore Our Products <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   to="/contact"
@@ -57,12 +63,26 @@ function Home() {
                 alt="Abstract technical schematic of glowing circuits and machined components"
                 width={1024}
                 height={1024}
-                className="h-[500px] w-[500px] rounded-md object-cover ring-1 ring-border"
+                className="h-[480px] w-[480px] rounded-lg object-cover ring-1 ring-border"
               />
             </div>
           </div>
+
+          <div className="mt-16 grid gap-6 border-t border-hairline pt-8 sm:grid-cols-3">
+            {[
+              "Products in production use today",
+              "Custom systems built around your workflow",
+              "Deployment, training and support included",
+            ].map((item) => (
+              <div key={item} className="flex gap-3">
+                <span className="mt-1.5 size-2 shrink-0 rotate-45 border border-primary" />
+                <p className="text-sm text-muted-foreground">{item}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
+
 
       <section className="border-y border-hairline bg-surface/30 py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
