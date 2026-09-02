@@ -125,21 +125,22 @@ function Home() {
       <ProductRail />
 
       <section className="border-t border-hairline py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-16">
-            <h2 className="text-center font-display text-3xl font-medium text-foreground">What We Do</h2>
-          </div>
-          <div className="grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <div key={service.title} className="bg-background p-10">
-                <div className="mb-6 flex size-8 items-center justify-center rounded bg-primary/10 text-primary">
-                  <span className={service.glyph} />
-                </div>
-                <h3 className="font-medium text-foreground">{service.title}</h3>
-                <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">{service.short}</p>
+        <div className="mx-auto mb-16 max-w-7xl px-6 lg:px-8">
+          <h2 className="text-center font-display text-3xl font-medium text-foreground">What We Do</h2>
+        </div>
+        <div className="no-scrollbar rail-gutter flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4">
+          {services.map((service) => (
+            <div
+              key={service.title}
+              className="w-[300px] shrink-0 snap-start rounded-md bg-surface p-8 ring-1 ring-border transition-all duration-300 hover:-translate-y-1 hover:ring-primary/40 sm:w-[340px]"
+            >
+              <div className="mb-6 flex size-10 items-center justify-center rounded bg-primary/10 text-primary">
+                <span className={service.glyph} />
               </div>
-            ))}
-          </div>
+              <h3 className="font-medium text-foreground">{service.title}</h3>
+              <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">{service.short}</p>
+            </div>
+          ))}
         </div>
       </section>
 
