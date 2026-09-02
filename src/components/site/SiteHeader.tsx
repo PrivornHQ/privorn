@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import logoAsset from "@/assets/privorn-logo.png.asset.json";
 import { products } from "@/lib/products";
 
 const navLinkClass = "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
@@ -27,8 +28,8 @@ export function SiteHeader() {
     <nav className="sticky top-0 z-50 border-b border-hairline bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
         <div className="flex items-center gap-8">
-          <Link to="/" className="font-display text-xl font-semibold tracking-tight text-foreground">
-            Privorn
+          <Link to="/" aria-label="Privorn home" className="block">
+            <img src={logoAsset.url} alt="Privorn" width={110} height={30} className="h-7 w-auto" />
           </Link>
           <div className="hidden md:flex md:items-center md:gap-x-8">
             <Link to="/" className={navLinkClass} activeOptions={{ exact: true }} activeProps={activeProps}>
