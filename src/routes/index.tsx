@@ -107,7 +107,7 @@ function Home() {
 
           <dl className="mt-14 grid gap-8 border-t border-hairline pt-10 sm:grid-cols-4">
             {[
-              { value: "4", label: "Products in the line" },
+              { value: "3", label: "Products in the line" },
               { value: "6", label: "Service capabilities" },
               { value: "100%", label: "Deployments with training" },
               { value: "24/7", label: "Support after launch" },
