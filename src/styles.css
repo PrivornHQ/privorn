@@ -114,5 +114,194 @@
     color-mix(in oklab, var(--primary) 16%, transparent),
     transparent 70%
   );
+  animation: glow-drift 14s ease-in-out infinite alternate;
 }
+
+/* ---------- Motion layer ---------- */
+
+@keyframes glow-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-3%, 2%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes grid-pan {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 64px 64px;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheen {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+
+/* Animated technical grid on the hero */
+.grid-field {
+  animation: grid-pan 32s linear infinite;
+}
+
+/* Hero entrance — staggered via --enter-delay */
+@utility enter-up {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+@utility enter-soft {
+  animation: soft-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Scroll reveals (driven by the Reveal component) */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+[data-reveal="up"] {
+  transform: translate3d(0, 22px, 0);
+}
+[data-reveal="left"] {
+  transform: translate3d(-22px, 0, 0);
+}
+[data-reveal="right"] {
+  transform: translate3d(22px, 0, 0);
+}
+[data-reveal="fade"] {
+  transform: none;
+}
+[data-reveal][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Premium surface interactions */
+@utility lift-card {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    outline-color 0.4s ease;
+  &:hover {
+    transform: translate3d(0, -6px, 0);
+    box-shadow:
+      0 18px 40px -22px oklch(0 0 0 / 70%),
+      0 0 0 1px color-mix(in oklab, var(--primary) 28%, transparent);
+  }
+}
+
+@utility btn-motion {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    box-shadow 0.35s ease,
+    color 0.25s ease;
+  &:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+  &:active {
+    transform: translate3d(0, 0, 0) scale(0.985);
+  }
+}
+
+@utility btn-glow {
+  &:hover {
+    box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--primary) 65%, transparent);
+  }
+}
+
+/* Underline that grows on hover — used by nav links */
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1px;
+    width: 100%;
+    background-color: var(--primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@utility scroll-smooth-x {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Page transition */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-transition {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 
