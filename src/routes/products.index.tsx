@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { products } from "@/lib/products";
+import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/products/")({
   head: () => ({
@@ -32,19 +33,21 @@ function ProductsIndex() {
 
       <section className="py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
-          {products.map((product) => (
-            <article
+          {products.map((product, i) => (
+            <Reveal
               key={product.slug}
-              className="rounded-lg bg-surface p-6 ring-1 ring-hairline transition-all duration-300 hover:-translate-y-1 hover:ring-primary/40"
+              delay={i * 90}
+              as="article"
+              className="lift-card group rounded-lg bg-surface p-6 ring-1 ring-hairline"
             >
-              <div className="relative mb-6">
+              <div className="relative mb-6 overflow-hidden rounded-md">
                 <img
                   src={product.image}
                   alt={`${product.name} interface preview`}
                   loading="lazy"
                   width={800}
                   height={512}
-                  className="aspect-[16/10] w-full rounded-md object-cover"
+                  className="aspect-[16/10] w-full rounded-md object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="absolute left-3 top-3 rounded-full bg-background/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-primary ring-1 ring-primary/30 backdrop-blur">
                   {product.status}
@@ -60,7 +63,7 @@ function ProductsIndex() {
               >
                 Explore
               </Link>
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { services } from "@/lib/services";
+import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -63,9 +64,9 @@ function Services() {
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-px bg-hairline sm:grid-cols-2">
-            {services.map((service) => (
-              <div key={service.title} className="bg-background p-10">
-                <div className="mb-6 flex size-8 items-center justify-center rounded bg-primary/10 text-primary">
+            {services.map((service, i) => (
+              <Reveal key={service.title} delay={(i % 2) * 90} className="group bg-background p-10">
+                <div className="mb-6 flex size-8 items-center justify-center rounded bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
                   <span className={service.glyph} />
                 </div>
                 <h2 className="font-display text-xl font-medium text-foreground">{service.title}</h2>
@@ -80,7 +81,7 @@ function Services() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -96,7 +97,7 @@ function Services() {
           </p>
           <Link
             to="/contact"
-            className="mt-10 inline-flex rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="btn-motion btn-glow mt-10 inline-flex rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
           >
             Contact Us
           </Link>

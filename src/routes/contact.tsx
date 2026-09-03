@@ -100,7 +100,7 @@ function Contact() {
             </div>
             <button
               type="submit"
-              className="rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              className="btn-motion btn-glow rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
               Submit
             </button>
