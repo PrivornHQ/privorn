@@ -4,8 +4,8 @@ import logoAsset from "@/assets/privorn-logo.png.asset.json";
 import { products } from "@/lib/products";
 
 const navLinkClass =
-  "link-underline text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
-const activeProps = { className: "link-underline text-sm font-medium text-foreground" };
+  "link-underline text-base font-medium text-muted-foreground transition-colors hover:text-foreground";
+const activeProps = { className: "link-underline text-base font-medium text-foreground" };
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -27,10 +27,10 @@ export function SiteHeader() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-hairline bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
         <div className="flex items-center gap-8">
           <Link to="/" aria-label="Privorn home" className="block">
-            <img src={logoAsset.url} alt="Privorn" width={110} height={30} className="h-7 w-auto" />
+            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-9 w-auto" />
           </Link>
           <div className="hidden md:flex md:items-center md:gap-x-8">
             <Link to="/" className={navLinkClass} activeOptions={{ exact: true }} activeProps={activeProps}>
@@ -62,7 +62,7 @@ export function SiteHeader() {
                         to="/products/$slug"
                         params={{ slug: p.slug }}
                         onClick={() => setProductsOpen(false)}
-                        className="block rounded-sm px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+                        className="block rounded-sm px-3 py-2.5 text-base text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
                       >
                         {p.name}
                       </Link>
@@ -82,7 +82,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="btn-motion btn-glow hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:inline-flex"
+            className="btn-motion btn-glow hidden rounded-full bg-primary px-5 py-2.5 text-base font-medium text-primary-foreground hover:bg-primary/90 sm:inline-flex"
           >
             Start a Project
           </Link>
@@ -104,10 +104,10 @@ export function SiteHeader() {
       {open && (
         <div className="animate-in fade-in slide-in-from-top-2 border-t border-hairline bg-background duration-200 md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
-            <Link to="/" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
+            <Link to="/" onClick={() => setOpen(false)} className="py-2.5 text-base text-muted-foreground">
               Home
             </Link>
-            <Link to="/about" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
+            <Link to="/about" onClick={() => setOpen(false)} className="py-2.5 text-base text-muted-foreground">
               About
             </Link>
             <div className="flex flex-col">
@@ -115,7 +115,7 @@ export function SiteHeader() {
                 type="button"
                 aria-expanded={mobileProductsOpen}
                 onClick={() => setMobileProductsOpen((v) => !v)}
-                className="flex items-center justify-between py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="flex items-center justify-between py-2.5 text-left text-base font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 Products
                 <Chevron open={mobileProductsOpen} />
@@ -132,7 +132,7 @@ export function SiteHeader() {
                       to="/products/$slug"
                       params={{ slug: p.slug }}
                       onClick={() => setOpen(false)}
-                      className="py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="py-2.5 text-base text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {p.name}
                     </Link>
@@ -140,10 +140,10 @@ export function SiteHeader() {
                 </div>
               </div>
             </div>
-            <Link to="/services" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
+            <Link to="/services" onClick={() => setOpen(false)} className="py-2.5 text-base text-muted-foreground">
               Services
             </Link>
-            <Link to="/contact" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
+            <Link to="/contact" onClick={() => setOpen(false)} className="py-2.5 text-base text-muted-foreground">
               Contact
             </Link>
           </div>
