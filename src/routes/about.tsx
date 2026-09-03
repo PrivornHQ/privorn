@@ -47,7 +47,7 @@ function About() {
     <>
       <section className="border-b border-hairline py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal as="p" className="enter-up font-display text-sm font-medium uppercase tracking-widest text-primary">About Privorn</Reveal>
+          <Reveal as="p" className="font-display text-sm font-medium uppercase tracking-widest text-primary">About Privorn</Reveal>
           <h1 className="mt-6 max-w-[22ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Who we are.
           </h1>
