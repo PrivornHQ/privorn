@@ -104,10 +104,10 @@ export function SiteHeader() {
       {open && (
         <div className="animate-in fade-in slide-in-from-top-2 border-t border-hairline bg-background duration-200 md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
-            <Link to="/" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
+            <Link to="/" onClick={() => setOpen(false)} className="py-2.5 text-base text-muted-foreground">
               Home
             </Link>
-            <Link to="/about" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
+            <Link to="/about" onClick={() => setOpen(false)} className="py-2.5 text-base text-muted-foreground">
               About
             </Link>
             <div className="flex flex-col">
@@ -115,7 +115,7 @@ export function SiteHeader() {
                 type="button"
                 aria-expanded={mobileProductsOpen}
                 onClick={() => setMobileProductsOpen((v) => !v)}
-                className="flex items-center justify-between py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="flex items-center justify-between py-2.5 text-left text-base font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 Products
                 <Chevron open={mobileProductsOpen} />
@@ -132,7 +132,7 @@ export function SiteHeader() {
                       to="/products/$slug"
                       params={{ slug: p.slug }}
                       onClick={() => setOpen(false)}
-                      className="py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="py-2.5 text-base text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {p.name}
                     </Link>
@@ -140,10 +140,10 @@ export function SiteHeader() {
                 </div>
               </div>
             </div>
-            <Link to="/services" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
+            <Link to="/services" onClick={() => setOpen(false)} className="py-2.5 text-base text-muted-foreground">
               Services
             </Link>
-            <Link to="/contact" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
+            <Link to="/contact" onClick={() => setOpen(false)} className="py-2.5 text-base text-muted-foreground">
               Contact
             </Link>
           </div>
