@@ -21,7 +21,7 @@ export function ProductRail() {
               type="button"
               aria-label="Previous products"
               onClick={() => scrollBy(-1)}
-              className="flex size-10 items-center justify-center rounded-full text-muted-foreground ring-1 ring-border transition-colors hover:text-foreground hover:ring-input"
+              className="btn-motion flex size-10 items-center justify-center rounded-full text-muted-foreground ring-1 ring-border hover:text-foreground hover:ring-input"
             >
               &larr;
             </button>
@@ -29,7 +29,7 @@ export function ProductRail() {
               type="button"
               aria-label="Next products"
               onClick={() => scrollBy(1)}
-              className="flex size-10 items-center justify-center rounded-full text-muted-foreground ring-1 ring-border transition-colors hover:text-foreground hover:ring-input"
+              className="btn-motion flex size-10 items-center justify-center rounded-full text-muted-foreground ring-1 ring-border hover:text-foreground hover:ring-input"
             >
               &rarr;
             </button>
@@ -38,20 +38,20 @@ export function ProductRail() {
       </div>
 
       <div className="relative">
-        <div ref={railRef} className="no-scrollbar rail-gutter flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2">
+        <div ref={railRef} className="no-scrollbar scroll-smooth-x rail-gutter flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2">
           {products.map((product) => (
             <article
               key={product.slug}
-              className="group w-[300px] shrink-0 snap-start rounded-lg bg-surface p-6 ring-1 ring-hairline transition-all duration-300 hover:-translate-y-1 hover:ring-primary/40 sm:w-[330px]"
+              className="lift-card group w-[300px] shrink-0 snap-start rounded-lg bg-surface p-6 ring-1 ring-hairline sm:w-[330px]"
             >
-              <div className="relative mb-6">
+              <div className="relative mb-6 overflow-hidden rounded-md">
                 <img
                   src={product.image}
                   alt={`${product.name} interface preview`}
                   loading="lazy"
                   width={800}
                   height={512}
-                  className="aspect-[16/10] w-full rounded-md object-cover outline-1 -outline-offset-1 outline-white/5"
+                  className="aspect-[16/10] w-full rounded-md object-cover outline-1 -outline-offset-1 outline-white/5 transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="absolute left-3 top-3 rounded-full bg-background/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-primary ring-1 ring-primary/30 backdrop-blur">
                   {product.status}

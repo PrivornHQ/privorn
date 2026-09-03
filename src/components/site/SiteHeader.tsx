@@ -3,8 +3,9 @@ import { useState } from "react";
 import logoAsset from "@/assets/privorn-logo.png.asset.json";
 import { products } from "@/lib/products";
 
-const navLinkClass = "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
-const activeProps = { className: "text-sm font-medium text-foreground" };
+const navLinkClass =
+  "link-underline text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
+const activeProps = { className: "link-underline text-sm font-medium text-foreground" };
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -54,7 +55,7 @@ export function SiteHeader() {
               </button>
               {productsOpen && (
                 <div className="absolute left-0 top-full w-64 pt-3">
-                  <div className="rounded-md border border-border bg-surface p-2 shadow-xl">
+                  <div className="animate-in fade-in slide-in-from-top-1 rounded-md border border-border bg-surface p-2 shadow-xl duration-200">
                     {products.map((p) => (
                       <Link
                         key={p.slug}
@@ -81,7 +82,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:inline-flex"
+            className="btn-motion btn-glow hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:inline-flex"
           >
             Start a Project
           </Link>
@@ -101,7 +102,7 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <div className="border-t border-hairline bg-background md:hidden">
+        <div className="animate-in fade-in slide-in-from-top-2 border-t border-hairline bg-background duration-200 md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
             <Link to="/" onClick={() => setOpen(false)} className="py-2 text-sm text-muted-foreground">
               Home
