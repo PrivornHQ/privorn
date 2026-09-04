@@ -27,10 +27,10 @@ export function SiteHeader() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-hairline bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-8">
+      <div className="mx-auto flex h-28 max-w-7xl items-center justify-between px-6 lg:px-8">
         <div className="flex items-center gap-8">
           <Link to="/" aria-label="Privorn home" className="block">
-            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-6 w-auto" />
+            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-7 w-auto" />
           </Link>
           <div className="hidden md:flex md:items-center md:gap-x-8">
             <Link to="/" className={navLinkClass} activeOptions={{ exact: true }} activeProps={activeProps}>
@@ -88,16 +88,23 @@ export function SiteHeader() {
           </Link>
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-9 place-items-center rounded-sm ring-1 ring-border md:hidden"
+            className="grid size-10 place-items-center rounded-sm ring-1 ring-border transition-colors hover:bg-white/5 md:hidden"
           >
-            <span className="space-y-1">
-              <span className="block h-px w-4 bg-foreground" />
-              <span className="block h-px w-4 bg-foreground" />
-              <span className="block h-px w-4 bg-foreground" />
-            </span>
+            {open ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <span className="space-y-1.5">
+                <span className="block h-px w-5 bg-foreground" />
+                <span className="block h-px w-5 bg-foreground" />
+                <span className="block h-px w-5 bg-foreground" />
+              </span>
+            )}
           </button>
         </div>
       </div>
