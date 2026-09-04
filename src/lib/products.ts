@@ -6,6 +6,7 @@ export type Product = {
   slug: string;
   name: string;
   status: string;
+  category: string;
   tagline: string;
   short: string;
   image: string;
@@ -20,6 +21,7 @@ export const products: Product[] = [
     slug: "pos",
     name: "PrivoPOS",
     status: "Available Now",
+    category: "Retail & Commerce",
     tagline: "Point of Sale & Business Management.",
     short: "Unified retail management with real-time inventory and analytics.",
     image: posImage,
@@ -44,6 +46,7 @@ export const products: Product[] = [
     slug: "school-management",
     name: "PrivoSchool",
     status: "Coming Soon",
+    category: "Education",
     tagline: "A complete operating system for schools.",
     short: "A complete operating system for modern educational environments.",
     image: schoolImage,
@@ -68,6 +71,7 @@ export const products: Product[] = [
     slug: "pharmacy-management",
     name: "PrivoPharm",
     status: "In Development",
+    category: "Healthcare",
     tagline: "Precision inventory and compliance for pharmacies.",
     short: "Precision compliance and supply chain tracking for pharmacies.",
     image: pharmacyImage,
