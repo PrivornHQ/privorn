@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-7 w-auto" />
+            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-6 w-auto" />
             <p className="mt-6 max-w-[35ch] text-sm text-muted-foreground">
               An established technology firm developing proprietary software products and custom digital solutions for the
               modern enterprise.
