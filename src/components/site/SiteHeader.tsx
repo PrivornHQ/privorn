@@ -30,7 +30,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-28 max-w-7xl items-center justify-between px-6 lg:px-8">
         <div className="flex items-center gap-8">
           <Link to="/" aria-label="Privorn home" className="block">
-            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-7 w-auto" />
+            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-6 w-auto" />
           </Link>
           <div className="hidden md:flex md:items-center md:gap-x-8">
             <Link to="/" className={navLinkClass} activeOptions={{ exact: true }} activeProps={activeProps}>
