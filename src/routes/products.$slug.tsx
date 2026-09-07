@@ -47,12 +47,12 @@ function ProductPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-hairline py-20 lg:py-28">
+      <section className="relative overflow-hidden border-b border-hairline py-14 lg:py-20">
         <div className="pointer-events-none absolute inset-0 grid-field" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-primary ring-1 ring-primary/30">
-              <span className="size-1.5 rounded-full bg-primary" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-accent ring-1 ring-accent/30">
+              <span className="size-1.5 rounded-full bg-accent" />
               {product.status}
             </span>
 
@@ -65,13 +65,13 @@ function ProductPage() {
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="inline-flex rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background ring-1 ring-foreground transition-colors hover:bg-primary hover:ring-primary"
+                className="inline-flex rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground ring-1 ring-primary transition-colors hover:bg-primary-hover hover:ring-primary-hover"
               >
                 Request a Demo
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex rounded-sm px-6 py-3 text-sm font-medium text-foreground ring-1 ring-border transition-colors hover:bg-white/5"
+                className="inline-flex rounded-sm bg-surface px-6 py-3 text-sm font-medium text-primary ring-1 ring-primary transition-colors hover:bg-primary/10"
               >
                 Contact Us
               </Link>
@@ -87,20 +87,20 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="border-b border-hairline bg-surface/30 py-20">
+      <section className="border-b border-hairline bg-surface/30 py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">Overview</h2>
           <p className="mt-6 max-w-[70ch] text-pretty text-xl leading-snug text-foreground">{product.overview}</p>
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <h2 className="font-display text-3xl font-medium text-foreground">Key features</h2>
           <div className="mt-12 grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-3">
             {product.features.map((feature) => (
               <div key={feature.title} className="bg-background p-10">
-                <div className="mb-6 flex size-8 items-center justify-center rounded bg-primary/10 text-primary">
+                <div className="mb-6 flex size-8 items-center justify-center rounded bg-accent/15 text-accent">
                   <span className="size-4 border-2 border-current rounded-sm" />
                 </div>
                 <h3 className="font-medium text-foreground">{feature.title}</h3>
@@ -111,7 +111,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="border-y border-hairline bg-surface/30 py-20">
+      <section className="border-y border-hairline bg-surface/30 py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <h2 className="font-display text-3xl font-medium text-foreground">Screenshots</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
@@ -127,7 +127,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <h2 className="font-display text-3xl font-medium text-foreground">Who it's for</h2>
           <div className="mt-12 grid gap-10 sm:grid-cols-3">
@@ -141,7 +141,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-24">
+      <section className="bg-surface py-16">
         <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
           <h2 className="font-display text-4xl font-semibold tracking-tight text-foreground">
             Get started with {product.name}.
@@ -152,13 +152,13 @@ function ProductPage() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              className="rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               Request a Demo
             </Link>
             <Link
               to="/products"
-              className="rounded-sm px-8 py-4 text-sm font-medium text-foreground ring-1 ring-border transition-colors hover:bg-white/5"
+              className="rounded-sm bg-surface px-8 py-4 text-sm font-medium text-primary ring-1 ring-primary transition-colors hover:bg-primary/10"
             >
               All Products
             </Link>

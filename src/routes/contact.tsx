@@ -26,7 +26,7 @@ const serviceOptions = [
 ];
 
 const fieldClass =
-  "mt-2 w-full rounded-sm bg-surface px-4 py-3 text-sm text-foreground ring-1 ring-border outline-none transition-colors placeholder:text-muted-foreground focus:ring-primary";
+  "mt-2 w-full rounded-sm border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:ring-1 focus:ring-primary";
 const labelClass = "block text-xs font-medium uppercase tracking-widest text-muted-foreground";
 
 function Contact() {
@@ -39,7 +39,7 @@ function Contact() {
 
   return (
     <>
-      <section className="border-b border-hairline py-20 lg:py-28">
+      <section className="border-b border-hairline py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <p className="font-display text-sm font-medium uppercase tracking-widest text-primary">Contact</p>
           <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
@@ -48,7 +48,7 @@ function Contact() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-14">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[1.4fr_1fr] lg:px-8">
           <form onSubmit={onSubmit} className="space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">
@@ -100,12 +100,12 @@ function Contact() {
             </div>
             <button
               type="submit"
-              className="btn-motion btn-glow rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              className="btn-motion btn-glow rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
             >
               Submit
             </button>
             {sent && (
-              <p className="text-sm text-primary" role="status">
+              <p className="text-sm text-success" role="status">
                 Thanks — your message has been recorded. Our team will be in touch.
               </p>
             )}

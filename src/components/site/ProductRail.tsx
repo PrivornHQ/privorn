@@ -12,9 +12,9 @@ export function ProductRail() {
   };
 
   return (
-    <section className="overflow-hidden py-24">
+    <section className="overflow-hidden py-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-12 flex items-center justify-between gap-6">
+        <div className="mb-8 flex items-center justify-between gap-6">
           <h2 className="font-display text-3xl font-medium text-foreground">Our Products</h2>
           <div className="flex gap-2">
             <button
@@ -42,7 +42,7 @@ export function ProductRail() {
           {products.map((product) => (
             <article
               key={product.slug}
-              className="lift-card group w-[300px] shrink-0 snap-start rounded-lg bg-surface p-6 ring-1 ring-hairline sm:w-[330px]"
+              className="lift-card group w-[300px] shrink-0 snap-start rounded-lg border border-border bg-surface p-6 sm:w-[330px]"
             >
               <div className="relative mb-6 overflow-hidden rounded-md">
                 <img
@@ -53,7 +53,7 @@ export function ProductRail() {
                   height={512}
                   className="aspect-[16/10] w-full rounded-md object-cover outline-1 -outline-offset-1 outline-white/5 transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-background/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-primary ring-1 ring-primary/30 backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full bg-accent/15 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-accent ring-1 ring-accent/30 backdrop-blur">
                   {product.status}
                 </span>
               </div>

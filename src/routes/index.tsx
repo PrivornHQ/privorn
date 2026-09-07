@@ -26,11 +26,11 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="relative overflow-hidden py-20 lg:py-28">
+      <section className="relative overflow-hidden py-14 lg:py-20">
         <div className="pointer-events-none absolute inset-0 grid-field" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 glow-field" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="max-w-[56ch] lg:max-w-[42ch]">
               <span style={{ "--enter-delay": "0ms" } as React.CSSProperties} className="enter-up inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground ring-1 ring-border">
                 <span className="size-1.5 rounded-full bg-primary" />
@@ -46,13 +46,13 @@ function Home() {
               <div style={{ "--enter-delay": "270ms" } as React.CSSProperties} className="enter-up mt-10 flex flex-wrap gap-4">
                 <Link
                   to="/products"
-                  className="btn-motion btn-glow group inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground ring-1 ring-primary hover:bg-primary/90"
+                  className="btn-motion btn-glow group inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground ring-1 ring-primary hover:bg-primary-hover"
                 >
                   Explore Our Products <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </Link>
                 <Link
                   to="/contact"
-                  className="btn-motion inline-flex items-center rounded-sm px-6 py-3 text-sm font-medium text-foreground ring-1 ring-border hover:bg-white/5 hover:ring-primary/40"
+                  className="btn-motion inline-flex items-center rounded-sm bg-surface px-6 py-3 text-sm font-medium text-primary ring-1 ring-primary hover:bg-primary/10"
                 >
                   Start a Project
                 </Link>
@@ -85,7 +85,7 @@ function Home() {
       </section>
 
 
-      <section className="border-y border-hairline bg-surface/30 py-24">
+      <section className="border-y border-hairline bg-surface/30 py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[56ch] lg:max-w-[48ch]">
@@ -125,8 +125,8 @@ function Home() {
 
       <ProductRail />
 
-      <section className="border-t border-hairline py-24">
-        <div className="mx-auto mb-16 max-w-7xl px-6 lg:px-8">
+      <section className="border-t border-hairline py-16">
+        <div className="mx-auto mb-10 max-w-7xl px-6 lg:px-8">
           <Reveal as="h2" className="text-center font-display text-3xl font-medium text-foreground">What We Do</Reveal>
         </div>
         <div className="no-scrollbar scroll-smooth-x rail-gutter flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4">
@@ -134,7 +134,7 @@ function Home() {
             <Reveal
               key={service.title}
               delay={Math.min(i, 4) * 70}
-              className="lift-card group w-[300px] shrink-0 snap-start rounded-md bg-surface p-8 ring-1 ring-border sm:w-[340px]"
+              className="lift-card group w-[300px] shrink-0 snap-start rounded-md border border-border bg-surface p-8 sm:w-[340px]"
             >
               <div className="mb-6 flex size-10 items-center justify-center rounded bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
                 <span className={service.glyph} />
@@ -146,7 +146,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="relative bg-surface py-24">
+      <section className="relative bg-surface py-16">
         <Reveal className="mx-auto max-w-7xl px-6 text-center lg:px-8">
           <h2 className="font-display text-4xl font-semibold tracking-tight text-foreground">
             Let's Build Something Powerful.
@@ -158,13 +158,13 @@ function Home() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="btn-motion btn-glow rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground ring-1 ring-primary hover:bg-primary/90"
+              className="btn-motion btn-glow rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground ring-1 ring-primary hover:bg-primary-hover"
             >
               Start a Project
             </Link>
             <Link
               to="/contact"
-              className="btn-motion rounded-sm px-8 py-4 text-sm font-medium text-foreground ring-1 ring-border hover:bg-white/5 hover:ring-primary/40"
+              className="btn-motion rounded-sm bg-surface px-8 py-4 text-sm font-medium text-primary ring-1 ring-primary hover:bg-primary/10"
             >
               Contact Us
             </Link>

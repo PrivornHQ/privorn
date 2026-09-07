@@ -48,7 +48,7 @@ export const Route = createFileRoute("/services")({
 function Services() {
   return (
     <>
-      <section className="border-b border-hairline py-20 lg:py-28">
+      <section className="border-b border-hairline py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <p className="font-display text-sm font-medium uppercase tracking-widest text-primary">What We Do</p>
           <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
@@ -61,12 +61,12 @@ function Services() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-px bg-hairline sm:grid-cols-2">
             {services.map((service, i) => (
-              <Reveal key={service.title} delay={(i % 2) * 90} className="group bg-background p-10">
-                <div className="mb-6 flex size-8 items-center justify-center rounded bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
+              <Reveal key={service.title} delay={(i % 2) * 90} className="group bg-surface p-10">
+                <div className="mb-6 flex size-8 items-center justify-center rounded bg-accent/15 text-accent transition-transform duration-300 group-hover:scale-110">
                   <span className={service.glyph} />
                 </div>
                 <h2 className="font-display text-xl font-medium text-foreground">{service.title}</h2>
@@ -87,7 +87,7 @@ function Services() {
         </div>
       </section>
 
-      <section className="bg-surface py-24">
+      <section className="bg-surface py-16">
         <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
             Not sure where to start?
@@ -97,7 +97,7 @@ function Services() {
           </p>
           <Link
             to="/contact"
-            className="btn-motion btn-glow mt-10 inline-flex rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            className="btn-motion btn-glow mt-10 inline-flex rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
           >
             Contact Us
           </Link>

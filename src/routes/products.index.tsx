@@ -21,7 +21,7 @@ export const Route = createFileRoute("/products/")({
 function ProductsIndex() {
   return (
     <>
-      <section className="border-b border-hairline py-20 lg:py-28">
+      <section className="border-b border-hairline py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <p className="font-display text-sm font-medium uppercase tracking-widest text-primary">Our Products</p>
           <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
@@ -31,14 +31,14 @@ function ProductsIndex() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-14">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
           {products.map((product, i) => (
             <Reveal
               key={product.slug}
               delay={i * 90}
               as="article"
-              className="lift-card group rounded-lg bg-surface p-6 ring-1 ring-hairline"
+              className="lift-card group rounded-lg border border-border bg-surface p-6"
             >
               <div className="relative mb-6 overflow-hidden rounded-md">
                 <img
@@ -49,7 +49,7 @@ function ProductsIndex() {
                   height={512}
                   className="aspect-[16/10] w-full rounded-md object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-background/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-primary ring-1 ring-primary/30 backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full bg-accent/15 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-accent ring-1 ring-accent/30 backdrop-blur">
                   {product.status}
                 </span>
               </div>
@@ -59,7 +59,7 @@ function ProductsIndex() {
               <Link
                 to="/products/$slug"
                 params={{ slug: product.slug }}
-                className="mt-6 inline-block text-xs font-semibold uppercase tracking-widest text-primary transition-colors hover:text-foreground"
+                className="mt-6 inline-block text-xs font-semibold uppercase tracking-widest text-primary transition-colors hover:text-primary-hover"
               >
                 Explore
               </Link>
