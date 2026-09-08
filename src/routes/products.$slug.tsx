@@ -65,7 +65,7 @@ function ProductPage() {
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="inline-flex rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground ring-1 ring-primary transition-colors hover:bg-primary-hover hover:ring-primary-hover"
+                className="inline-flex rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background ring-1 ring-foreground transition-colors hover:bg-foreground/90 hover:ring-foreground/90"
               >
                 Request a Demo
               </Link>
@@ -87,14 +87,14 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="border-b border-hairline bg-surface/30 py-14">
+      <section className="light-section border-b border-hairline bg-surface/30 py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">Overview</h2>
           <p className="mt-6 max-w-[70ch] text-pretty text-xl leading-snug text-foreground">{product.overview}</p>
         </div>
       </section>
 
-      <section className="py-14">
+      <section className="light-section py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <h2 className="font-display text-3xl font-medium text-foreground">Key features</h2>
           <div className="mt-12 grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-3">
@@ -111,7 +111,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="border-y border-hairline bg-surface/30 py-14">
+      <section className="light-section border-y border-hairline bg-surface/30 py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <h2 className="font-display text-3xl font-medium text-foreground">Screenshots</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
@@ -141,7 +141,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16">
+      <section className="light-section bg-surface py-16">
         <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
           <h2 className="font-display text-4xl font-semibold tracking-tight text-foreground">
             Get started with {product.name}.
@@ -152,7 +152,7 @@ function ProductPage() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+              className="rounded-sm bg-foreground px-8 py-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
             >
               Request a Demo
             </Link>

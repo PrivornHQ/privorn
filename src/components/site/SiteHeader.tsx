@@ -4,8 +4,8 @@ import logoAsset from "@/assets/privorn-logo.png.asset.json";
 import { products } from "@/lib/products";
 
 const navLinkClass =
-  "link-underline text-base font-medium text-nav-muted transition-colors hover:text-nav-text";
-const activeProps = { className: "link-underline text-base font-medium text-primary" };
+  "link-underline text-sm font-medium text-nav-muted transition-colors hover:text-nav-text";
+const activeProps = { className: "link-underline text-sm font-medium text-primary" };
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -26,13 +26,13 @@ export function SiteHeader() {
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/10 bg-nav-bg backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-        <div className="flex items-center gap-8">
+    <nav className="sticky top-0 z-50 border-b border-border/70 bg-surface/95 backdrop-blur-md">
+      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between px-5 lg:px-8">
+        <div className="flex items-center gap-6">
           <Link to="/" aria-label="Privorn home" className="block">
-            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-6 w-auto" />
+            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-5 w-auto" />
           </Link>
-          <div className="hidden md:flex md:items-center md:gap-x-8">
+          <div className="hidden md:flex md:items-center md:gap-x-6">
             <Link to="/" className={navLinkClass} activeOptions={{ exact: true }} activeProps={activeProps}>
               Home
             </Link>
@@ -55,7 +55,7 @@ export function SiteHeader() {
               </button>
               {productsOpen && (
                 <div className="absolute left-0 top-full w-64 pt-3">
-                  <div className="animate-in fade-in slide-in-from-top-1 rounded-md border border-border bg-surface p-2 shadow-lg duration-200">
+                  <div className="animate-in fade-in slide-in-from-top-1 rounded-md border border-border bg-surface p-2 shadow-sm duration-200">
                     {products.map((p) => (
                       <Link
                         key={p.slug}
@@ -82,7 +82,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="btn-motion btn-glow hidden rounded-full bg-primary px-5 py-2.5 text-base font-medium text-primary-foreground hover:bg-primary-hover sm:inline-flex"
+            className="btn-motion btn-glow hidden rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:bg-foreground/90 sm:inline-flex"
           >
             Start a Project
           </Link>
@@ -91,7 +91,7 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-10 place-items-center rounded-sm text-nav-text ring-1 ring-white/20 transition-colors hover:bg-white/10 md:hidden"
+            className="grid size-8 place-items-center rounded-sm text-foreground ring-1 ring-border transition-colors hover:bg-primary/10 md:hidden"
           >
             {open ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
@@ -99,17 +99,16 @@ export function SiteHeader() {
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             ) : (
-              <span className="space-y-1.5">
-                <span className="block h-px w-5 bg-nav-text" />
-                <span className="block h-px w-5 bg-nav-text" />
-                <span className="block h-px w-5 bg-nav-text" />
+                <span className="space-y-1">
+                <span className="block h-px w-4 bg-foreground" />
+                <span className="block h-px w-4 bg-foreground" />
               </span>
             )}
           </button>
         </div>
       </div>
       {open && (
-        <div className="animate-in fade-in slide-in-from-top-2 border-t border-white/10 bg-nav-bg duration-200 md:hidden">
+        <div className="animate-in fade-in slide-in-from-top-2 border-t border-border bg-background duration-200 md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
             <Link to="/" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted">
               Home
@@ -132,7 +131,7 @@ export function SiteHeader() {
                   mobileProductsOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                 }`}
               >
-                <div className="flex min-h-0 flex-col gap-1 border-l border-white/20 pl-4 pt-1">
+                <div className="flex min-h-0 flex-col gap-1 border-l border-border pl-4 pt-1">
                   {products.map((p) => (
                     <Link
                       key={p.slug}

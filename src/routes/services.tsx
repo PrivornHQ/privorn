@@ -61,7 +61,7 @@ function Services() {
         </div>
       </section>
 
-      <section className="py-14">
+      <section className="light-section py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-px bg-hairline sm:grid-cols-2">
             {services.map((service, i) => (
@@ -87,7 +87,7 @@ function Services() {
         </div>
       </section>
 
-      <section className="bg-surface py-16">
+      <section className="light-section bg-surface py-16">
         <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
             Not sure where to start?
@@ -97,7 +97,7 @@ function Services() {
           </p>
           <Link
             to="/contact"
-            className="btn-motion btn-glow mt-10 inline-flex rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+            className="btn-motion btn-glow mt-10 inline-flex rounded-sm bg-foreground px-8 py-4 text-sm font-medium text-background hover:bg-foreground/90"
           >
             Contact Us
           </Link>

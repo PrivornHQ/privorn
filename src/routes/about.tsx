@@ -59,7 +59,7 @@ function About() {
         </div>
       </section>
 
-      <section className="border-b border-hairline bg-surface/30 py-14">
+      <section className="light-section border-b border-hairline bg-surface/30 py-14">
         <div className="mx-auto grid max-w-7xl gap-px bg-hairline px-6 lg:grid-cols-3 lg:px-8">
           {blocks.map((b, i) => (
             <Reveal key={b.heading} delay={i * 90} className="bg-surface p-10">
@@ -70,7 +70,7 @@ function About() {
         </div>
       </section>
 
-      <section className="py-14">
+      <section className="light-section py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <h2 className="font-display text-3xl font-medium text-foreground">Why businesses choose Privorn</h2>
           <div className="mt-12 grid gap-10 sm:grid-cols-2">
@@ -86,7 +86,7 @@ function About() {
           </div>
           <Link
             to="/contact"
-            className="btn-motion btn-glow mt-14 inline-flex rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+            className="btn-motion btn-glow mt-14 inline-flex rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background hover:bg-foreground/90"
           >
             Start a Project
           </Link>

@@ -46,7 +46,7 @@ function Home() {
               <div style={{ "--enter-delay": "270ms" } as React.CSSProperties} className="enter-up mt-10 flex flex-wrap gap-4">
                 <Link
                   to="/products"
-                  className="btn-motion btn-glow group inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground ring-1 ring-primary hover:bg-primary-hover"
+                  className="btn-motion btn-glow group inline-flex items-center gap-2 rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background ring-1 ring-foreground hover:bg-foreground/90"
                 >
                   Explore Our Products <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </Link>
@@ -85,7 +85,7 @@ function Home() {
       </section>
 
 
-      <section className="border-y border-hairline bg-surface/30 py-16">
+      <section className="light-section border-y border-hairline bg-surface/30 py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[56ch] lg:max-w-[48ch]">
@@ -125,7 +125,7 @@ function Home() {
 
       <ProductRail />
 
-      <section className="border-t border-hairline py-16">
+      <section className="light-section border-t border-hairline py-16">
         <div className="mx-auto mb-10 max-w-7xl px-6 lg:px-8">
           <Reveal as="h2" className="text-center font-display text-3xl font-medium text-foreground">What We Do</Reveal>
         </div>
@@ -146,7 +146,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="relative bg-surface py-16">
+      <section className="light-section relative bg-surface py-16">
         <Reveal className="mx-auto max-w-7xl px-6 text-center lg:px-8">
           <h2 className="font-display text-4xl font-semibold tracking-tight text-foreground">
             Let's Build Something Powerful.
@@ -158,7 +158,7 @@ function Home() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="btn-motion btn-glow rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground ring-1 ring-primary hover:bg-primary-hover"
+              className="btn-motion btn-glow rounded-sm bg-foreground px-8 py-4 text-sm font-medium text-background ring-1 ring-foreground hover:bg-foreground/90"
             >
               Start a Project
             </Link>

@@ -48,7 +48,7 @@ function Contact() {
         </div>
       </section>
 
-      <section className="py-14">
+      <section className="light-section py-14">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[1.4fr_1fr] lg:px-8">
           <form onSubmit={onSubmit} className="space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">
@@ -100,7 +100,7 @@ function Contact() {
             </div>
             <button
               type="submit"
-              className="btn-motion btn-glow rounded-sm bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+              className="btn-motion btn-glow rounded-sm bg-foreground px-8 py-4 text-sm font-medium text-background hover:bg-foreground/90"
             >
               Submit
             </button>

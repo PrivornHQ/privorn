@@ -12,7 +12,7 @@ export function ProductRail() {
   };
 
   return (
-    <section className="overflow-hidden py-16">
+    <section className="light-section overflow-hidden py-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-8 flex items-center justify-between gap-6">
           <h2 className="font-display text-3xl font-medium text-foreground">Our Products</h2>
@@ -42,9 +42,9 @@ export function ProductRail() {
           {products.map((product) => (
             <article
               key={product.slug}
-              className="lift-card group w-[300px] shrink-0 snap-start rounded-lg border border-border bg-surface p-6 sm:w-[330px]"
+              className="lift-card group flex w-[300px] shrink-0 snap-start flex-col rounded-lg border border-border bg-surface p-5 sm:w-[330px]"
             >
-              <div className="relative mb-6 overflow-hidden rounded-md">
+              <div className="relative mb-5 overflow-hidden rounded-md bg-surface-alt ring-1 ring-border">
                 <img
                   src={product.image}
                   alt={`${product.name} interface preview`}
@@ -57,12 +57,12 @@ export function ProductRail() {
                   {product.status}
                 </span>
               </div>
-              <h3 className="text-lg font-medium text-foreground">{product.name}</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-foreground">{product.name}</h3>
               <p className="mt-2 max-w-[40ch] text-sm text-muted-foreground">{product.short}</p>
               <Link
                 to="/products/$slug"
                 params={{ slug: product.slug }}
-                className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-primary transition-all group-hover:gap-3 hover:text-foreground"
+                className="mt-6 inline-flex items-center gap-1.5 border-t border-border pt-4 text-xs font-semibold uppercase tracking-widest text-primary transition-all group-hover:gap-3 hover:text-primary-hover"
               >
                 Explore <span aria-hidden="true">→</span>
               </Link>
