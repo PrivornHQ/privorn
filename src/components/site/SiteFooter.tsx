@@ -2,11 +2,11 @@ import { Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/privorn-logo.png.asset.json";
 import { products } from "@/lib/products";
 
-const linkClass = "text-sm text-white/70 transition-colors hover:text-primary-hover";
+const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-background py-10 text-foreground">
+    <footer className="border-t border-border bg-surface py-10 text-foreground">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-8 flex items-center gap-3 border-b border-border pb-4">
           <span className="h-px w-8 bg-primary" aria-hidden="true" />
@@ -66,13 +66,13 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-col justify-between border-t border-border pt-6 md:flex-row">
           <p className="text-xs text-muted-foreground">© 2026 Privorn Technology Solutions. All rights reserved.</p>
           <div className="mt-3 flex gap-4 md:mt-0">
-            <a href="#" className="text-xs text-muted-foreground transition-colors hover:text-primary-hover hover:underline hover:underline-offset-4">
+            <a href="#" className="text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4">
               Twitter
             </a>
-            <a href="#" className="text-xs text-muted-foreground transition-colors hover:text-primary-hover hover:underline hover:underline-offset-4">
+            <a href="#" className="text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4">
               LinkedIn
             </a>
-            <a href="#" className="text-xs text-muted-foreground transition-colors hover:text-primary-hover hover:underline hover:underline-offset-4">
+            <a href="#" className="text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4">
               GitHub
             </a>
           </div>

@@ -23,7 +23,7 @@ function ProductsIndex() {
     <>
       <section className="border-b border-hairline py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <p className="font-display text-sm font-medium uppercase tracking-widest text-primary">Our Products</p>
+          <p className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">Our Products</p>
           <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Built in-house, proven in the field.
           </h1>
@@ -49,7 +49,7 @@ function ProductsIndex() {
                   height={512}
                   className="aspect-[16/10] w-full rounded-md object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-accent/15 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-accent ring-1 ring-accent/30 backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full bg-surface/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground ring-1 ring-border backdrop-blur">
                   {product.status}
                 </span>
               </div>

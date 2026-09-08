@@ -51,8 +51,8 @@ function ProductPage() {
         <div className="pointer-events-none absolute inset-0 grid-field" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-accent ring-1 ring-accent/30">
-              <span className="size-1.5 rounded-full bg-accent" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground ring-1 ring-border">
+              <span className="size-1.5 rounded-full bg-primary" />
               {product.status}
             </span>
 
@@ -65,13 +65,13 @@ function ProductPage() {
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="inline-flex rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background ring-1 ring-foreground transition-colors hover:bg-foreground/90 hover:ring-foreground/90"
+                className="inline-flex rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
               >
                 Request a Demo
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex rounded-sm bg-surface px-6 py-3 text-sm font-medium text-primary ring-1 ring-primary transition-colors hover:bg-primary/10"
+                className="inline-flex rounded-md border border-border bg-surface px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               >
                 Contact Us
               </Link>
@@ -87,9 +87,9 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="light-section border-b border-hairline bg-surface/30 py-14">
+      <section className="light-section border-b border-hairline bg-muted py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">Overview</h2>
+          <h2 className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">Overview</h2>
           <p className="mt-6 max-w-[70ch] text-pretty text-xl leading-snug text-foreground">{product.overview}</p>
         </div>
       </section>
@@ -99,8 +99,8 @@ function ProductPage() {
           <h2 className="font-display text-3xl font-medium text-foreground">Key features</h2>
           <div className="mt-12 grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-3">
             {product.features.map((feature) => (
-              <div key={feature.title} className="bg-background p-10">
-                <div className="mb-6 flex size-8 items-center justify-center rounded bg-accent/15 text-accent">
+              <div key={feature.title} className="bg-surface p-10">
+                <div className="mb-6 flex size-8 items-center justify-center rounded-md bg-muted text-foreground">
                   <span className="size-4 border-2 border-current rounded-sm" />
                 </div>
                 <h3 className="font-medium text-foreground">{feature.title}</h3>
@@ -111,7 +111,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="light-section border-y border-hairline bg-surface/30 py-14">
+      <section className="light-section border-y border-hairline bg-muted py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <h2 className="font-display text-3xl font-medium text-foreground">Screenshots</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
@@ -152,13 +152,13 @@ function ProductPage() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="rounded-sm bg-foreground px-8 py-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+              className="rounded-md bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               Request a Demo
             </Link>
             <Link
               to="/products"
-              className="rounded-sm bg-surface px-8 py-4 text-sm font-medium text-primary ring-1 ring-primary transition-colors hover:bg-primary/10"
+              className="rounded-md border border-border bg-surface px-8 py-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
               All Products
             </Link>

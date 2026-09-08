@@ -32,7 +32,7 @@ function Home() {
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="max-w-[56ch] lg:max-w-[42ch]">
-              <span style={{ "--enter-delay": "0ms" } as React.CSSProperties} className="enter-up inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground ring-1 ring-border">
+              <span style={{ "--enter-delay": "0ms" } as React.CSSProperties} className="enter-up inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground ring-1 ring-border">
                 <span className="size-1.5 rounded-full bg-primary" />
                 Privorn · Software &amp; Solutions
               </span>
@@ -46,13 +46,13 @@ function Home() {
               <div style={{ "--enter-delay": "270ms" } as React.CSSProperties} className="enter-up mt-10 flex flex-wrap gap-4">
                 <Link
                   to="/products"
-                  className="btn-motion btn-glow group inline-flex items-center gap-2 rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background ring-1 ring-foreground hover:bg-foreground/90"
+                  className="btn-motion btn-glow group inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
                 >
                   Explore Our Products <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </Link>
                 <Link
                   to="/contact"
-                  className="btn-motion inline-flex items-center rounded-sm bg-surface px-6 py-3 text-sm font-medium text-primary ring-1 ring-primary hover:bg-primary/10"
+                  className="btn-motion inline-flex items-center rounded-md border border-border bg-surface px-6 py-3 text-sm font-medium text-foreground hover:bg-muted"
                 >
                   Start a Project
                 </Link>
@@ -85,11 +85,11 @@ function Home() {
       </section>
 
 
-      <section className="light-section border-y border-hairline bg-surface/30 py-16">
+      <section className="light-section border-y border-hairline bg-muted py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[56ch] lg:max-w-[48ch]">
-              <h2 className="font-display text-sm font-medium uppercase tracking-widest text-primary">About Privorn</h2>
+              <h2 className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">About Privorn</h2>
               <p className="mt-6 text-pretty text-2xl leading-snug text-foreground">
                 We develop our own innovative software products while engineering custom solutions tailored to how each
                 business and organization actually operates.
@@ -114,7 +114,7 @@ function Home() {
               { value: "24/7", label: "Support after launch" },
             ].map((stat, i) => (
               <Reveal key={stat.label} delay={i * 80}>
-                <dt className="font-display text-3xl font-semibold tracking-tight text-primary">{stat.value}</dt>
+                <dt className="font-display text-3xl font-semibold tracking-tight text-foreground">{stat.value}</dt>
                 <dd className="mt-2 text-sm text-muted-foreground">{stat.label}</dd>
               </Reveal>
             ))}
@@ -136,7 +136,7 @@ function Home() {
               delay={Math.min(i, 4) * 70}
               className="lift-card group w-[300px] shrink-0 snap-start rounded-md border border-border bg-surface p-8 sm:w-[340px]"
             >
-              <div className="mb-6 flex size-10 items-center justify-center rounded bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
+              <div className="mb-6 flex size-10 items-center justify-center rounded-md bg-muted text-foreground transition-transform duration-300 group-hover:scale-110">
                 <span className={service.glyph} />
               </div>
               <h3 className="font-medium text-foreground">{service.title}</h3>
@@ -158,13 +158,13 @@ function Home() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="btn-motion btn-glow rounded-sm bg-foreground px-8 py-4 text-sm font-medium text-background ring-1 ring-foreground hover:bg-foreground/90"
+              className="btn-motion btn-glow rounded-md bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
             >
               Start a Project
             </Link>
             <Link
               to="/contact"
-              className="btn-motion rounded-sm bg-surface px-8 py-4 text-sm font-medium text-primary ring-1 ring-primary hover:bg-primary/10"
+              className="btn-motion rounded-md border border-border bg-surface px-8 py-4 text-sm font-medium text-foreground hover:bg-muted"
             >
               Contact Us
             </Link>

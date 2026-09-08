@@ -62,7 +62,7 @@ export function SiteHeader() {
                         to="/products/$slug"
                         params={{ slug: p.slug }}
                         onClick={() => setProductsOpen(false)}
-                        className="block rounded-sm px-3 py-2.5 text-base text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary-hover"
+                        className="block rounded-sm px-3 py-2.5 text-base text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                       >
                         {p.name}
                       </Link>
@@ -82,7 +82,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="btn-motion btn-glow hidden rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:bg-foreground/90 sm:inline-flex"
+            className="btn-motion btn-glow hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary-hover sm:inline-flex"
           >
             Start a Project
           </Link>
@@ -91,7 +91,7 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-8 place-items-center rounded-sm text-foreground ring-1 ring-border transition-colors hover:bg-primary/10 md:hidden"
+            className="grid size-8 place-items-center rounded-sm text-foreground ring-1 ring-border transition-colors hover:bg-muted md:hidden"
           >
             {open ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
@@ -99,7 +99,7 @@ export function SiteHeader() {
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             ) : (
-                <span className="space-y-1">
+              <span className="space-y-1">
                 <span className="block h-px w-4 bg-foreground" />
                 <span className="block h-px w-4 bg-foreground" />
               </span>
@@ -108,7 +108,7 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <div className="animate-in fade-in slide-in-from-top-2 border-t border-border bg-background duration-200 md:hidden">
+        <div className="animate-in fade-in slide-in-from-top-2 border-t border-border bg-surface duration-200 md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
             <Link to="/" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted">
               Home

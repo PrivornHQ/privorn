@@ -53,7 +53,7 @@ export function ProductRail() {
                   height={512}
                   className="aspect-[16/10] w-full rounded-md object-cover outline-1 -outline-offset-1 outline-white/5 transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-accent/15 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-accent ring-1 ring-accent/30 backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full bg-surface/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground ring-1 ring-border backdrop-blur">
                   {product.status}
                 </span>
               </div>

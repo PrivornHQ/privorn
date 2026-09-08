@@ -26,7 +26,7 @@ const serviceOptions = [
 ];
 
 const fieldClass =
-  "mt-2 w-full rounded-sm border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:ring-1 focus:ring-primary";
+  "mt-2 w-full rounded-md border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:ring-1 focus:ring-primary";
 const labelClass = "block text-xs font-medium uppercase tracking-widest text-muted-foreground";
 
 function Contact() {
@@ -41,7 +41,7 @@ function Contact() {
     <>
       <section className="border-b border-hairline py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <p className="font-display text-sm font-medium uppercase tracking-widest text-primary">Contact</p>
+          <p className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">Contact</p>
           <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Tell us about your project.
           </h1>
@@ -100,7 +100,7 @@ function Contact() {
             </div>
             <button
               type="submit"
-              className="btn-motion btn-glow rounded-sm bg-foreground px-8 py-4 text-sm font-medium text-background hover:bg-foreground/90"
+              className="btn-motion btn-glow rounded-md bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
             >
               Submit
             </button>
@@ -127,13 +127,13 @@ function Contact() {
             <div>
               <h2 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Social</h2>
               <div className="mt-3 flex gap-6">
-                <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
                   Twitter
                 </a>
-                <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
                   LinkedIn
                 </a>
-                <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
                   GitHub
                 </a>
               </div>

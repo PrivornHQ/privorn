@@ -47,7 +47,7 @@ function About() {
     <>
       <section className="border-b border-hairline py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal as="p" className="font-display text-sm font-medium uppercase tracking-widest text-primary">About Privorn</Reveal>
+          <Reveal as="p" className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">About Privorn</Reveal>
           <h1 className="mt-6 max-w-[22ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Who we are.
           </h1>
@@ -59,7 +59,7 @@ function About() {
         </div>
       </section>
 
-      <section className="light-section border-b border-hairline bg-surface/30 py-14">
+      <section className="light-section border-b border-hairline bg-muted py-14">
         <div className="mx-auto grid max-w-7xl gap-px bg-hairline px-6 lg:grid-cols-3 lg:px-8">
           {blocks.map((b, i) => (
             <Reveal key={b.heading} delay={i * 90} className="bg-surface p-10">
@@ -76,7 +76,7 @@ function About() {
           <div className="mt-12 grid gap-10 sm:grid-cols-2">
             {reasons.map((r, i) => (
               <Reveal key={r.title} delay={i * 80} className="group">
-                <div className="mb-4 flex size-8 items-center justify-center rounded bg-accent/15 text-accent transition-transform duration-300 group-hover:scale-110">
+                <div className="mb-4 flex size-8 items-center justify-center rounded-md bg-muted text-foreground transition-transform duration-300 group-hover:scale-110">
                   <span className="size-4 border-2 border-current rounded-sm" />
                 </div>
                 <h3 className="font-medium text-foreground">{r.title}</h3>
@@ -86,7 +86,7 @@ function About() {
           </div>
           <Link
             to="/contact"
-            className="btn-motion btn-glow mt-14 inline-flex rounded-sm bg-foreground px-6 py-3 text-sm font-medium text-background hover:bg-foreground/90"
+            className="btn-motion btn-glow mt-14 inline-flex rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
           >
             Start a Project
           </Link>
