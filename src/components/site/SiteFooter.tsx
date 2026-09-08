@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/privorn-logo.png.asset.json";
+import logo from "@/assets/logo.png";
 import { products } from "@/lib/products";
 
 const linkClass = "text-sm text-nav-muted transition-colors hover:text-nav-text";
@@ -24,7 +24,7 @@ export function SiteFooter() {
         </div>
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="logo-on-dark h-6 w-auto" />
+            <img src={logo} alt="Privorn" width={150} height={26} className="h-6 w-auto" />
             <p className="mt-5 max-w-[38ch] text-sm leading-relaxed text-nav-muted">
               An established technology firm developing proprietary software products and custom digital solutions for the
               modern enterprise.

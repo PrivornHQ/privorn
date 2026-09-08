@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroImage from "@/assets/hero-schematic.jpg";
+import heroImage from "@/assets/product-pos.jpg";
 import { ProductRail } from "@/components/site/ProductRail";
 import { services } from "@/lib/services";
 import { Reveal } from "@/components/site/Reveal";
@@ -78,14 +78,14 @@ function Home() {
               <figure className="overflow-hidden rounded-sm ring-1 ring-border">
                 <img
                   src={heroImage}
-                  alt="Abstract technical schematic of glowing circuits and machined components"
+                  alt="Privorn software dashboard showing sales, inventory and business analytics"
                   width={1024}
-                  height={1024}
-                  className="aspect-square h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+                  height={640}
+                  className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
                 />
                 <figcaption className="flex items-center justify-between border-t border-hairline bg-surface px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                  <span>Systems in production</span>
-                  <span>Privorn atelier</span>
+                  <span>Software in production</span>
+                  <span>Privorn product suite</span>
                 </figcaption>
               </figure>
             </div>
@@ -180,6 +180,60 @@ function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="light-section border-t border-hairline bg-muted py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <Reveal className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+            <div>
+              <p className="font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
+                How we work
+              </p>
+              <h2 className="mt-4 max-w-[14ch] font-display text-3xl font-medium tracking-tight text-foreground lg:text-4xl">
+                A clear path from first conversation to useful software.
+              </h2>
+            </div>
+            <div className="grid gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2">
+              {[
+                { n: "01", title: "Understand", body: "We learn how your business works, where time is lost and what success should look like." },
+                { n: "02", title: "Shape", body: "We turn the opportunity into a practical scope, interface and delivery plan before building." },
+                { n: "03", title: "Build", body: "You see working software early, with decisions kept visible and feedback built into the process." },
+                { n: "04", title: "Stay close", body: "After launch, we improve, support and extend the system as your business changes." },
+              ].map((step, i) => (
+                <Reveal key={step.n} delay={i * 70} className="bg-surface p-7">
+                  <span className="font-display text-xs tracking-[0.16em] text-primary">{step.n}</span>
+                  <h3 className="mt-7 font-display text-lg font-medium text-foreground">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                </Reveal>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="light-section border-t border-hairline py-20">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
+          <Reveal>
+            <p className="font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
+              Direct by design
+            </p>
+            <h2 className="mt-4 max-w-[18ch] font-display text-3xl font-medium tracking-tight text-foreground lg:text-4xl">
+              The people shaping the work stay close to the work.
+            </h2>
+          </Reveal>
+          <Reveal delay={100} className="border-l-2 border-primary pl-6 lg:pl-8">
+            <p className="text-pretty text-lg leading-relaxed text-foreground/90">
+              Privorn is an independent software company, so you get direct communication, thoughtful decisions and one
+              accountable partner from strategy through support.
+            </p>
+            <Link
+              to="/about"
+              className="mt-7 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground transition-colors hover:text-primary"
+            >
+              Why Privorn <span aria-hidden="true">→</span>
+            </Link>
+          </Reveal>
         </div>
       </section>
 
