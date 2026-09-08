@@ -1,11 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import logo from "@/assets/logo.png";
+import wordmark from "@/assets/wdlogo.png";
 import { products } from "@/lib/products";
 
 const navLinkClass =
-  "link-underline text-[13px] font-medium tracking-wide text-nav-muted transition-colors hover:text-nav-text";
-const activeProps = { className: "link-underline text-[13px] font-medium tracking-wide text-nav-text" };
+  "link-underline inline-flex h-full items-center text-[13px] font-medium tracking-wide text-nav-muted transition-colors hover:text-nav-text";
+const activeProps = {
+  className: "link-underline inline-flex h-full items-center text-[13px] font-medium tracking-wide text-nav-text",
+};
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -29,13 +32,11 @@ export function SiteHeader() {
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-nav-bg/95 text-nav-text backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
         <div className="flex items-center gap-10">
-          <Link to="/" aria-label="Privorn home" className="flex items-center gap-2.5">
-            <img src={logo} alt="" width={150} height={26} className="h-7 w-7 object-contain" />
-            <span className="font-display text-[18px] font-semibold leading-none tracking-[-0.02em] text-nav-text">
-              Privorn
-            </span>
+          <Link to="/" aria-label="Privorn home" className="flex h-full items-center gap-2.5">
+            <img src={logo} alt="" width={150} height={26} className="h-5 w-5 object-contain" />
+            <img src={wordmark} alt="Privorn" width={1280} height={256} className="h-[24px] w-auto object-contain" />
           </Link>
-          <div className="hidden md:flex md:items-center md:gap-x-7">
+          <div className="hidden h-full md:flex md:items-center md:gap-x-7">
             <Link to="/" className={navLinkClass} activeOptions={{ exact: true }} activeProps={activeProps}>
               Home
             </Link>
