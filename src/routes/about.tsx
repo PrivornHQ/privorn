@@ -45,9 +45,12 @@ const reasons = [
 function About() {
   return (
     <>
-      <section className="border-b border-hairline py-14 lg:py-20">
+      <section className="border-b border-hairline py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal as="p" className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">About Privorn</Reveal>
+          <Reveal as="p" className="inline-flex items-center gap-3 font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
+            <span className="h-px w-8 bg-primary" aria-hidden="true" />
+            About Privorn
+          </Reveal>
           <h1 className="mt-6 max-w-[22ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Who we are.
           </h1>
@@ -86,7 +89,7 @@ function About() {
           </div>
           <Link
             to="/contact"
-            className="btn-motion btn-glow mt-14 inline-flex rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+            className="btn-cta mt-14 inline-flex rounded-sm bg-nav-bg px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f3efe6] hover:bg-[#121c1e]"
           >
             Start a Project
           </Link>

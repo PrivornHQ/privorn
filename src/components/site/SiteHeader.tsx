@@ -4,13 +4,13 @@ import logoAsset from "@/assets/privorn-logo.png.asset.json";
 import { products } from "@/lib/products";
 
 const navLinkClass =
-  "link-underline text-sm font-medium text-nav-muted transition-colors hover:text-nav-text";
-const activeProps = { className: "link-underline text-sm font-medium text-primary" };
+  "link-underline text-[13px] font-medium tracking-wide text-nav-muted transition-colors hover:text-nav-text";
+const activeProps = { className: "link-underline text-[13px] font-medium tracking-wide text-nav-text" };
 
 function Chevron({ open }: { open: boolean }) {
   return (
     <span
-      className={`size-4 shrink-0 text-nav-text transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+      className={`size-3.5 shrink-0 text-current transition-transform duration-200 ${open ? "rotate-180" : ""}`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
@@ -26,13 +26,13 @@ export function SiteHeader() {
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border/70 bg-surface/95 backdrop-blur-md">
-      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between px-5 lg:px-8">
-        <div className="flex items-center gap-6">
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-nav-bg/95 text-nav-text backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
+        <div className="flex items-center gap-10">
           <Link to="/" aria-label="Privorn home" className="block">
-            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="h-5 w-auto" />
+            <img src={logoAsset.url} alt="Privorn" width={150} height={26} className="logo-on-dark h-[18px] w-auto" />
           </Link>
-          <div className="hidden md:flex md:items-center md:gap-x-6">
+          <div className="hidden md:flex md:items-center md:gap-x-7">
             <Link to="/" className={navLinkClass} activeOptions={{ exact: true }} activeProps={activeProps}>
               Home
             </Link>
@@ -48,23 +48,24 @@ export function SiteHeader() {
                 onBlur={(e) => {
                   if (!e.currentTarget.parentElement?.contains(e.relatedTarget)) setProductsOpen(false);
                 }}
-                className={`${navLinkClass} flex items-center gap-1`}
+                className={`${navLinkClass} flex items-center gap-1.5`}
               >
                 Products
                 <Chevron open={productsOpen} />
               </button>
               {productsOpen && (
-                <div className="absolute left-0 top-full w-64 pt-3">
-                  <div className="animate-in fade-in slide-in-from-top-1 rounded-md border border-border bg-surface p-2 shadow-sm duration-200">
+                <div className="absolute left-0 top-full w-72 pt-4">
+                  <div className="animate-in fade-in slide-in-from-top-1 overflow-hidden rounded-sm border border-white/10 bg-nav-bg p-1.5 shadow-xl duration-200">
                     {products.map((p) => (
                       <Link
                         key={p.slug}
                         to="/products/$slug"
                         params={{ slug: p.slug }}
                         onClick={() => setProductsOpen(false)}
-                        className="block rounded-sm px-3 py-2.5 text-base text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        className="block rounded-sm px-3.5 py-3 text-sm text-nav-muted transition-colors hover:bg-white/5 hover:text-nav-text"
                       >
-                        {p.name}
+                        <span className="block font-medium text-nav-text">{p.name}</span>
+                        <span className="mt-0.5 block text-xs text-nav-muted">{p.category}</span>
                       </Link>
                     ))}
                   </div>
@@ -82,7 +83,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="btn-motion btn-glow hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary-hover sm:inline-flex"
+            className="btn-cta hidden sm:inline-flex items-center rounded-sm bg-[#f3efe6] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0c1415] hover:bg-white"
           >
             Start a Project
           </Link>
@@ -91,7 +92,7 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-8 place-items-center rounded-sm text-foreground ring-1 ring-border transition-colors hover:bg-muted md:hidden"
+            className="grid size-9 place-items-center rounded-sm text-nav-text ring-1 ring-white/15 transition-colors hover:bg-white/5 md:hidden"
           >
             {open ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
@@ -99,21 +100,21 @@ export function SiteHeader() {
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             ) : (
-              <span className="space-y-1">
-                <span className="block h-px w-4 bg-foreground" />
-                <span className="block h-px w-4 bg-foreground" />
+              <span className="space-y-1.5">
+                <span className="block h-px w-4 bg-nav-text" />
+                <span className="block h-px w-4 bg-nav-text" />
               </span>
             )}
           </button>
         </div>
       </div>
       {open && (
-        <div className="animate-in fade-in slide-in-from-top-2 border-t border-border bg-surface duration-200 md:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
-            <Link to="/" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted">
+        <div className="animate-in fade-in slide-in-from-top-2 border-t border-white/10 bg-nav-bg duration-200 md:hidden">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5">
+            <Link to="/" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted hover:text-nav-text">
               Home
             </Link>
-            <Link to="/about" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted">
+            <Link to="/about" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted hover:text-nav-text">
               About
             </Link>
             <div className="flex flex-col">
@@ -131,7 +132,7 @@ export function SiteHeader() {
                   mobileProductsOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                 }`}
               >
-                <div className="flex min-h-0 flex-col gap-1 border-l border-border pl-4 pt-1">
+                <div className="flex min-h-0 flex-col gap-1 border-l border-white/15 pl-4 pt-1">
                   {products.map((p) => (
                     <Link
                       key={p.slug}
@@ -146,11 +147,18 @@ export function SiteHeader() {
                 </div>
               </div>
             </div>
-            <Link to="/services" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted">
+            <Link to="/services" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted hover:text-nav-text">
               Services
             </Link>
-            <Link to="/contact" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted">
+            <Link to="/contact" onClick={() => setOpen(false)} className="py-2.5 text-base text-nav-muted hover:text-nav-text">
               Contact
+            </Link>
+            <Link
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="btn-cta mt-3 inline-flex items-center justify-center rounded-sm bg-[#f3efe6] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0c1415]"
+            >
+              Start a Project
             </Link>
           </div>
         </div>

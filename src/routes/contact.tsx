@@ -39,9 +39,12 @@ function Contact() {
 
   return (
     <>
-      <section className="border-b border-hairline py-14 lg:py-20">
+      <section className="border-b border-hairline py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <p className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">Contact</p>
+          <p className="inline-flex items-center gap-3 font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
+            <span className="h-px w-8 bg-primary" aria-hidden="true" />
+            Contact
+          </p>
           <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Tell us about your project.
           </h1>
@@ -100,7 +103,7 @@ function Contact() {
             </div>
             <button
               type="submit"
-              className="btn-motion btn-glow rounded-md bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+              className="btn-cta rounded-sm bg-nav-bg px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f3efe6] hover:bg-[#121c1e]"
             >
               Submit
             </button>

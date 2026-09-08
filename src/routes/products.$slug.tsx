@@ -141,24 +141,24 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="light-section bg-surface py-16">
+      <section className="bg-nav-bg py-16 text-nav-text">
         <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <h2 className="font-display text-4xl font-semibold tracking-tight text-foreground">
+          <h2 className="font-display text-4xl font-semibold tracking-tight text-nav-text">
             Get started with {product.name}.
           </h2>
-          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-lg text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-lg text-nav-muted">
             Book a walkthrough with our team and see how {product.name} fits your organization.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="rounded-md bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+              className="btn-cta rounded-sm bg-[#f3efe6] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0c1415] hover:bg-white"
             >
               Request a Demo
             </Link>
             <Link
               to="/products"
-              className="rounded-md border border-border bg-surface px-8 py-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              className="btn-motion rounded-sm border border-white/15 px-8 py-3.5 text-[13px] font-medium text-nav-text hover:bg-white/5"
             >
               All Products
             </Link>

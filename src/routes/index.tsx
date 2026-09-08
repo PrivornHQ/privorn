@@ -26,90 +26,118 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="relative overflow-hidden py-14 lg:py-20">
+      <section className="relative overflow-hidden py-16 lg:py-24">
         <div className="pointer-events-none absolute inset-0 grid-field" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 glow-field" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="max-w-[56ch] lg:max-w-[42ch]">
-              <span style={{ "--enter-delay": "0ms" } as React.CSSProperties} className="enter-up inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground ring-1 ring-border">
-                <span className="size-1.5 rounded-full bg-primary" />
-                Privorn · Software &amp; Solutions
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-16">
+            <div className="max-w-[58ch]">
+              <span
+                style={{ "--enter-delay": "0ms" } as React.CSSProperties}
+                className="enter-up inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground"
+              >
+                <span className="h-px w-8 bg-primary" aria-hidden="true" />
+                Privorn · Est. software house
               </span>
-              <h1 style={{ "--enter-delay": "90ms" } as React.CSSProperties} className="enter-up mt-7 text-balance font-display text-5xl font-semibold leading-[1.05] tracking-tight text-foreground lg:text-7xl">
-                Technology Built for Growth.
+              <h1
+                style={{ "--enter-delay": "90ms" } as React.CSSProperties}
+                className="enter-up mt-7 text-balance font-display text-5xl font-semibold leading-[1.04] tracking-tight text-foreground lg:text-7xl"
+              >
+                Technology built for lasting growth.
               </h1>
-              <p style={{ "--enter-delay": "180ms" } as React.CSSProperties} className="enter-up mt-6 text-pretty text-lg leading-relaxed text-muted-foreground">
-                Privorn builds powerful software, intelligent automation, websites, AI solutions, and custom digital systems
-                that help businesses operate smarter and grow.
+              <p
+                style={{ "--enter-delay": "180ms" } as React.CSSProperties}
+                className="enter-up mt-7 text-pretty text-lg leading-relaxed text-muted-foreground"
+              >
+                We design proprietary products and custom systems — software, websites, AI, and automation — so
+                organizations can operate with clarity and scale with confidence.
               </p>
-              <div style={{ "--enter-delay": "270ms" } as React.CSSProperties} className="enter-up mt-10 flex flex-wrap gap-4">
+              <div
+                style={{ "--enter-delay": "270ms" } as React.CSSProperties}
+                className="enter-up mt-10 flex flex-wrap items-center gap-4"
+              >
                 <Link
                   to="/products"
-                  className="btn-motion btn-glow group inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+                  className="btn-motion btn-glow group inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-[13px] font-medium text-primary-foreground hover:bg-primary-hover"
                 >
-                  Explore Our Products <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  Explore our products{" "}
+                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
                 </Link>
                 <Link
                   to="/contact"
-                  className="btn-motion inline-flex items-center rounded-md border border-border bg-surface px-6 py-3 text-sm font-medium text-foreground hover:bg-muted"
+                  className="btn-motion inline-flex items-center rounded-sm border border-border bg-surface px-6 py-3.5 text-[13px] font-medium text-foreground hover:bg-muted"
                 >
-                  Start a Project
+                  Start a project
                 </Link>
               </div>
             </div>
             <div style={{ "--enter-delay": "260ms" } as React.CSSProperties} className="enter-soft relative hidden lg:block">
-              <img
-                src={heroImage}
-                alt="Abstract technical schematic of glowing circuits and machined components"
-                width={1024}
-                height={1024}
-                className="h-[480px] w-[480px] rounded-lg object-cover ring-1 ring-border transition-transform duration-700 hover:scale-[1.02]"
-              />
+              <div className="absolute -left-4 top-8 hidden h-[calc(100%-4rem)] w-px bg-hairline xl:block" aria-hidden="true" />
+              <figure className="overflow-hidden rounded-sm ring-1 ring-border">
+                <img
+                  src={heroImage}
+                  alt="Abstract technical schematic of glowing circuits and machined components"
+                  width={1024}
+                  height={1024}
+                  className="aspect-square h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+                />
+                <figcaption className="flex items-center justify-between border-t border-hairline bg-surface px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                  <span>Systems in production</span>
+                  <span>Privorn atelier</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
 
-          <div style={{ "--enter-delay": "360ms" } as React.CSSProperties} className="enter-up mt-16 grid gap-6 border-t border-hairline pt-8 sm:grid-cols-3">
+          <div
+            style={{ "--enter-delay": "360ms" } as React.CSSProperties}
+            className="enter-up mt-16 grid gap-8 border-t border-hairline pt-10 sm:grid-cols-3"
+          >
             {[
-              "Products in production use today",
-              "Custom systems built around your workflow",
-              "Deployment, training and support included",
+              { n: "01", t: "Products in production use today" },
+              { n: "02", t: "Custom systems built around your workflow" },
+              { n: "03", t: "Deployment, training and support included" },
             ].map((item) => (
-              <div key={item} className="flex gap-3">
-                <span className="mt-1.5 size-2 shrink-0 rotate-45 border border-primary" />
-                <p className="text-sm text-muted-foreground">{item}</p>
+              <div key={item.n} className="flex gap-4">
+                <span className="font-display text-xs tracking-[0.16em] text-primary">{item.n}</span>
+                <p className="text-sm leading-relaxed text-muted-foreground">{item.t}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-
-      <section className="light-section border-y border-hairline bg-muted py-16">
+      <section className="light-section border-y border-hairline bg-muted py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-[56ch] lg:max-w-[48ch]">
-              <h2 className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">About Privorn</h2>
-              <p className="mt-6 text-pretty text-2xl leading-snug text-foreground">
-                We develop our own innovative software products while engineering custom solutions tailored to how each
-                business and organization actually operates.
+          <Reveal className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+            <div>
+              <p className="font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
+                About Privorn
               </p>
+              <h2 className="mt-4 font-display text-3xl font-medium tracking-tight text-foreground lg:text-4xl">
+                A studio for software that has to last.
+              </h2>
             </div>
-            <Link
-              to="/about"
-              className="inline-flex w-fit items-center gap-2 rounded-sm border-b border-primary/30 pb-1 text-sm font-medium text-foreground transition-colors hover:border-primary"
-            >
-              Learn More About Us
-              <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/20">
-                <span className="size-1.5 rounded-full bg-primary" />
-              </span>
-            </Link>
+            <div>
+              <p className="text-pretty text-lg leading-relaxed text-foreground/90">
+                We develop our own products while engineering custom solutions around how each organization actually
+                operates — not how a template assumes it should.
+              </p>
+              <Link
+                to="/about"
+                className="mt-8 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground transition-colors hover:text-primary"
+              >
+                Learn more about us <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </Reveal>
 
-          <dl className="mt-14 grid gap-8 border-t border-hairline pt-10 sm:grid-cols-4">
+          <dl className="mt-16 grid gap-8 border-t border-hairline pt-10 sm:grid-cols-4">
             {[
-              { value: "3", label: "Products in the line" },
-              { value: "6", label: "Service capabilities" },
+              { value: "03", label: "Products in the line" },
+              { value: "06", label: "Service capabilities" },
               { value: "100%", label: "Deployments with training" },
               { value: "24/7", label: "Support after launch" },
             ].map((stat, i) => (
@@ -122,51 +150,61 @@ function Home() {
         </div>
       </section>
 
-
       <ProductRail />
 
-      <section className="light-section border-t border-hairline py-16">
-        <div className="mx-auto mb-10 max-w-7xl px-6 lg:px-8">
-          <Reveal as="h2" className="text-center font-display text-3xl font-medium text-foreground">What We Do</Reveal>
-        </div>
-        <div className="no-scrollbar scroll-smooth-x rail-gutter flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4">
-          {services.map((service, i) => (
-            <Reveal
-              key={service.title}
-              delay={Math.min(i, 4) * 70}
-              className="lift-card group w-[300px] shrink-0 snap-start rounded-md border border-border bg-surface p-8 sm:w-[340px]"
-            >
-              <div className="mb-6 flex size-10 items-center justify-center rounded-md bg-muted text-foreground transition-transform duration-300 group-hover:scale-110">
-                <span className={service.glyph} />
-              </div>
-              <h3 className="font-medium text-foreground">{service.title}</h3>
-              <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">{service.short}</p>
-            </Reveal>
-          ))}
+      <section className="light-section py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <Reveal className="mb-12 max-w-[40ch]">
+            <p className="font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">Practice</p>
+            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-foreground lg:text-4xl">
+              What we do, with care.
+            </h2>
+          </Reveal>
+          <div className="grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, i) => (
+              <Reveal
+                key={service.title}
+                delay={Math.min(i, 5) * 60}
+                className="group bg-surface p-8 transition-colors hover:bg-muted/60"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-display text-xs tracking-[0.16em] text-primary">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="mb-2 flex size-8 items-center justify-center rounded-sm bg-muted text-foreground transition-transform duration-300 group-hover:scale-105">
+                    <span className={service.glyph} />
+                  </div>
+                </div>
+                <h3 className="mt-6 font-display text-lg font-medium text-foreground">{service.title}</h3>
+                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">{service.short}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="light-section relative bg-surface py-16">
+      <section className="relative overflow-hidden bg-nav-bg py-20 text-nav-text">
         <Reveal className="mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <h2 className="font-display text-4xl font-semibold tracking-tight text-foreground">
-            Let's Build Something Powerful.
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-nav-muted">Begin a conversation</p>
+          <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight text-nav-text">
+            Let’s build something lasting.
           </h2>
-          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-lg text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-lg leading-relaxed text-nav-muted">
             Whether you need custom software, a professional website, an AI chatbot, business automation, or a complete
             technology solution, Privorn is ready to help.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="btn-motion btn-glow rounded-md bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+              className="btn-cta inline-flex rounded-sm bg-[#f3efe6] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0c1415] hover:bg-white"
             >
               Start a Project
             </Link>
             <Link
               to="/contact"
-              className="btn-motion rounded-md border border-border bg-surface px-8 py-4 text-sm font-medium text-foreground hover:bg-muted"
+              className="btn-motion inline-flex rounded-sm border border-white/15 px-8 py-3.5 text-[13px] font-medium text-nav-text hover:bg-white/5"
             >
-              Contact Us
+              Contact us
             </Link>
           </div>
         </Reveal>

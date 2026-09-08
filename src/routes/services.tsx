@@ -48,9 +48,12 @@ export const Route = createFileRoute("/services")({
 function Services() {
   return (
     <>
-      <section className="border-b border-hairline py-14 lg:py-20">
+      <section className="border-b border-hairline py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <p className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">What We Do</p>
+          <p className="inline-flex items-center gap-3 font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
+            <span className="h-px w-8 bg-primary" aria-hidden="true" />
+            What we do
+          </p>
           <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
             Services built around your operation.
           </h1>
@@ -87,17 +90,17 @@ function Services() {
         </div>
       </section>
 
-      <section className="light-section bg-surface py-16">
+      <section className="bg-nav-bg py-16 text-nav-text">
         <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-nav-text">
             Not sure where to start?
           </h2>
-          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-nav-muted">
             Tell us what your business needs and we'll recommend the right approach, scope and timeline.
           </p>
           <Link
             to="/contact"
-            className="btn-motion btn-glow mt-10 inline-flex rounded-md bg-primary px-8 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+            className="btn-cta mt-10 inline-flex rounded-sm bg-[#f3efe6] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0c1415] hover:bg-white"
           >
             Contact Us
           </Link>
