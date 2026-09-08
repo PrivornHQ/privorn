@@ -29,8 +29,11 @@ export function SiteHeader() {
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-nav-bg/95 text-nav-text backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
         <div className="flex items-center gap-10">
-          <Link to="/" aria-label="Privorn home" className="block">
-            <img src={logo} alt="Privorn" width={150} height={26} className="h-[18px] w-auto" />
+          <Link to="/" aria-label="Privorn home" className="flex items-center gap-2.5">
+            <img src={logo} alt="" width={150} height={26} className="h-7 w-7 object-contain" />
+            <span className="font-display text-[18px] font-semibold leading-none tracking-[-0.02em] text-nav-text">
+              Privorn
+            </span>
           </Link>
           <div className="hidden md:flex md:items-center md:gap-x-7">
             <Link to="/" className={navLinkClass} activeOptions={{ exact: true }} activeProps={activeProps}>

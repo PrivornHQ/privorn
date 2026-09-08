@@ -24,7 +24,12 @@ export function SiteFooter() {
         </div>
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <img src={logo} alt="Privorn" width={150} height={26} className="h-6 w-auto" />
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="" width={150} height={26} className="h-8 w-8 object-contain" />
+              <span className="font-display text-2xl font-semibold leading-none tracking-[-0.02em] text-nav-text">
+                Privorn
+              </span>
+            </div>
             <p className="mt-5 max-w-[38ch] text-sm leading-relaxed text-nav-muted">
               An established technology firm developing proprietary software products and custom digital solutions for the
               modern enterprise.
