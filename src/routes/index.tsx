@@ -7,7 +7,7 @@ import { Reveal } from "@/components/site/Reveal";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Privorn — Technology Built for Growth" },
+      { title: "Privorn" },
       {
         name: "description",
         content:
@@ -26,12 +26,12 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="relative overflow-hidden py-16 lg:py-24">
+      <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
         <div className="pointer-events-none absolute inset-0 grid-field" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 glow-field" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-16">
-            <div className="max-w-[58ch]">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-16">
+            <div className="max-w-[56ch]">
               <span
                 style={{ "--enter-delay": "0ms" } as React.CSSProperties}
                 className="enter-up inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground"
@@ -41,24 +41,24 @@ function Home() {
               </span>
               <h1
                 style={{ "--enter-delay": "90ms" } as React.CSSProperties}
-                className="enter-up mt-7 text-balance font-display text-5xl font-semibold leading-[1.04] tracking-tight text-foreground lg:text-7xl"
+                className="enter-up mt-5 text-balance font-display text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-foreground sm:text-5xl lg:mt-7 lg:text-7xl"
               >
                 Technology built for lasting growth.
               </h1>
               <p
                 style={{ "--enter-delay": "180ms" } as React.CSSProperties}
-                className="enter-up mt-7 text-pretty text-lg leading-relaxed text-muted-foreground"
+                className="enter-up mt-5 max-w-[49ch] text-pretty text-base leading-7 text-muted-foreground sm:text-lg lg:mt-7 lg:leading-relaxed"
               >
                 We design proprietary products and custom systems — software, websites, AI, and automation — so
                 organizations can operate with clarity and scale with confidence.
               </p>
               <div
                 style={{ "--enter-delay": "270ms" } as React.CSSProperties}
-                className="enter-up mt-10 flex flex-wrap items-center gap-4"
+                className="enter-up mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:mt-10"
               >
                 <Link
                   to="/products"
-                  className="btn-motion btn-glow group inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-[13px] font-medium text-primary-foreground hover:bg-primary-hover"
+                  className="btn-motion btn-glow group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-[13px] font-semibold text-primary-foreground hover:bg-primary-hover sm:w-auto"
                 >
                   Explore our products{" "}
                   <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
@@ -67,7 +67,7 @@ function Home() {
                 </Link>
                 <Link
                   to="/contact"
-                  className="btn-motion inline-flex items-center rounded-sm border border-border bg-surface px-6 py-3.5 text-[13px] font-medium text-foreground hover:bg-muted"
+                  className="btn-motion inline-flex min-h-12 w-full items-center justify-center rounded-sm border border-border bg-surface px-6 py-3.5 text-[13px] font-medium text-foreground hover:bg-muted sm:w-auto"
                 >
                   Start a project
                 </Link>
@@ -93,21 +93,24 @@ function Home() {
 
           <div
             style={{ "--enter-delay": "360ms" } as React.CSSProperties}
-            className="enter-up mt-16 grid gap-8 border-t border-hairline pt-10 sm:grid-cols-3"
+            className="enter-up mt-12 grid gap-0 border-t border-hairline pt-0 sm:mt-16 sm:grid-cols-3"
           >
             {[
-              { n: "01", t: "Products in production use today" },
-              { n: "02", t: "Custom systems built around your workflow" },
-              { n: "03", t: "Deployment, training and support included" },
+              { n: "01", t: "Products in production use today", d: "Focused tools that solve real operational problems." },
+              { n: "02", t: "Custom systems built around your workflow", d: "Technology shaped around how your organization actually works." },
+              { n: "03", t: "Deployment, training and support included", d: "A considered handover, with a partner still close after launch." },
             ].map((item) => (
-              <div key={item.n} className="flex gap-4">
+              <div key={item.n} className="border-b border-hairline py-6 first:border-t sm:border-b-0 sm:border-l sm:px-6 sm:py-8 sm:first:border-l-0 sm:first:pl-0">
                 <span className="font-display text-xs tracking-[0.16em] text-primary">{item.n}</span>
-                <p className="text-sm leading-relaxed text-muted-foreground">{item.t}</p>
+                <p className="mt-4 max-w-[25ch] text-sm font-medium leading-6 text-foreground">{item.t}</p>
+                <p className="mt-2 max-w-[30ch] text-sm leading-6 text-muted-foreground">{item.d}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      <ProductRail />
 
       <section className="light-section border-y border-hairline bg-muted py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -149,8 +152,6 @@ function Home() {
           </dl>
         </div>
       </section>
-
-      <ProductRail />
 
       <section className="light-section py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">

@@ -30,9 +30,9 @@ export function SiteHeader() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-nav-bg/95 text-nav-text backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 md:h-16 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-14 lg:px-8">
         <div className="flex items-center gap-10">
-          <Link to="/" aria-label="Privorn home" className="flex h-full items-center gap-3 md:gap-2.5">
+          <Link to="/" aria-label="Privorn home" className="flex h-full items-center gap-2 md:gap-2.5">
             <img src={logo} alt="" width={150} height={26} className="h-6 w-6 object-contain md:h-5 md:w-5" />
             <img src={wordmark} alt="Privorn" width={1280} height={256} className="h-[30px] w-auto object-contain md:h-[24px]" />
           </Link>
@@ -96,7 +96,7 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-9 place-items-center rounded-sm text-nav-text ring-1 ring-white/15 transition-colors hover:bg-white/5 md:hidden"
+            className="grid size-11 place-items-center rounded-sm text-nav-text ring-1 ring-white/15 transition-colors hover:bg-white/5 md:hidden"
           >
             {open ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">

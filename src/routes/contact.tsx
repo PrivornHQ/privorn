@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Privorn — Start a Project" },
+      { title: "Privorn" },
       {
         name: "description",
         content: "Tell Privorn about your project: custom software, websites, AI chatbots, automation or integrations.",

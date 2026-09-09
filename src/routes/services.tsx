@@ -5,7 +5,7 @@ import { Reveal } from "@/components/site/Reveal";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Custom Software, AI & Automation | Privorn" },
+      { title: "Privorn" },
       {
         name: "description",
         content:

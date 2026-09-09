@@ -9,13 +9,13 @@ export const Route = createFileRoute("/products/$slug")({
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Product not found — Privorn" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Privorn" }, { name: "robots", content: "noindex" }] };
     }
     const { product } = loaderData;
     const url = `https://privorn.lovable.app/products/${params.slug}`;
     return {
       meta: [
-        { title: `${product.name} — Privorn` },
+        { title: "Privorn" },
         { name: "description", content: product.short },
         { property: "og:title", content: `${product.name} — Privorn` },
         { property: "og:description", content: product.short },
