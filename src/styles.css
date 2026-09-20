@@ -68,9 +68,9 @@
   --hairline: var(--border);
   --input: var(--border);
   --ring: var(--primary);
-  --nav-bg: #0c1415;
-  --nav-text: #eef4f4;
-  --nav-muted: #9aa8aa;
+  --nav-bg: #fdfdfb;
+  --nav-text: #121417;
+  --nav-muted: #5d6368;
 }
 
 
@@ -267,13 +267,16 @@
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.25s ease,
-    box-shadow 0.35s ease;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%);
+    box-shadow 0.35s ease,
+    color 0.25s ease;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    0 10px 22px -18px color-mix(in srgb, var(--primary) 55%, transparent);
   &:hover {
     transform: translate3d(0, -1px, 0);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 45%),
-      0 10px 22px -16px rgb(243 239 230 / 55%);
+      inset 0 1px 0 rgb(255 255 255 / 26%),
+      0 14px 28px -20px color-mix(in srgb, var(--primary) 65%, transparent);
   }
   &:active {
     transform: translate3d(0, 0, 0) scale(0.985);
@@ -283,6 +286,12 @@
 @utility logo-on-dark {
   filter: brightness(0) invert(1);
   opacity: 0.96;
+}
+
+@utility logo-on-light {
+  filter: brightness(0) saturate(100%) invert(6%) sepia(8%) saturate(892%) hue-rotate(169deg)
+    brightness(97%) contrast(92%);
+  opacity: 0.94;
 }
 
 /* Underline that grows on hover — used by nav links */
