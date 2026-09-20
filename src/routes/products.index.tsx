@@ -9,11 +9,13 @@ export const Route = createFileRoute("/products/")({
       { title: "Privorn" },
       {
         name: "description",
-        content:
-          "Explore Privorn's software products: PrivoPOS, PrivoSchool and PrivoPharm.",
+        content: "Explore Privorn's software products: PrivoPOS, PrivoSchool and PrivoPharm.",
       },
       { property: "og:title", content: "Privorn Products" },
-      { property: "og:description", content: "Software products built in-house and proven in production." },
+      {
+        property: "og:description",
+        content: "Software products built in-house and proven in production.",
+      },
     ],
   }),
   component: ProductsIndex,
@@ -31,17 +33,21 @@ function ProductsIndex() {
             Built in-house, proven in the field.
           </h1>
           <p className="mt-6 max-w-[52ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-            Three systems we design, ship and support — each one intended to become part of daily operations, not a
-            short-lived project.
+            Three systems we design, ship and support — each one intended to become part of daily
+            operations, not a short-lived project.
           </p>
         </div>
       </section>
 
-      <section className="light-section py-16">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+      <section className="light-section bg-[#f1f3f2] py-16 lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-2 lg:px-8">
           {products.map((product, i) => (
-            <Reveal key={product.slug} delay={i * 90}>
-              <ProductCard product={product} index={i} heading="h2" />
+            <Reveal
+              key={product.slug}
+              delay={i * 90}
+              className={i === 0 ? "lg:col-span-2" : undefined}
+            >
+              <ProductCard product={product} index={i} heading="h2" featured={i === 0} />
             </Reveal>
           ))}
         </div>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroImage from "@/assets/product-pos.jpg";
+import heroImage from "@/assets/hero-software.png";
 import { ProductRail } from "@/components/site/ProductRail";
 import { services } from "@/lib/services";
 import { Reveal } from "@/components/site/Reveal";
@@ -16,7 +16,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Privorn — Technology Built for Growth" },
       {
         property: "og:description",
-        content: "Software products, custom development, AI solutions and automation for growing businesses.",
+        content:
+          "Software products, custom development, AI solutions and automation for growing businesses.",
       },
     ],
   }),
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-[#fbfbf9] py-12 sm:py-16 lg:py-20">
         <div className="pointer-events-none absolute inset-0 grid-field" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 glow-field" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
@@ -49,8 +50,8 @@ function Home() {
                 style={{ "--enter-delay": "180ms" } as React.CSSProperties}
                 className="enter-up mt-5 max-w-[49ch] text-pretty text-base leading-7 text-muted-foreground sm:text-lg lg:mt-7 lg:leading-relaxed"
               >
-                We design proprietary products and custom systems — software, websites, AI, and automation — so
-                organizations can operate with clarity and scale with confidence.
+                We design proprietary products and custom systems — software, websites, AI, and
+                automation — so organizations can operate with clarity and scale with confidence.
               </p>
               <div
                 style={{ "--enter-delay": "270ms" } as React.CSSProperties}
@@ -58,30 +59,39 @@ function Home() {
               >
                 <Link
                   to="/products"
-                  className="btn-motion btn-glow group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-[13px] font-semibold text-primary-foreground hover:bg-primary-hover sm:w-auto"
+                  className="btn-motion btn-glow group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-[13px] font-semibold text-primary-foreground hover:bg-primary-hover sm:w-auto"
                 >
                   Explore our products{" "}
-                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
                     →
                   </span>
                 </Link>
                 <Link
                   to="/contact"
-                  className="btn-motion inline-flex min-h-12 w-full items-center justify-center rounded-sm border border-border bg-surface px-6 py-3.5 text-[13px] font-medium text-foreground hover:bg-muted sm:w-auto"
+                  className="btn-motion inline-flex min-h-12 w-full items-center justify-center rounded-md border border-border bg-surface px-6 py-3.5 text-[13px] font-medium text-foreground hover:border-primary/25 hover:bg-primary/5 hover:text-primary sm:w-auto"
                 >
                   Start a project
                 </Link>
               </div>
             </div>
-            <div style={{ "--enter-delay": "260ms" } as React.CSSProperties} className="enter-soft relative hidden lg:block">
-              <div className="absolute -left-4 top-8 hidden h-[calc(100%-4rem)] w-px bg-hairline xl:block" aria-hidden="true" />
-              <figure className="overflow-hidden rounded-sm ring-1 ring-border">
+            <div
+              style={{ "--enter-delay": "260ms" } as React.CSSProperties}
+              className="enter-soft relative hidden lg:block"
+            >
+              <div
+                className="absolute -left-4 top-8 hidden h-[calc(100%-4rem)] w-px bg-hairline xl:block"
+                aria-hidden="true"
+              />
+              <figure className="overflow-hidden rounded-[20px] border border-border bg-surface shadow-[0_28px_70px_-48px_rgb(18_20_23_/_32%)]">
                 <img
                   src={heroImage}
                   alt="Privorn software dashboard showing sales, inventory and business analytics"
                   width={1024}
                   height={640}
-                  className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+                  className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.015]"
                 />
                 <figcaption className="flex items-center justify-between border-t border-hairline bg-surface px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                   <span>Software in production</span>
@@ -96,14 +106,35 @@ function Home() {
             className="enter-up mt-12 grid gap-0 border-t border-hairline pt-0 sm:mt-16 sm:grid-cols-3"
           >
             {[
-              { n: "01", t: "Products in production use today", d: "Focused tools that solve real operational problems." },
-              { n: "02", t: "Custom systems built around your workflow", d: "Technology shaped around how your organization actually works." },
-              { n: "03", t: "Deployment, training and support included", d: "A considered handover, with a partner still close after launch." },
+              {
+                n: "01",
+                t: "Products in production use today",
+                d: "Focused tools that solve real operational problems.",
+              },
+              {
+                n: "02",
+                t: "Custom systems built around your workflow",
+                d: "Technology shaped around how your organization actually works.",
+              },
+              {
+                n: "03",
+                t: "Deployment, training and support included",
+                d: "A considered handover, with a partner still close after launch.",
+              },
             ].map((item) => (
-              <div key={item.n} className="border-b border-hairline py-6 first:border-t sm:border-b-0 sm:border-l sm:px-6 sm:py-8 sm:first:border-l-0 sm:first:pl-0">
-                <span className="font-display text-xs tracking-[0.16em] text-primary">{item.n}</span>
-                <p className="mt-4 max-w-[25ch] text-sm font-medium leading-6 text-foreground">{item.t}</p>
-                <p className="mt-2 max-w-[30ch] text-sm leading-6 text-muted-foreground">{item.d}</p>
+              <div
+                key={item.n}
+                className="border-b border-hairline py-6 first:border-t sm:border-b-0 sm:border-l sm:px-6 sm:py-8 sm:first:border-l-0 sm:first:pl-0"
+              >
+                <span className="font-display text-xs tracking-[0.16em] text-primary">
+                  {item.n}
+                </span>
+                <p className="mt-4 max-w-[25ch] text-sm font-medium leading-6 text-foreground">
+                  {item.t}
+                </p>
+                <p className="mt-2 max-w-[30ch] text-sm leading-6 text-muted-foreground">
+                  {item.d}
+                </p>
               </div>
             ))}
           </div>
@@ -112,7 +143,7 @@ function Home() {
 
       <ProductRail />
 
-      <section className="light-section border-y border-hairline bg-muted py-20">
+      <section className="light-section border-b border-hairline bg-surface py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
             <div>
@@ -125,8 +156,8 @@ function Home() {
             </div>
             <div>
               <p className="text-pretty text-lg leading-relaxed text-foreground/90">
-                We develop our own products while engineering custom solutions around how each organization actually
-                operates — not how a template assumes it should.
+                We develop our own products while engineering custom solutions around how each
+                organization actually operates — not how a template assumes it should.
               </p>
               <Link
                 to="/about"
@@ -145,7 +176,9 @@ function Home() {
               { value: "24/7", label: "Support after launch" },
             ].map((stat, i) => (
               <Reveal key={stat.label} delay={i * 80}>
-                <dt className="font-display text-3xl font-semibold tracking-tight text-foreground">{stat.value}</dt>
+                <dt className="font-display text-3xl font-semibold tracking-tight text-foreground">
+                  {stat.value}
+                </dt>
                 <dd className="mt-2 text-sm text-muted-foreground">{stat.label}</dd>
               </Reveal>
             ))}
@@ -153,38 +186,44 @@ function Home() {
         </div>
       </section>
 
-      <section className="light-section py-20">
+      <section className="light-section bg-[#fafaf8] py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal className="mb-12 max-w-[40ch]">
-            <p className="font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">Practice</p>
+            <p className="font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
+              Practice
+            </p>
             <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-foreground lg:text-4xl">
               What we do, with care.
             </h2>
           </Reveal>
-          <div className="grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, i) => (
               <Reveal
                 key={service.title}
                 delay={Math.min(i, 5) * 60}
-                className="group bg-surface p-8 transition-colors hover:bg-muted/60"
+                className="group rounded-lg border border-hairline bg-surface p-8 shadow-[0_18px_44px_-40px_rgb(18_20_23_/_30%)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_22px_50px_-38px_rgb(18_20_23_/_30%)]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="font-display text-xs tracking-[0.16em] text-primary">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <div className="mb-2 flex size-8 items-center justify-center rounded-sm bg-muted text-foreground transition-transform duration-300 group-hover:scale-105">
+                  <div className="mb-2 flex size-8 items-center justify-center rounded-md bg-muted text-primary transition-transform duration-300 group-hover:scale-105">
                     <span className={service.glyph} />
                   </div>
                 </div>
-                <h3 className="mt-6 font-display text-lg font-medium text-foreground">{service.title}</h3>
-                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">{service.short}</p>
+                <h3 className="mt-6 font-display text-lg font-medium text-foreground">
+                  {service.title}
+                </h3>
+                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
+                  {service.short}
+                </p>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="light-section border-t border-hairline bg-muted py-20">
+      <section className="light-section border-t border-hairline bg-[#f1f3f2] py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>
@@ -195,16 +234,40 @@ function Home() {
                 A clear path from first conversation to useful software.
               </h2>
             </div>
-            <div className="grid gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               {[
-                { n: "01", title: "Understand", body: "We learn how your business works, where time is lost and what success should look like." },
-                { n: "02", title: "Shape", body: "We turn the opportunity into a practical scope, interface and delivery plan before building." },
-                { n: "03", title: "Build", body: "You see working software early, with decisions kept visible and feedback built into the process." },
-                { n: "04", title: "Stay close", body: "After launch, we improve, support and extend the system as your business changes." },
+                {
+                  n: "01",
+                  title: "Understand",
+                  body: "We learn how your business works, where time is lost and what success should look like.",
+                },
+                {
+                  n: "02",
+                  title: "Shape",
+                  body: "We turn the opportunity into a practical scope, interface and delivery plan before building.",
+                },
+                {
+                  n: "03",
+                  title: "Build",
+                  body: "You see working software early, with decisions kept visible and feedback built into the process.",
+                },
+                {
+                  n: "04",
+                  title: "Stay close",
+                  body: "After launch, we improve, support and extend the system as your business changes.",
+                },
               ].map((step, i) => (
-                <Reveal key={step.n} delay={i * 70} className="bg-surface p-7">
-                  <span className="font-display text-xs tracking-[0.16em] text-primary">{step.n}</span>
-                  <h3 className="mt-7 font-display text-lg font-medium text-foreground">{step.title}</h3>
+                <Reveal
+                  key={step.n}
+                  delay={i * 70}
+                  className="rounded-lg border border-hairline bg-surface p-7"
+                >
+                  <span className="font-display text-xs tracking-[0.16em] text-primary">
+                    {step.n}
+                  </span>
+                  <h3 className="mt-7 font-display text-lg font-medium text-foreground">
+                    {step.title}
+                  </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
                 </Reveal>
               ))}
@@ -213,7 +276,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="light-section border-t border-hairline py-20">
+      <section className="light-section border-t border-hairline bg-surface py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
           <Reveal>
             <p className="font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
@@ -225,8 +288,8 @@ function Home() {
           </Reveal>
           <Reveal delay={100} className="border-l-2 border-primary pl-6 lg:pl-8">
             <p className="text-pretty text-lg leading-relaxed text-foreground/90">
-              Privorn is an independent software company, so you get direct communication, thoughtful decisions and one
-              accountable partner from strategy through support.
+              Privorn is an independent software company, so you get direct communication,
+              thoughtful decisions and one accountable partner from strategy through support.
             </p>
             <Link
               to="/about"
@@ -238,26 +301,28 @@ function Home() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-nav-bg py-20 text-nav-text">
+      <section className="light-section relative overflow-hidden border-y border-hairline bg-[#eaf3f3] py-20 text-foreground">
         <Reveal className="mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-nav-muted">Begin a conversation</p>
-          <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight text-nav-text">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+            Begin a conversation
+          </p>
+          <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight text-foreground">
             Let’s build something lasting.
           </h2>
-          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-lg leading-relaxed text-nav-muted">
-            Whether you need custom software, a professional website, an AI chatbot, business automation, or a complete
-            technology solution, Privorn is ready to help.
+          <p className="mx-auto mt-6 max-w-[48ch] text-pretty text-lg leading-relaxed text-muted-foreground">
+            Whether you need custom software, a professional website, an AI chatbot, business
+            automation, or a complete technology solution, Privorn is ready to help.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="btn-cta inline-flex rounded-sm bg-[#f3efe6] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0c1415] hover:bg-white"
+              className="btn-cta inline-flex min-h-12 items-center rounded-md bg-primary px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary-hover"
             >
               Start a Project
             </Link>
             <Link
               to="/contact"
-              className="btn-motion inline-flex rounded-sm border border-white/15 px-8 py-3.5 text-[13px] font-medium text-nav-text hover:bg-white/5"
+              className="btn-motion inline-flex min-h-12 items-center rounded-md border border-primary/20 bg-surface px-8 py-3.5 text-[13px] font-medium text-foreground hover:border-primary/35 hover:text-primary"
             >
               Contact us
             </Link>
