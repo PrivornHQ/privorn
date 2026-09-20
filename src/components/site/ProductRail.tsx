@@ -8,10 +8,10 @@ export function ProductRail() {
   return (
     <section
       id="products"
-      className="light-section scroll-mt-16 border-y border-hairline bg-[#f1f3f2] py-20 sm:py-24 lg:py-28"
+      className="light-section scroll-mt-16 border-y border-primary/10 bg-primary-soft py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <Reveal className="mb-10 grid gap-7 border-b border-hairline pb-10 sm:mb-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pb-12">
+        <Reveal className="mb-10 grid gap-7 border-b border-primary/10 pb-10 sm:mb-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pb-12">
           <div className="max-w-[52rem]">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               The suite

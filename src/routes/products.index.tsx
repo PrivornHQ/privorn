@@ -39,7 +39,7 @@ function ProductsIndex() {
         </div>
       </section>
 
-      <section className="light-section bg-[#f1f3f2] py-16 lg:py-20">
+      <section className="light-section bg-primary-soft py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-2 lg:px-8">
           {products.map((product, i) => (
             <Reveal

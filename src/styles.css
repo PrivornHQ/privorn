@@ -17,6 +17,10 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-deep: var(--primary-deep);
+  --color-gold: var(--gold);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -34,8 +38,20 @@
   --color-nav-bg: var(--nav-bg);
   --color-nav-text: var(--nav-text);
   --color-nav-muted: var(--nav-muted);
+  --color-footer-bg: var(--footer-bg);
   --color-hairline: var(--hairline);
   --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-pos-accent: var(--pos-accent);
+  --color-pos-secondary: var(--pos-secondary);
+  --color-pos-surface: var(--pos-surface);
+  --color-school-accent: var(--school-accent);
+  --color-school-secondary: var(--school-secondary);
+  --color-school-surface: var(--school-surface);
+  --color-pharm-accent: var(--pharm-accent);
+  --color-pharm-secondary: var(--pharm-secondary);
+  --color-pharm-surface: var(--pharm-surface);
   --color-ink: var(--ink);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Instrument Sans", "Inter", sans-serif;
@@ -43,34 +59,50 @@
 
 :root {
   --radius: 0.5rem;
-  --background: #f7f7f5;
+  --background: #faf8f3;
   --surface: #ffffff;
-  --surface-alt: #eef0ee;
-  --border: #e3e5e2;
-  --ink: #121417;
-  --primary: #0c6b73;
-  --primary-hover: #0a575e;
-  --accent: #eef0ee;
-  --foreground: #121417;
-  --muted-foreground: #5d6368;
-  --success: #2d6a4f;
-  --destructive: #b42318;
+  --surface-alt: #f6f0eb;
+  --border: #e5d8d1;
+  --ink: #1d1c1a;
+  --primary: #c94f2d;
+  --primary-hover: #7c2d1a;
+  --primary-deep: #7c2d1a;
+  --primary-light: #f8e8e1;
+  --primary-soft: #fbf1ec;
+  --gold: #d8a23a;
+  --accent: #f8e8e1;
+  --foreground: #1d1c1a;
+  --muted-foreground: #706d67;
+  --success: #16805d;
+  --warning: #a66c08;
+  --danger: #c33b4a;
+  --destructive: var(--danger);
+  --pos-accent: var(--primary);
+  --pos-secondary: var(--primary-deep);
+  --pos-surface: #f8e8e1;
+  --school-accent: var(--primary);
+  --school-secondary: var(--primary-deep);
+  --school-surface: #faf0ea;
+  --pharm-accent: var(--primary);
+  --pharm-secondary: var(--primary-deep);
+  --pharm-surface: #f7e6df;
   --card: var(--surface);
   --card-foreground: var(--foreground);
   --popover: var(--surface);
   --popover-foreground: var(--foreground);
-  --primary-foreground: #f7fffe;
+  --primary-foreground: #ffffff;
   --secondary: var(--surface-alt);
-  --secondary-foreground: #121417;
+  --secondary-foreground: #1d1c1a;
   --muted: var(--surface-alt);
-  --accent-foreground: #121417;
+  --accent-foreground: #1d1c1a;
   --destructive-foreground: #ffffff;
   --hairline: var(--border);
   --input: var(--border);
   --ring: var(--primary);
-  --nav-bg: #fdfdfb;
-  --nav-text: #121417;
-  --nav-muted: #5d6368;
+  --nav-bg: #ffffff;
+  --nav-text: #1d1c1a;
+  --nav-muted: #706d67;
+  --footer-bg: #faf8f3;
 }
 
 
@@ -126,9 +158,9 @@
 
 @utility glow-field {
   background: radial-gradient(
-    ellipse 50% 45% at 78% 12%,
-    color-mix(in srgb, var(--primary) 5%, transparent),
-    transparent 70%
+    ellipse 52% 52% at 79% 18%,
+    color-mix(in srgb, var(--primary) 14%, transparent),
+    transparent 68%
   );
   animation: glow-drift 14s ease-in-out infinite alternate;
 }
@@ -237,10 +269,10 @@
     outline-color 0.4s ease;
   &:hover {
     transform: translate3d(0, -6px, 0);
-    border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+    border-color: color-mix(in srgb, var(--card-accent, var(--primary)) 36%, var(--border));
     box-shadow:
-      0 18px 36px -28px rgb(18 20 23 / 18%),
-      0 0 0 1px var(--border);
+      0 24px 48px -34px color-mix(in srgb, var(--card-accent, var(--primary)) 34%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--card-accent, var(--primary)) 10%, var(--border));
   }
 }
 
@@ -290,8 +322,8 @@
 }
 
 @utility logo-on-light {
-  filter: brightness(0) saturate(100%) invert(6%) sepia(8%) saturate(892%) hue-rotate(169deg)
-    brightness(97%) contrast(92%);
+  filter: brightness(0) saturate(100%) invert(9%) sepia(4%) saturate(576%) hue-rotate(2deg)
+    brightness(96%) contrast(91%);
   opacity: 0.94;
 }
 

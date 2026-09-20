@@ -29,35 +29,55 @@ type ProductCardProps = {
 
 type ProductTheme = {
   accent: string;
+  secondary: string;
   tint: string;
   stage: string;
+  panel: string;
+  cardGradient: string;
+  stageGradient: string;
   icon: LucideIcon;
 };
 
 const fallbackTheme: ProductTheme = {
-  accent: "#0c6b73",
-  tint: "#e5f1f1",
-  stage: "#edf5f4",
+  accent: "var(--primary)",
+  secondary: "var(--primary-deep)",
+  tint: "var(--primary-light)",
+  stage: "var(--primary-soft)",
+  panel: "#faf8f3",
+  cardGradient: "linear-gradient(145deg, #ffffff 0%, #fcf5f1 52%, #f8e8e1 100%)",
+  stageGradient: "linear-gradient(140deg, #f5ddd4 0%, #faf1ec 56%, #f8e8e1 100%)",
   icon: LayoutDashboard,
 };
 
 const productThemes: Record<string, ProductTheme> = {
   pos: {
-    accent: "#0c6b73",
-    tint: "#e5f1f1",
-    stage: "#edf5f4",
+    accent: "var(--pos-accent)",
+    secondary: "var(--pos-secondary)",
+    tint: "var(--primary-light)",
+    stage: "var(--pos-surface)",
+    panel: "#faf8f3",
+    cardGradient: "linear-gradient(145deg, #ffffff 0%, #fcf4f0 50%, #f8e8e1 100%)",
+    stageGradient: "linear-gradient(140deg, #f4d9cf 0%, #fbf1ec 54%, #f8e8e1 100%)",
     icon: ShoppingCart,
   },
   "school-management": {
-    accent: "#315f83",
-    tint: "#e8f0f6",
-    stage: "#edf3f7",
+    accent: "var(--school-accent)",
+    secondary: "var(--school-secondary)",
+    tint: "var(--primary-light)",
+    stage: "var(--school-surface)",
+    panel: "#fbf8f4",
+    cardGradient: "linear-gradient(145deg, #ffffff 0%, #fdf7f3 48%, #faece5 100%)",
+    stageGradient: "linear-gradient(140deg, #f7e2da 0%, #fcf4ef 55%, #f5ddd4 100%)",
     icon: GraduationCap,
   },
   "pharmacy-management": {
-    accent: "#356c63",
-    tint: "#e7f1ee",
-    stage: "#edf5f2",
+    accent: "var(--pharm-accent)",
+    secondary: "var(--pharm-secondary)",
+    tint: "var(--primary-light)",
+    stage: "var(--pharm-surface)",
+    panel: "#faf7f2",
+    cardGradient: "linear-gradient(145deg, #ffffff 0%, #fbf5f0 50%, #f7e6df 100%)",
+    stageGradient: "linear-gradient(140deg, #efd4ca 0%, #faf0ea 56%, #f8e8e1 100%)",
     icon: Pill,
   },
 };
@@ -67,27 +87,45 @@ function PreviewMetric({
   label,
   value,
   detail,
-  warning = false,
+  tone = "accent",
+  positive = false,
 }: {
   icon: LucideIcon;
   label: string;
   value: string;
   detail: string;
-  warning?: boolean;
+  tone?: "accent" | "secondary" | "warning" | "danger";
+  positive?: boolean;
 }) {
+  const metricColor = {
+    accent: "var(--preview-accent)",
+    secondary: "var(--preview-secondary)",
+    warning: "var(--warning)",
+    danger: "var(--danger)",
+  }[tone];
+
   return (
-    <div className="min-w-0 rounded-lg border border-[#e5e9e7] bg-white p-2.5 sm:p-3">
+    <div
+      className="min-w-0 rounded-lg border p-2.5 sm:p-3"
+      style={
+        {
+          "--metric-color": metricColor,
+          background:
+            "linear-gradient(145deg, color-mix(in srgb, var(--metric-color) 8%, white), white 72%)",
+          borderColor: "color-mix(in srgb, var(--metric-color) 17%, #e5e9e7)",
+        } as CSSProperties
+      }
+    >
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-[8px] font-medium uppercase tracking-[0.12em] text-[#71797d] sm:text-[9px]">
           {label}
         </span>
-        <Icon
-          className={cn(
-            "size-3 shrink-0 sm:size-3.5",
-            warning ? "text-[#a9661d]" : "text-[var(--preview-accent)]",
-          )}
-          strokeWidth={1.8}
-        />
+        <span
+          className="grid size-5 shrink-0 place-items-center rounded-md text-[var(--metric-color)]"
+          style={{ backgroundColor: "color-mix(in srgb, var(--metric-color) 12%, white)" }}
+        >
+          <Icon className="size-3 sm:size-3.5" strokeWidth={1.8} />
+        </span>
       </div>
       <p className="mt-2 truncate font-display text-[13px] font-semibold text-[#172025] sm:text-base">
         {value}
@@ -95,7 +133,13 @@ function PreviewMetric({
       <p
         className={cn(
           "mt-1 hidden truncate text-[8px] sm:block",
-          warning ? "text-[#a9661d]" : "text-[#778084]",
+          positive
+            ? "font-medium text-success"
+            : tone === "warning"
+              ? "text-warning"
+              : tone === "danger"
+                ? "text-danger"
+                : "text-[#778084]",
         )}
       >
         {detail}
@@ -110,8 +154,13 @@ function BarSeries({ values }: { values: number[] }) {
       {values.map((height, index) => (
         <span
           key={`${height}-${index}`}
-          className="min-w-0 flex-1 origin-bottom rounded-t-[3px] bg-[var(--preview-accent)] opacity-30 transition-all duration-500 group-hover:opacity-45"
-          style={{ height: `${height}%`, transitionDelay: `${index * 20}ms` }}
+          className="min-w-0 flex-1 origin-bottom rounded-t-[3px] transition-transform duration-500 group-hover:scale-y-[1.03]"
+          style={{
+            height: `${height}%`,
+            backgroundColor: index % 3 === 1 ? "var(--preview-secondary)" : "var(--preview-accent)",
+            opacity: index === values.length - 1 ? 0.92 : 0.68,
+            transitionDelay: `${index * 20}ms`,
+          }}
         />
       ))}
     </div>
@@ -122,14 +171,20 @@ function PreviewHeading({ title, meta }: { title: string; meta: string }) {
   return (
     <div className="flex items-end justify-between gap-3">
       <div>
-        <p className="text-[8px] font-medium uppercase tracking-[0.14em] text-[#899094]">
+        <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-[var(--preview-accent)]">
           Dashboard
         </p>
         <p className="mt-1 font-display text-[13px] font-semibold text-[#172025] sm:text-sm">
           {title}
         </p>
       </div>
-      <span className="hidden rounded-md border border-[#e5e9e7] bg-white px-2 py-1 text-[8px] text-[#70787c] min-[390px]:inline-flex">
+      <span
+        className="hidden rounded-md border px-2 py-1 text-[8px] text-[var(--preview-accent)] min-[390px]:inline-flex"
+        style={{
+          backgroundColor: "var(--preview-tint)",
+          borderColor: "color-mix(in srgb, var(--preview-accent) 16%, white)",
+        }}
+      >
         {meta}
       </span>
     </div>
@@ -146,8 +201,15 @@ function PosPreview() {
           label="Sales"
           value="GHS 12,480"
           detail="12.4% from yesterday"
+          positive
         />
-        <PreviewMetric icon={ReceiptText} label="Orders" value="86" detail="8 awaiting payment" />
+        <PreviewMetric
+          icon={ReceiptText}
+          label="Orders"
+          value="86"
+          detail="8 awaiting payment"
+          tone="secondary"
+        />
         <PreviewMetric icon={Boxes} label="Inventory" value="1,842" detail="24 items running low" />
       </div>
       <div className="mt-2.5 grid min-h-0 flex-1 grid-cols-[minmax(0,1.35fr)_minmax(88px,0.65fr)] gap-2.5 sm:mt-3 sm:gap-3">
@@ -161,7 +223,7 @@ function PosPreview() {
                 Daily transaction value
               </p>
             </div>
-            <span className="rounded-full bg-[var(--preview-tint)] px-2 py-1 text-[8px] font-semibold text-[var(--preview-accent)]">
+            <span className="rounded-full bg-success/10 px-2 py-1 text-[8px] font-semibold text-success">
               +18.2%
             </span>
           </div>
@@ -179,7 +241,13 @@ function PosPreview() {
           </p>
           <p className="mt-1 text-[8px] text-[#7a8387]">34 sold</p>
           <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#edf0ef]">
-            <span className="block h-full w-[78%] rounded-full bg-[var(--preview-accent)]" />
+            <span
+              className="block h-full w-[78%] rounded-full"
+              style={{
+                background:
+                  "linear-gradient(90deg, var(--preview-accent), var(--preview-secondary))",
+              }}
+            />
           </div>
         </div>
       </div>
@@ -198,6 +266,8 @@ function SchoolPreview() {
           label="Attendance"
           value="94.6%"
           detail="2.1% above average"
+          tone="secondary"
+          positive
         />
         <PreviewMetric
           icon={GraduationCap}
@@ -223,8 +293,13 @@ function SchoolPreview() {
             {[92, 96, 90, 98, 94].map((height, index) => (
               <div key={index} className="flex h-full min-w-0 flex-1 flex-col justify-end gap-1.5">
                 <span
-                  className="block rounded-t-[3px] bg-[var(--preview-accent)] opacity-35"
-                  style={{ height: `${height}%` }}
+                  className="block rounded-t-[3px]"
+                  style={{
+                    height: `${height}%`,
+                    backgroundColor:
+                      index % 2 === 0 ? "var(--preview-accent)" : "var(--preview-secondary)",
+                    opacity: 0.72,
+                  }}
                 />
                 <span className="text-center text-[7px] text-[#899094]">
                   {["M", "T", "W", "T", "F"][index]}
@@ -254,9 +329,9 @@ function SchoolPreview() {
 
 function PharmacyPreview() {
   const medicines = [
-    { name: "Amoxicillin", meta: "Batch AMX-24", stock: "12 left", tone: "text-[#a9661d]" },
-    { name: "Metformin", meta: "Batch MTF-18", stock: "86 left", tone: "text-[#356c63]" },
-    { name: "Paracetamol", meta: "Batch PCM-31", stock: "214 left", tone: "text-[#356c63]" },
+    { name: "Amoxicillin", meta: "Batch AMX-24", stock: "12 left", tone: "text-warning" },
+    { name: "Metformin", meta: "Batch MTF-18", stock: "86 left", tone: "text-success" },
+    { name: "Paracetamol", meta: "Batch PCM-31", stock: "214 left", tone: "text-success" },
   ];
 
   return (
@@ -269,14 +344,14 @@ function PharmacyPreview() {
           label="Low stock"
           value="14"
           detail="5 need attention"
-          warning
+          tone="warning"
         />
         <PreviewMetric
           icon={CalendarDays}
           label="Expiring"
           value="8"
           detail="Within 60 days"
-          warning
+          tone="danger"
         />
       </div>
       <div className="mt-2.5 grid min-h-0 flex-1 grid-cols-[minmax(0,1.4fr)_minmax(88px,0.6fr)] gap-2.5 sm:mt-3 sm:gap-3">
@@ -347,26 +422,41 @@ function PreviewFrame({
         "flex min-h-[338px] items-center overflow-hidden p-3 sm:min-h-[390px] sm:p-6",
         featured && "lg:min-h-[520px] lg:p-8 xl:p-10",
       )}
-      style={{ backgroundColor: theme.stage }}
+      style={{ backgroundColor: theme.stage, backgroundImage: theme.stageGradient }}
       aria-hidden="true"
     >
       <div
-        className="mx-auto w-full max-w-[680px] overflow-hidden rounded-[18px] border border-black/[0.07] bg-white shadow-[0_30px_60px_-38px_rgb(18_32_37_/_40%)] transition-transform duration-500 group-hover:-translate-y-1"
-        style={{ "--preview-accent": theme.accent, "--preview-tint": theme.tint } as CSSProperties}
+        className="mx-auto w-full max-w-[680px] overflow-hidden rounded-[18px] border bg-white transition-transform duration-500 group-hover:-translate-y-1"
+        style={
+          {
+            "--preview-accent": theme.accent,
+            "--preview-secondary": theme.secondary,
+            "--preview-tint": theme.tint,
+            "--preview-panel": theme.panel,
+            borderColor: "color-mix(in srgb, var(--preview-accent) 18%, white)",
+            boxShadow:
+              "0 32px 70px -42px color-mix(in srgb, var(--preview-accent) 42%, transparent)",
+          } as CSSProperties
+        }
       >
-        <div className="flex h-9 items-center justify-between border-b border-[#e7ebe9] px-3 sm:h-10 sm:px-4">
+        <div
+          className="flex h-9 items-center justify-between px-3 sm:h-10 sm:px-4"
+          style={{
+            background: "linear-gradient(105deg, var(--primary-deep), var(--preview-accent))",
+          }}
+        >
           <div className="flex items-center gap-2">
             <div className="flex gap-1">
-              <span className="size-1.5 rounded-full bg-[#d9dedc]" />
-              <span className="size-1.5 rounded-full bg-[#d9dedc]" />
-              <span className="size-1.5 rounded-full bg-[#d9dedc]" />
+              <span className="size-1.5 rounded-full bg-white/45" />
+              <span className="size-1.5 rounded-full bg-white/60" />
+              <span className="size-1.5 rounded-full bg-white/80" />
             </div>
-            <span className="hidden text-[8px] font-medium text-[#8a9295] min-[390px]:inline">
+            <span className="hidden text-[8px] font-medium text-white/90 min-[390px]:inline">
               app.privorn.com
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[8px] font-semibold text-[var(--preview-accent)]">
-            <span className="size-1.5 rounded-full bg-[var(--preview-accent)]" />
+          <span className="inline-flex items-center gap-1.5 text-[8px] font-semibold text-white">
+            <span className="size-1.5 rounded-full bg-white shadow-[0_0_0_3px_rgb(255_255_255_/_16%)]" />
             {status}
           </span>
         </div>
@@ -376,20 +466,25 @@ function PreviewFrame({
             featured && "lg:h-[408px]",
           )}
         >
-          <div className="flex flex-col items-center border-r border-[#e7ebe9] bg-white py-3 sm:py-4">
-            <span className="grid size-6 place-items-center rounded-md bg-[var(--preview-tint)] text-[var(--preview-accent)] sm:size-7">
+          <div
+            className="flex flex-col items-center border-r py-3 sm:py-4"
+            style={{
+              backgroundColor: "color-mix(in srgb, var(--preview-accent) 5%, white)",
+              borderColor: "color-mix(in srgb, var(--preview-accent) 12%, white)",
+            }}
+          >
+            <span className="grid size-6 place-items-center rounded-md bg-[var(--preview-accent)] text-white shadow-[0_7px_18px_-9px_var(--preview-accent)] sm:size-7">
               <ProductIcon className="size-3.5 sm:size-4" strokeWidth={1.8} />
             </span>
-            <div className="mt-4 flex flex-col gap-3.5 text-[#9aa1a4] sm:mt-6 sm:gap-4">
-              <LayoutDashboard
-                className="size-3.5 text-[var(--preview-accent)] sm:size-4"
-                strokeWidth={1.7}
-              />
-              <BarChart3 className="size-3.5 sm:size-4" strokeWidth={1.7} />
-              <Package className="size-3.5 sm:size-4" strokeWidth={1.7} />
+            <div className="mt-4 flex flex-col gap-3.5 text-[var(--preview-accent)] sm:mt-6 sm:gap-4">
+              <LayoutDashboard className="size-3.5 sm:size-4" strokeWidth={1.7} />
+              <BarChart3 className="size-3.5 opacity-55 sm:size-4" strokeWidth={1.7} />
+              <Package className="size-3.5 opacity-55 sm:size-4" strokeWidth={1.7} />
             </div>
           </div>
-          <div className="min-w-0 overflow-hidden bg-[#f7f9f8] p-2.5 sm:p-4 lg:p-5">{children}</div>
+          <div className="min-w-0 overflow-hidden bg-[var(--preview-panel)] p-2.5 sm:p-4 lg:p-5">
+            {children}
+          </div>
         </div>
       </div>
     </div>
@@ -422,7 +517,7 @@ function CapabilityList({ product, compact = false }: { product: Product; compac
           key={feature.title}
           className="flex min-w-0 items-center gap-2.5 text-[11px] font-medium text-foreground/80 sm:text-xs"
         >
-          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary/8 text-primary">
+          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[var(--product-tint)] text-[var(--product-accent)]">
             <Check className="size-3" strokeWidth={2} />
           </span>
           <span>{feature.title}</span>
@@ -437,7 +532,7 @@ function ProductLink({ product }: { product: Product }) {
     <Link
       to="/products/$slug"
       params={{ slug: product.slug }}
-      className="relative z-10 inline-flex min-h-11 items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+      className="relative z-10 inline-flex min-h-11 items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--product-accent)] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
     >
       Explore product
       <ArrowRight
@@ -458,24 +553,30 @@ export function ProductCard({
 }: ProductCardProps) {
   const Heading = heading;
   const theme = productThemes[product.slug] ?? fallbackTheme;
-  const statusDot =
-    product.status === "Available Now"
-      ? "bg-[#2d6a4f]"
-      : product.status === "Coming Soon"
-        ? "bg-[#315f83]"
-        : "bg-[#a9661d]";
 
   return (
     <article
       className={cn(
-        "lift-card group relative h-full overflow-hidden rounded-[24px] border border-border bg-surface",
+        "lift-card group relative h-full overflow-hidden rounded-[24px] border",
         featured && "lg:grid lg:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)]",
         className,
       )}
+      style={
+        {
+          "--card-accent": theme.accent,
+          "--product-accent": theme.accent,
+          "--product-tint": theme.tint,
+          backgroundColor: theme.stage,
+          backgroundImage: theme.cardGradient,
+          borderColor: `color-mix(in srgb, ${theme.accent} 16%, var(--border))`,
+        } as CSSProperties
+      }
     >
       <span
-        className="absolute inset-x-0 top-0 z-20 h-px opacity-70"
-        style={{ backgroundColor: theme.accent }}
+        className="absolute inset-x-0 top-0 z-20 h-0.5 opacity-85"
+        style={{
+          background: `linear-gradient(90deg, ${theme.accent}, ${theme.secondary}, transparent 88%)`,
+        }}
         aria-hidden="true"
       />
 
@@ -488,8 +589,15 @@ export function ProductCard({
             {product.category}
           </p>
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 text-[9px] font-medium text-muted-foreground">
-              <span className={cn("size-1.5 rounded-full", statusDot)} />
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px] font-medium"
+              style={{
+                color: theme.accent,
+                backgroundColor: `color-mix(in srgb, ${theme.accent} 8%, white)`,
+                borderColor: `color-mix(in srgb, ${theme.accent} 18%, white)`,
+              }}
+            >
+              <span className="size-1.5 rounded-full" style={{ backgroundColor: theme.accent }} />
               {product.status}
             </span>
             {typeof index === "number" && (

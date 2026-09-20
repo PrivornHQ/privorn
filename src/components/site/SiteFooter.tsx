@@ -7,9 +7,17 @@ const linkClass = "text-sm text-nav-muted transition-colors hover:text-primary";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-nav-bg text-nav-text">
+    <footer className="relative border-t border-primary/15 bg-footer-bg text-nav-text">
+      <span
+        className="absolute inset-x-0 top-0 h-px"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 45%, transparent), transparent)",
+        }}
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid gap-12 border-b border-border py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+        <div className="grid gap-12 border-b border-primary/10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
           <div className="lg:col-span-5">
             <Link to="/" aria-label="Privorn home" className="inline-flex items-center gap-2.5">
               <img

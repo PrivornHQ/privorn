@@ -38,7 +38,7 @@ export function SiteHeader() {
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border/80 bg-nav-bg/95 text-nav-text shadow-[0_10px_30px_-28px_rgb(18_20_23_/_35%)] backdrop-blur-md">
+    <nav className="sticky top-0 z-50 border-b border-primary/10 bg-nav-bg/95 text-nav-text shadow-[0_10px_32px_-26px_rgb(124_45_26_/_20%)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-14 lg:px-8">
         <div className="flex items-center gap-10">
           <Link
@@ -90,7 +90,7 @@ export function SiteHeader() {
               </button>
               {productsOpen && (
                 <div className="absolute left-0 top-full w-72 pt-4">
-                  <div className="animate-in fade-in slide-in-from-top-1 overflow-hidden rounded-sm border border-border bg-surface p-1.5 shadow-[0_18px_45px_-28px_rgb(18_20_23_/_38%)] duration-200">
+                  <div className="animate-in fade-in slide-in-from-top-1 overflow-hidden rounded-sm border border-primary/10 bg-surface p-1.5 shadow-[0_20px_50px_-30px_rgb(124_45_26_/_28%)] duration-200">
                     {products.map((p) => (
                       <Link
                         key={p.slug}
@@ -127,7 +127,7 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-sm text-nav-text ring-1 ring-border transition-colors hover:bg-primary/5 hover:text-primary md:hidden"
+            className="grid size-11 place-items-center rounded-sm text-nav-text transition-colors hover:bg-primary/5 hover:text-primary md:hidden"
           >
             {open ? (
               <svg
@@ -153,7 +153,7 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <div className="animate-in fade-in slide-in-from-top-2 border-t border-border bg-nav-bg duration-200 md:hidden">
+        <div className="animate-in fade-in slide-in-from-top-2 border-t border-primary/10 bg-nav-bg duration-200 md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5">
             <Link
               to="/"
