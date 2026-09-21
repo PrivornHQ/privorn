@@ -59,7 +59,7 @@ function Home() {
               >
                 <Link
                   to="/products"
-                  className="btn-motion btn-glow group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-[13px] font-semibold text-primary-foreground hover:bg-primary-hover sm:w-auto"
+                  className="btn-motion hero-primary group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-[13px] font-semibold text-primary-foreground sm:w-auto"
                 >
                   Explore our products{" "}
                   <span

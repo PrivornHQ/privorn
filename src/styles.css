@@ -78,13 +78,13 @@
   --danger: #c33b4a;
   --destructive: var(--danger);
   --pos-accent: var(--primary);
-  --pos-secondary: var(--primary-deep);
+  --pos-secondary: var(--gold);
   --pos-surface: #f8e8e1;
   --school-accent: var(--primary);
-  --school-secondary: var(--primary-deep);
+  --school-secondary: #b47b18;
   --school-surface: #faf0ea;
   --pharm-accent: var(--primary);
-  --pharm-secondary: var(--primary-deep);
+  --pharm-secondary: var(--success);
   --pharm-surface: #f7e6df;
   --card: var(--surface);
   --card-foreground: var(--foreground);
@@ -99,7 +99,7 @@
   --hairline: var(--border);
   --input: var(--border);
   --ring: var(--primary);
-  --nav-bg: #ffffff;
+  --nav-bg: #fcfaf7;
   --nav-text: #1d1c1a;
   --nav-muted: #706d67;
   --footer-bg: #faf8f3;
@@ -293,6 +293,21 @@
 @utility btn-glow {
   &:hover {
     box-shadow: 0 8px 24px -14px color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+}
+
+@utility hero-primary {
+  background: linear-gradient(
+    110deg,
+    var(--primary) 0%,
+    color-mix(in srgb, var(--primary) 88%, var(--primary-deep)) 100%
+  );
+  &:hover {
+    background: linear-gradient(
+      110deg,
+      color-mix(in srgb, var(--primary) 88%, var(--primary-deep)) 0%,
+      color-mix(in srgb, var(--primary) 72%, var(--primary-deep)) 100%
+    );
   }
 }
 

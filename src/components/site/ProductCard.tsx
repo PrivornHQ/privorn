@@ -112,12 +112,12 @@ function PreviewMetric({
           "--metric-color": metricColor,
           background:
             "linear-gradient(145deg, color-mix(in srgb, var(--metric-color) 8%, white), white 72%)",
-          borderColor: "color-mix(in srgb, var(--metric-color) 17%, #e5e9e7)",
+          borderColor: "color-mix(in srgb, var(--metric-color) 23%, var(--border))",
         } as CSSProperties
       }
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-[8px] font-medium uppercase tracking-[0.12em] text-[#71797d] sm:text-[9px]">
+        <span className="whitespace-nowrap text-[7px] font-semibold uppercase tracking-[0.04em] text-muted-foreground min-[390px]:text-[8px] sm:text-[9px] sm:tracking-[0.08em]">
           {label}
         </span>
         <span
@@ -127,7 +127,7 @@ function PreviewMetric({
           <Icon className="size-3 sm:size-3.5" strokeWidth={1.8} />
         </span>
       </div>
-      <p className="mt-2 truncate font-display text-[13px] font-semibold text-[#172025] sm:text-base">
+      <p className="mt-2 truncate font-display text-[13px] font-semibold text-foreground sm:text-base">
         {value}
       </p>
       <p
@@ -139,7 +139,7 @@ function PreviewMetric({
               ? "text-warning"
               : tone === "danger"
                 ? "text-danger"
-                : "text-[#778084]",
+                : "text-muted-foreground",
         )}
       >
         {detail}
@@ -174,7 +174,7 @@ function PreviewHeading({ title, meta }: { title: string; meta: string }) {
         <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-[var(--preview-accent)]">
           Dashboard
         </p>
-        <p className="mt-1 font-display text-[13px] font-semibold text-[#172025] sm:text-sm">
+        <p className="mt-1 font-display text-[13px] font-semibold text-foreground sm:text-sm">
           {title}
         </p>
       </div>
@@ -213,13 +213,13 @@ function PosPreview() {
         <PreviewMetric icon={Boxes} label="Inventory" value="1,842" detail="24 items running low" />
       </div>
       <div className="mt-2.5 grid min-h-0 flex-1 grid-cols-[minmax(0,1.35fr)_minmax(88px,0.65fr)] gap-2.5 sm:mt-3 sm:gap-3">
-        <div className="min-w-0 rounded-lg border border-[#e5e9e7] bg-white p-2.5 sm:p-3.5">
+        <div className="min-w-0 rounded-lg border border-border bg-white p-2.5 sm:p-3.5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[9px] font-semibold text-[#263137] sm:text-[10px]">
+              <p className="text-[9px] font-semibold text-foreground sm:text-[10px]">
                 Sales this week
               </p>
-              <p className="mt-0.5 hidden text-[8px] text-[#7a8387] sm:block">
+              <p className="mt-0.5 hidden text-[8px] text-muted-foreground sm:block">
                 Daily transaction value
               </p>
             </div>
@@ -231,16 +231,16 @@ function PosPreview() {
             <BarSeries values={[38, 57, 45, 72, 60, 83, 94]} />
           </div>
         </div>
-        <div className="min-w-0 rounded-lg border border-[#e5e9e7] bg-white p-2.5 sm:p-3.5">
-          <p className="text-[9px] font-semibold text-[#263137] sm:text-[10px]">Top item</p>
+        <div className="min-w-0 rounded-lg border border-border bg-white p-2.5 sm:p-3.5">
+          <p className="text-[9px] font-semibold text-foreground sm:text-[10px]">Top item</p>
           <div className="mt-2.5 flex size-7 items-center justify-center rounded-md bg-[var(--preview-tint)] text-[var(--preview-accent)] sm:size-8">
             <Package className="size-3.5 sm:size-4" strokeWidth={1.8} />
           </div>
-          <p className="mt-2 truncate text-[9px] font-semibold text-[#263137] sm:text-[10px]">
+          <p className="mt-2 truncate text-[9px] font-semibold text-foreground sm:text-[10px]">
             Classic tee
           </p>
-          <p className="mt-1 text-[8px] text-[#7a8387]">34 sold</p>
-          <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#edf0ef]">
+          <p className="mt-1 text-[8px] text-muted-foreground">34 sold</p>
+          <div className="mt-2 h-1 overflow-hidden rounded-full bg-surface-alt">
             <span
               className="block h-full w-[78%] rounded-full"
               style={{
@@ -277,13 +277,13 @@ function SchoolPreview() {
         />
       </div>
       <div className="mt-2.5 grid min-h-0 flex-1 grid-cols-[minmax(0,1.25fr)_minmax(96px,0.75fr)] gap-2.5 sm:mt-3 sm:gap-3">
-        <div className="min-w-0 rounded-lg border border-[#e5e9e7] bg-white p-2.5 sm:p-3.5">
+        <div className="min-w-0 rounded-lg border border-border bg-white p-2.5 sm:p-3.5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[9px] font-semibold text-[#263137] sm:text-[10px]">
+              <p className="text-[9px] font-semibold text-foreground sm:text-[10px]">
                 Weekly attendance
               </p>
-              <p className="mt-0.5 hidden text-[8px] text-[#7a8387] sm:block">
+              <p className="mt-0.5 hidden text-[8px] text-muted-foreground sm:block">
                 Across all year groups
               </p>
             </div>
@@ -301,24 +301,24 @@ function SchoolPreview() {
                     opacity: 0.72,
                   }}
                 />
-                <span className="text-center text-[7px] text-[#899094]">
+                <span className="text-center text-[7px] text-muted-foreground">
                   {["M", "T", "W", "T", "F"][index]}
                 </span>
               </div>
             ))}
           </div>
         </div>
-        <div className="min-w-0 rounded-lg border border-[#e5e9e7] bg-white p-2.5 sm:p-3.5">
+        <div className="min-w-0 rounded-lg border border-border bg-white p-2.5 sm:p-3.5">
           <div className="flex items-center gap-1.5 text-[var(--preview-accent)]">
             <CalendarDays className="size-3.5" strokeWidth={1.8} />
             <p className="text-[9px] font-semibold sm:text-[10px]">Next class</p>
           </div>
-          <p className="mt-3 truncate text-[10px] font-semibold text-[#263137] sm:text-[11px]">
+          <p className="mt-3 truncate text-[10px] font-semibold text-foreground sm:text-[11px]">
             Mathematics
           </p>
-          <p className="mt-1 text-[8px] leading-4 text-[#7a8387]">Grade 8A</p>
-          <p className="text-[8px] leading-4 text-[#7a8387]">10:30 - 11:20</p>
-          <div className="mt-2.5 border-t border-[#edf0ef] pt-2 text-[8px] text-[#6f777b]">
+          <p className="mt-1 text-[8px] leading-4 text-muted-foreground">Grade 8A</p>
+          <p className="text-[8px] leading-4 text-muted-foreground">10:30 - 11:20</p>
+          <div className="mt-2.5 border-t border-border pt-2 text-[8px] text-muted-foreground">
             Room 204
           </div>
         </div>
@@ -355,24 +355,24 @@ function PharmacyPreview() {
         />
       </div>
       <div className="mt-2.5 grid min-h-0 flex-1 grid-cols-[minmax(0,1.4fr)_minmax(88px,0.6fr)] gap-2.5 sm:mt-3 sm:gap-3">
-        <div className="min-w-0 rounded-lg border border-[#e5e9e7] bg-white p-2.5 sm:p-3.5">
+        <div className="min-w-0 rounded-lg border border-border bg-white p-2.5 sm:p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[9px] font-semibold text-[#263137] sm:text-[10px]">
+            <p className="text-[9px] font-semibold text-foreground sm:text-[10px]">
               Inventory watch
             </p>
-            <span className="text-[8px] text-[#7a8387]">Stock</span>
+            <span className="text-[8px] text-muted-foreground">Stock</span>
           </div>
-          <div className="mt-1.5 divide-y divide-[#edf0ef] sm:mt-2">
+          <div className="mt-1.5 divide-y divide-border sm:mt-2">
             {medicines.map((medicine) => (
               <div
                 key={medicine.name}
                 className="flex min-w-0 items-center justify-between gap-2 py-1.5 sm:py-2"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-[8px] font-semibold text-[#263137] sm:text-[9px]">
+                  <p className="truncate text-[8px] font-semibold text-foreground sm:text-[9px]">
                     {medicine.name}
                   </p>
-                  <p className="mt-0.5 hidden truncate text-[7px] text-[#8a9295] sm:block">
+                  <p className="mt-0.5 hidden truncate text-[7px] text-muted-foreground sm:block">
                     {medicine.meta}
                   </p>
                 </div>
@@ -385,13 +385,13 @@ function PharmacyPreview() {
             ))}
           </div>
         </div>
-        <div className="min-w-0 rounded-lg border border-[#e5e9e7] bg-white p-2.5 sm:p-3.5">
+        <div className="min-w-0 rounded-lg border border-border bg-white p-2.5 sm:p-3.5">
           <div className="flex size-7 items-center justify-center rounded-md bg-[var(--preview-tint)] text-[var(--preview-accent)] sm:size-8">
             <ReceiptText className="size-3.5 sm:size-4" strokeWidth={1.8} />
           </div>
-          <p className="mt-3 text-[9px] font-semibold text-[#263137] sm:text-[10px]">Dispensing</p>
-          <p className="mt-1 font-display text-lg font-semibold text-[#172025] sm:text-xl">18</p>
-          <p className="text-[8px] text-[#7a8387]">today</p>
+          <p className="mt-3 text-[9px] font-semibold text-foreground sm:text-[10px]">Dispensing</p>
+          <p className="mt-1 font-display text-lg font-semibold text-foreground sm:text-xl">18</p>
+          <p className="text-[8px] text-muted-foreground">today</p>
           <div className="mt-2.5 flex items-center gap-1 text-[7px] font-medium text-[var(--preview-accent)] sm:text-[8px]">
             <span className="size-1.5 rounded-full bg-[var(--preview-accent)]" />
             Queue clear
@@ -568,7 +568,7 @@ export function ProductCard({
           "--product-tint": theme.tint,
           backgroundColor: theme.stage,
           backgroundImage: theme.cardGradient,
-          borderColor: `color-mix(in srgb, ${theme.accent} 16%, var(--border))`,
+          borderColor: `color-mix(in srgb, ${theme.accent} 24%, var(--border))`,
         } as CSSProperties
       }
     >
