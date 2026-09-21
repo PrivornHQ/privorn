@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { products } from "@/lib/products";
-import { ProductCard } from "@/components/site/ProductCard";
+import { SimpleProductCard } from "@/components/site/SimpleProductCard";
 import { Reveal } from "@/components/site/Reveal";
 
 export function ProductRail() {
@@ -36,14 +36,10 @@ export function ProductRail() {
           </Link>
         </Reveal>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {products.map((product, i) => (
-            <Reveal
-              key={product.slug}
-              delay={i * 90}
-              className={i === 0 ? "lg:col-span-2" : undefined}
-            >
-              <ProductCard product={product} index={i} featured={i === 0} />
+            <Reveal key={product.slug} delay={i * 90} className="h-full">
+              <SimpleProductCard product={product} />
             </Reveal>
           ))}
         </div>

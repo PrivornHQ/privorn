@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ProductScreenshot } from "@/components/site/ProductScreenshot";
 import { getProduct } from "@/lib/products";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -89,8 +90,12 @@ function ProductPage() {
 
       <section className="light-section border-b border-hairline bg-muted py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h2 className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">Overview</h2>
-          <p className="mt-6 max-w-[70ch] text-pretty text-xl leading-snug text-foreground">{product.overview}</p>
+          <h2 className="font-display text-sm font-medium uppercase tracking-widest text-muted-foreground">
+            Overview
+          </h2>
+          <p className="mt-6 max-w-[70ch] text-pretty text-xl leading-snug text-foreground">
+            {product.overview}
+          </p>
         </div>
       </section>
 
@@ -104,7 +109,9 @@ function ProductPage() {
                   <span className="size-4 border-2 border-current rounded-sm" />
                 </div>
                 <h3 className="font-medium text-foreground">{feature.title}</h3>
-                <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
+                <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">
+                  {feature.description}
+                </p>
               </div>
             ))}
           </div>
@@ -113,15 +120,17 @@ function ProductPage() {
 
       <section className="light-section border-y border-hairline bg-muted py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-medium text-foreground">Screenshots</h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-3">
-            {product.screenshots.map((label) => (
-              <div
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+            Product gallery
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-medium text-foreground">Screenshots</h2>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {product.screenshots.map((label, index) => (
+              <ProductScreenshot
                 key={label}
-                className="grid aspect-[4/3] place-items-center rounded-lg bg-surface ring-1 ring-hairline"
-              >
-                <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground">{label}</span>
-              </div>
+                label={label}
+                className={index === 0 ? "lg:col-span-2 lg:row-span-2" : undefined}
+              />
             ))}
           </div>
         </div>
@@ -134,7 +143,9 @@ function ProductPage() {
             {product.audience.map((item) => (
               <div key={item.title}>
                 <h3 className="font-medium text-foreground">{item.title}</h3>
-                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>

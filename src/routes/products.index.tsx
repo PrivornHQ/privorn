@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { products } from "@/lib/products";
-import { ProductCard } from "@/components/site/ProductCard";
+import { SimpleProductCard } from "@/components/site/SimpleProductCard";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/products/")({
@@ -40,14 +40,10 @@ function ProductsIndex() {
       </section>
 
       <section className="light-section bg-primary-soft py-16 lg:py-20">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-2 lg:px-8 xl:grid-cols-3">
           {products.map((product, i) => (
-            <Reveal
-              key={product.slug}
-              delay={i * 90}
-              className={i === 0 ? "lg:col-span-2" : undefined}
-            >
-              <ProductCard product={product} index={i} heading="h2" featured={i === 0} />
+            <Reveal key={product.slug} delay={i * 90} className="h-full">
+              <SimpleProductCard product={product} heading="h2" />
             </Reveal>
           ))}
         </div>
