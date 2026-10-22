@@ -5,7 +5,7 @@ type ProductScreenshotProps = {
   label: string;
   src?: string;
   alt?: string;
-  className?: string;
+  className?: string | undefined;
 };
 
 export function ProductScreenshot({ label, src, alt, className }: ProductScreenshotProps) {
