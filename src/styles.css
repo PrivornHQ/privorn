@@ -128,10 +128,10 @@
   }
 
   .brand-wordmark {
-    color: #172a4d;
-    font-family: Poppins, "Segoe UI", sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.045em;
+    color: #142747;
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.035em;
   }
 
   a:focus-visible,
