@@ -127,6 +127,13 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  .brand-wordmark {
+    color: #172a4d;
+    font-family: Poppins, "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+
   a:focus-visible,
   button:focus-visible {
     outline: 2px solid var(--primary);
@@ -344,12 +351,6 @@
 @utility logo-on-dark {
   filter: brightness(0) invert(1);
   opacity: 0.96;
-}
-
-@utility logo-on-light {
-  filter: brightness(0) saturate(100%) invert(9%) sepia(4%) saturate(576%) hue-rotate(2deg)
-    brightness(96%) contrast(91%);
-  opacity: 0.94;
 }
 
 /* Underline that grows on hover — used by nav links */

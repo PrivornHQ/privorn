@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import logo from "@/assets/logo.png";
-import wordmark from "@/assets/wdlogo.png";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import { products } from "@/lib/products";
 
 const navLinkClass =
@@ -41,26 +40,7 @@ export function SiteHeader() {
     <nav className="sticky top-0 z-50 border-b border-primary/10 bg-nav-bg/95 text-nav-text backdrop-blur-md">
       <div className="mx-auto grid h-[64px] max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center px-4 md:h-[70px] md:px-5 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
         <div className="contents">
-          <Link
-            to="/"
-            aria-label="Privorn home"
-            className="flex h-full min-w-0 items-center gap-2 md:gap-2.5"
-          >
-            <img
-              src={logo}
-              alt=""
-              width={150}
-              height={26}
-              className="logo-on-light h-5 w-5 shrink-0 object-contain"
-            />
-            <img
-              src={wordmark}
-              alt="Privorn"
-              width={1280}
-              height={256}
-              className="logo-on-light h-6 w-auto object-contain"
-            />
-          </Link>
+          <BrandLogo className="h-full min-w-0 gap-2 md:gap-2.5" />
           <div className="hidden h-full items-center justify-center gap-x-7 lg:flex">
             <Link
               to="/"

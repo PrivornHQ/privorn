@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/logo.png";
-import wordmark from "@/assets/wdlogo.png";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import { products } from "@/lib/products";
 
 const linkClass = "text-sm text-nav-muted transition-colors hover:text-primary";
@@ -19,22 +18,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid gap-12 border-b border-primary/10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
           <div className="lg:col-span-5">
-            <Link to="/" aria-label="Privorn home" className="inline-flex items-center gap-2.5">
-              <img
-                src={logo}
-                alt=""
-                width={150}
-                height={26}
-                className="logo-on-light h-5 w-5 object-contain"
-              />
-              <img
-                src={wordmark}
-                alt="Privorn"
-                width={1280}
-                height={256}
-                className="logo-on-light h-[24px] w-auto object-contain"
-              />
-            </Link>
+            <BrandLogo className="gap-2.5" />
             <p className="mt-6 max-w-[36ch] text-sm leading-relaxed text-nav-muted">
               Software products and custom digital systems for organizations ready to operate with
               more clarity.
