@@ -117,29 +117,25 @@ function Contact() {
           <aside className="space-y-10">
             <div>
               <h2 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Email</h2>
-              <p className="mt-2 text-foreground">hello@privorn.com</p>
+              <a
+                href="mailto:hello@privorn.com"
+                className="mt-2 inline-block text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                hello@privorn.com
+              </a>
             </div>
             <div>
               <h2 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Phone</h2>
-              <p className="mt-2 text-foreground">+1 (555) 019-2840</p>
+              <a
+                href="tel:+233592787726"
+                className="mt-2 inline-block text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                +233 (59) 278-7726
+              </a>
             </div>
             <div>
               <h2 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Business location</h2>
-              <p className="mt-2 text-foreground">Business address, City, Country</p>
-            </div>
-            <div>
-              <h2 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Social</h2>
-              <div className="mt-3 flex gap-6">
-                <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                  Twitter
-                </a>
-                <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                  LinkedIn
-                </a>
-                <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                  GitHub
-                </a>
-              </div>
+              <p className="mt-2 text-foreground">Nungua, Accra</p>
             </div>
           </aside>
         </div>

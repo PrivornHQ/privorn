@@ -5,10 +5,10 @@ import wordmark from "@/assets/wdlogo.png";
 import { products } from "@/lib/products";
 
 const navLinkClass =
-  "link-underline inline-flex h-full items-center text-[13px] font-medium tracking-wide text-nav-muted transition-colors hover:text-primary";
+  "link-underline inline-flex h-full items-center text-[13px] font-medium tracking-wide text-nav-muted transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4";
 const activeProps = {
   className:
-    "link-underline inline-flex h-full items-center text-[13px] font-medium tracking-wide text-primary",
+    "link-underline after:scale-x-100 after:origin-left inline-flex h-full items-center text-[13px] font-medium tracking-wide text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4",
 };
 
 function Chevron({ open }: { open: boolean }) {
@@ -39,29 +39,29 @@ export function SiteHeader() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-primary/10 bg-nav-bg/95 text-nav-text backdrop-blur-md">
-      <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between px-5 md:h-[70px] lg:px-8">
-        <div className="flex items-center gap-10">
+      <div className="mx-auto grid h-[64px] max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center px-4 md:h-[70px] md:px-5 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+        <div className="contents">
           <Link
             to="/"
             aria-label="Privorn home"
-            className="flex h-full items-center gap-2 md:gap-2.5"
+            className="flex h-full min-w-0 items-center gap-2 md:gap-2.5"
           >
             <img
               src={logo}
               alt=""
               width={150}
               height={26}
-              className="logo-on-light h-6 w-6 object-contain md:h-5 md:w-5"
+              className="logo-on-light h-5 w-5 shrink-0 object-contain"
             />
             <img
               src={wordmark}
               alt="Privorn"
               width={1280}
               height={256}
-              className="logo-on-light h-[30px] w-auto object-contain md:h-[24px]"
+              className="logo-on-light h-6 w-auto object-contain"
             />
           </Link>
-          <div className="hidden h-full md:flex md:items-center md:gap-x-7">
+          <div className="hidden h-full items-center justify-center gap-x-7 lg:flex">
             <Link
               to="/"
               className={navLinkClass}
@@ -115,10 +115,10 @@ export function SiteHeader() {
             </Link>
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-self-end gap-2">
           <Link
             to="/contact"
-            className="btn-cta hidden h-9 items-center rounded-sm bg-primary px-3.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-foreground hover:bg-primary-hover sm:inline-flex"
+            className="btn-cta inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 sm:px-4 sm:tracking-[0.14em]"
           >
             Get Started
           </Link>
@@ -127,7 +127,7 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-sm text-nav-text transition-colors hover:bg-primary/5 hover:text-primary md:hidden"
+            className="grid size-11 place-items-center rounded-lg text-nav-text transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:hidden"
           >
             {open ? (
               <svg
@@ -153,19 +153,19 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <div className="animate-in fade-in slide-in-from-top-2 border-t border-primary/10 bg-nav-bg duration-200 md:hidden">
+        <div className="animate-in fade-in slide-in-from-top-2 border-t border-primary/10 bg-nav-bg duration-200 lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5">
             <Link
               to="/"
               onClick={() => setOpen(false)}
-              className="py-2.5 text-base text-nav-muted hover:text-primary"
+              className="rounded-sm py-2.5 text-base text-nav-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Home
             </Link>
             <Link
               to="/about"
               onClick={() => setOpen(false)}
-              className="py-2.5 text-base text-nav-muted hover:text-primary"
+              className="rounded-sm py-2.5 text-base text-nav-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               About
             </Link>
@@ -174,7 +174,7 @@ export function SiteHeader() {
                 type="button"
                 aria-expanded={mobileProductsOpen}
                 onClick={() => setMobileProductsOpen((v) => !v)}
-                className="flex items-center justify-between py-2.5 text-left text-base font-medium text-nav-muted transition-colors hover:text-primary"
+                className="flex items-center justify-between rounded-sm py-2.5 text-left text-base font-medium text-nav-muted transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Products
                 <Chevron open={mobileProductsOpen} />
@@ -191,7 +191,7 @@ export function SiteHeader() {
                       to="/products/$slug"
                       params={{ slug: p.slug }}
                       onClick={() => setOpen(false)}
-                      className="py-2.5 text-base text-nav-muted transition-colors hover:text-primary"
+                      className="rounded-sm py-2.5 text-base text-nav-muted transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                     >
                       {p.name}
                     </Link>
@@ -202,21 +202,21 @@ export function SiteHeader() {
             <Link
               to="/services"
               onClick={() => setOpen(false)}
-              className="py-2.5 text-base text-nav-muted hover:text-primary"
+              className="rounded-sm py-2.5 text-base text-nav-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Services
             </Link>
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="py-2.5 text-base text-nav-muted hover:text-primary"
+              className="rounded-sm py-2.5 text-base text-nav-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Contact
             </Link>
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="btn-cta mt-3 inline-flex items-center justify-center rounded-sm bg-primary px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary-hover"
+              className="btn-cta mt-3 inline-flex items-center justify-center rounded-lg bg-primary px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
             >
               Get Started
             </Link>

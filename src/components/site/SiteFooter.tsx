@@ -99,17 +99,6 @@ export function SiteFooter() {
               </li>
               <li>Nungua, Accra</li>
             </ul>
-            <h4 className="mt-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
-              Follow
-            </h4>
-            <div className="mt-5 flex gap-5">
-              <a href="#" className="text-sm text-nav-muted transition-colors hover:text-primary">
-                LinkedIn
-              </a>
-              <a href="#" className="text-sm text-nav-muted transition-colors hover:text-primary">
-                GitHub
-              </a>
-            </div>
           </div>
         </div>
         <div className="flex flex-col justify-between gap-3 py-6 text-xs text-nav-muted md:flex-row md:items-center">
