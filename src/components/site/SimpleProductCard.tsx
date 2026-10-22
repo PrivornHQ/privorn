@@ -37,7 +37,7 @@ export function SimpleProductCard({ product, heading = "h3", className }: Simple
         className,
       )}
     >
-      <article className="flex h-full flex-col overflow-hidden rounded-md border border-primary/15 bg-surface p-7 shadow-[0_18px_44px_-40px_rgb(124_45_26_/_24%)] transition-[transform,border-color,box-shadow] duration-300 group-hover/card:-translate-y-1 group-hover/card:border-primary/30 group-hover/card:shadow-[0_24px_50px_-38px_rgb(124_45_26_/_28%)] sm:p-8">
+      <article className="flex h-full flex-col overflow-hidden rounded-md border border-primary/15 bg-surface p-7 shadow-[0_18px_44px_-40px_rgb(126_87_194_/_24%)] transition-[transform,border-color,box-shadow] duration-300 group-hover/card:-translate-y-1 group-hover/card:border-primary/30 group-hover/card:shadow-[0_24px_50px_-38px_rgb(126_87_194_/_28%)] sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <span className="grid size-12 shrink-0 place-items-center rounded-md bg-primary-light text-primary ring-1 ring-primary/10">
             <ProductIcon className="size-5" strokeWidth={1.8} aria-hidden="true" />

@@ -90,7 +90,7 @@ export function SiteHeader() {
               </button>
               {productsOpen && (
                 <div className="absolute left-0 top-full w-72 pt-4">
-                  <div className="animate-in fade-in slide-in-from-top-1 overflow-hidden rounded-sm border border-primary/10 bg-surface p-1.5 shadow-[0_20px_50px_-30px_rgb(124_45_26_/_28%)] duration-200">
+                  <div className="animate-in fade-in slide-in-from-top-1 overflow-hidden rounded-sm border border-primary/10 bg-surface p-1.5 shadow-[0_20px_50px_-30px_rgb(126_87_194_/_28%)] duration-200">
                     {products.map((p) => (
                       <Link
                         key={p.slug}

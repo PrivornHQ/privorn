@@ -27,7 +27,7 @@ export function ProductScreenshot({ label, src, alt, className }: ProductScreens
       ) : (
         <div className="grid h-full place-items-center bg-[linear-gradient(145deg,var(--primary-soft),var(--background))] p-6 text-center">
           <div>
-            <span className="mx-auto grid size-11 place-items-center rounded-md bg-surface text-primary shadow-[0_14px_30px_-22px_rgb(124_45_26_/_30%)] ring-1 ring-primary/15">
+            <span className="mx-auto grid size-11 place-items-center rounded-md bg-surface text-primary shadow-[0_14px_30px_-22px_rgb(126_87_194_/_30%)] ring-1 ring-primary/15">
               <ImageIcon className="size-5" strokeWidth={1.7} aria-hidden="true" />
             </span>
             <p className="mt-4 text-sm font-medium text-foreground">

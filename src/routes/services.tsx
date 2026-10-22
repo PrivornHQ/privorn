@@ -100,7 +100,7 @@ function Services() {
           </p>
           <Link
             to="/contact"
-            className="btn-cta mt-10 inline-flex rounded-sm bg-[#f3efe6] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0c1415] hover:bg-white"
+            className="btn-cta mt-10 inline-flex rounded-sm bg-primary px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary-hover"
           >
             Contact Us
           </Link>
