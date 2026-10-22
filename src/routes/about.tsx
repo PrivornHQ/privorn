@@ -89,7 +89,7 @@ function About() {
           </div>
           <Link
             to="/contact"
-            className="btn-cta mt-14 inline-flex rounded-sm bg-nav-bg px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f3efe6] hover:bg-[#121c1e]"
+            className="btn-cta mt-14 inline-flex rounded-sm bg-primary px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary-hover"
           >
             Start a Project
           </Link>

@@ -103,7 +103,7 @@ function Contact() {
             </div>
             <button
               type="submit"
-              className="btn-cta rounded-sm bg-nav-bg px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f3efe6] hover:bg-[#121c1e]"
+              className="btn-cta rounded-sm bg-primary px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary-hover"
             >
               Submit
             </button>

@@ -163,13 +163,13 @@ function ProductPage() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="btn-cta rounded-sm bg-[#f3efe6] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0c1415] hover:bg-white"
+              className="btn-cta rounded-sm bg-primary px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary-hover"
             >
               Request a Demo
             </Link>
             <Link
               to="/products"
-              className="btn-motion rounded-sm border border-white/15 px-8 py-3.5 text-[13px] font-medium text-nav-text hover:bg-white/5"
+              className="btn-motion rounded-sm border border-primary/30 bg-surface px-8 py-3.5 text-[13px] font-medium text-primary hover:border-primary hover:bg-primary-light"
             >
               All Products
             </Link>

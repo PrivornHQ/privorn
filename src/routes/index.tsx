@@ -207,7 +207,7 @@ function Home() {
               <Reveal
                 key={service.title}
                 delay={Math.min(i, 5) * 60}
-                className="group rounded-lg border border-primary/10 bg-surface p-8 shadow-[0_18px_44px_-40px_rgb(124_45_26_/_20%)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-38px_rgb(124_45_26_/_28%)]"
+                className="group rounded-lg border border-primary/10 bg-surface p-8 shadow-[0_18px_44px_-40px_rgb(126_87_194_/_20%)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-38px_rgb(126_87_194_/_28%)]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="font-display text-xs tracking-[0.16em] text-primary">
@@ -266,7 +266,7 @@ function Home() {
                 <Reveal
                   key={step.n}
                   delay={i * 70}
-                  className="rounded-lg border border-primary/10 bg-surface p-7 shadow-[0_18px_44px_-42px_rgb(124_45_26_/_22%)]"
+                  className="rounded-lg border border-primary/10 bg-surface p-7 shadow-[0_18px_44px_-42px_rgb(126_87_194_/_22%)]"
                 >
                   <span className="font-display text-xs tracking-[0.16em] text-primary">
                     {step.n}
@@ -311,7 +311,7 @@ function Home() {
         className="relative overflow-hidden border-y border-primary/20 py-20 text-white"
         style={{
           background:
-            "radial-gradient(circle at 78% 18%, rgb(216 162 58 / 22%), transparent 30%), linear-gradient(120deg, var(--primary-deep) 0%, #a43d23 58%, var(--primary) 100%)",
+            "radial-gradient(circle at 78% 18%, rgb(49 197 217 / 22%), transparent 30%), linear-gradient(120deg, var(--primary-deep) 0%, var(--primary) 60%, var(--secondary-accent) 100%)",
         }}
       >
         <Reveal className="relative mx-auto max-w-7xl px-6 text-center lg:px-8">
