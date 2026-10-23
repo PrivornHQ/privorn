@@ -98,7 +98,7 @@ export function SiteHeader() {
         <div className="flex items-center justify-self-end gap-2">
           <Link
             to="/contact"
-            className="btn-cta inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 sm:px-4 sm:tracking-[0.14em]"
+            className="btn-cta hidden min-h-10 items-center rounded-lg bg-primary px-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 sm:inline-flex sm:px-4 sm:tracking-[0.14em]"
           >
             Get Started
           </Link>
