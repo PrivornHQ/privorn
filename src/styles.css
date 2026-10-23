@@ -131,7 +131,7 @@
     color: #142747;
     font-family: "Poppins", "Segoe UI", sans-serif;
     font-weight: 700;
-    letter-spacing: -0.035em;
+    letter-spacing: 0.01em;
   }
 
   a:focus-visible,
