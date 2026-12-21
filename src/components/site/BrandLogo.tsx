@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/privorn-logo.png.asset.json";
 
 export function BrandLogo({ className = "" }: { className?: string }) {
   return (
@@ -9,11 +8,11 @@ export function BrandLogo({ className = "" }: { className?: string }) {
       className={`inline-flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 ${className}`}
     >
       <img
-        src={logoAsset.url}
+        src="/favicon.png"
         alt=""
-        width={683}
-        height={900}
-        className="h-8 w-auto shrink-0"
+        width={512}
+        height={512}
+        className="h-8 w-8 shrink-0"
         aria-hidden="true"
       />
       <span className="brand-wordmark text-[30px] leading-none">Privorn</span>
