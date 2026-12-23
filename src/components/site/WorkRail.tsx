@@ -8,7 +8,7 @@ export function WorkRail() {
   const featured = clientProjects.slice(0, 2);
 
   return (
-    <section className="border-b border-hairline bg-surface-alt py-20 sm:py-24 lg:py-28">
+    <section className="border-b border-hairline bg-surface-alt py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <Reveal className="mb-10 grid gap-6 border-b border-primary/15 pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>

@@ -8,7 +8,7 @@ export function ProductRail() {
   return (
     <section
       id="products"
-      className="light-section scroll-mt-16 border-y border-primary/10 bg-primary-soft py-20 sm:py-24 lg:py-28"
+      className="light-section scroll-mt-16 border-y border-primary/10 bg-primary-soft py-14 sm:py-18 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <Reveal className="mb-12 grid gap-7 border-b border-primary/15 pb-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
@@ -35,7 +35,7 @@ export function ProductRail() {
           </Link>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {products.map((product, i) => (
             <Reveal key={product.slug} delay={i * 90} className="h-full">
               <SimpleProductCard product={product} />

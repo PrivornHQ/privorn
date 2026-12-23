@@ -24,7 +24,7 @@ export function SimpleProductCard({ product, heading = "h3", className }: Simple
       )}
     >
       <article className="flex h-full flex-col overflow-hidden rounded-lg border border-primary/15 bg-surface transition-[transform,border-color,box-shadow] duration-300 group-hover:-translate-y-1 group-hover:border-primary/35 group-hover:shadow-[0_24px_50px_-38px_rgb(126_87_194_/_28%)]">
-        <div className="relative aspect-[16/10] overflow-hidden bg-primary-light">
+        <div className="relative aspect-[16/9] overflow-hidden bg-primary-light">
           {product.image ? (
             <img
               src={product.image}
@@ -52,12 +52,12 @@ export function SimpleProductCard({ product, heading = "h3", className }: Simple
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <div className="flex flex-1 flex-col p-5">
           <div className="flex items-start justify-between gap-3">
-            <Heading className="font-display text-2xl font-semibold tracking-tight text-foreground">
+            <Heading className="font-display text-xl font-semibold tracking-tight text-foreground">
               {product.name}
             </Heading>
-            <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+            <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
               <span
                 className={cn(
                   "size-1.5 rounded-full",
@@ -69,12 +69,12 @@ export function SimpleProductCard({ product, heading = "h3", className }: Simple
             </span>
           </div>
 
-          <p className="mt-3 text-pretty text-sm leading-6 text-muted-foreground">
+          <p className="mt-2 text-pretty text-sm leading-6 text-muted-foreground">
             {product.short}
           </p>
 
           <div
-            className="mt-5 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-primary/10 pt-4"
+            className="mt-4 flex flex-wrap gap-x-3 gap-y-1 border-t border-primary/10 pt-3"
             aria-label={`${product.name} key features`}
           >
             {product.features.slice(0, 3).map((feature) => (
@@ -88,7 +88,7 @@ export function SimpleProductCard({ product, heading = "h3", className }: Simple
             ))}
           </div>
 
-          <div className="mt-auto pt-7">
+          <div className="mt-auto pt-5">
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors group-hover:text-primary-deep">
               Learn more
               <ArrowUpRight
