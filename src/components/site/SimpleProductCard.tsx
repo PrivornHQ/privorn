@@ -1,5 +1,5 @@
 ﻿import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
@@ -73,22 +73,20 @@ export function SimpleProductCard({ product, heading = "h3", className }: Simple
             {product.short}
           </p>
 
-          <ul
-            className="mt-6 space-y-2.5 border-t border-primary/10 pt-5"
+          <div
+            className="mt-5 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-primary/10 pt-4"
             aria-label={`${product.name} key features`}
           >
             {product.features.slice(0, 3).map((feature) => (
-              <li
+              <span
                 key={feature.title}
-                className="flex items-center gap-3 text-sm text-foreground/85"
+                className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground"
               >
-                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-primary-light text-primary">
-                  <Check className="size-2.5" strokeWidth={2.5} aria-hidden="true" />
-                </span>
-                <span>{feature.title}</span>
-              </li>
+                <span className="size-1 rounded-full bg-primary/70" aria-hidden="true" />
+                {feature.title}
+              </span>
             ))}
-          </ul>
+          </div>
 
           <div className="mt-auto pt-7">
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors group-hover:text-primary-deep">
