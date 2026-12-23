@@ -22,6 +22,8 @@ export function ProductScreenshot({ label, src, alt, className }: ProductScreens
           alt={alt ?? label}
           width={1600}
           height={1000}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover"
         />
       ) : (

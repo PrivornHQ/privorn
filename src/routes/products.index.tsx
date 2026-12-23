@@ -24,7 +24,7 @@ export const Route = createFileRoute("/products/")({
 function ProductsIndex() {
   return (
     <>
-      <section className="border-b border-hairline py-16 lg:py-24">
+      <section className="border-b border-hairline pt-8 pb-16 lg:pt-12 lg:pb-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <p className="font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
             Our products

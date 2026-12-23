@@ -128,10 +128,26 @@
   }
 
   .brand-wordmark {
+    display: inline-flex;
+    align-items: baseline;
     color: #142747;
     font-family: "Space Grotesk", "Poppins", sans-serif;
+    font-size: 1.625rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-kerning: normal;
+    text-rendering: geometricPrecision;
+  }
+
+  .brand-wordmark-dot {
+    display: inline-block;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    margin-left: 0.125rem;
+    border-radius: 1px;
+    background: var(--primary);
+    transform: translateY(-0.02em);
   }
 
   a:focus-visible,
@@ -484,4 +500,26 @@
 
 @utility connector-line {
   animation: line-pulse 4s ease-in-out infinite;
+}
+
+/* -- Work showcase drift -------------------------------- */
+@keyframes work-drift {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.work-drift {
+  animation: work-drift 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-drift {
+    animation: none;
+  }
 }

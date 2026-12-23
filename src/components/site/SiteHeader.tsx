@@ -90,6 +90,9 @@ export function SiteHeader() {
             <Link to="/services" className={navLinkClass} activeProps={activeProps}>
               Services
             </Link>
+            <Link to="/work" className={navLinkClass} activeProps={activeProps}>
+              Work
+            </Link>
             <Link to="/contact" className={navLinkClass} activeProps={activeProps}>
               Contact
             </Link>
@@ -185,6 +188,13 @@ export function SiteHeader() {
               className="rounded-sm py-2.5 text-base text-nav-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Services
+            </Link>
+            <Link
+              to="/work"
+              onClick={() => setOpen(false)}
+              className="rounded-sm py-2.5 text-base text-nav-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              Work
             </Link>
             <Link
               to="/contact"

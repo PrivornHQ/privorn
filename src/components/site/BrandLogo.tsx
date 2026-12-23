@@ -15,7 +15,10 @@ export function BrandLogo({ className = "" }: { className?: string }) {
         className="h-8 w-8 shrink-0"
         aria-hidden="true"
       />
-      <span className="brand-wordmark text-[30px] leading-none">Privorn</span>
+      <span className="brand-wordmark">
+        <span>Privorn</span>
+        <span className="brand-wordmark-dot" aria-hidden="true" />
+      </span>
     </Link>
   );
 }

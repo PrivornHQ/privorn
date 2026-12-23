@@ -20,6 +20,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/services", changefreq: "monthly", priority: "0.8" },
           { path: "/products", changefreq: "monthly", priority: "0.8" },
           { path: "/contact", changefreq: "yearly", priority: "0.6" },
+          { path: "/work", changefreq: "monthly", priority: "0.8" },
           ...products.map((product) => ({
             path: `/products/${encodeURIComponent(product.slug)}`,
             changefreq: "monthly" as const,

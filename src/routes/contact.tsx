@@ -4,10 +4,11 @@ import { useState, type FormEvent } from "react";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Privorn" },
+      { title: "Contact — Privorn" },
       {
         name: "description",
-        content: "Tell Privorn about your project: custom software, websites, AI chatbots, automation or integrations.",
+        content:
+          "Tell Privorn about your project: custom software, websites, AI chatbots, automation or integrations.",
       },
       { property: "og:title", content: "Contact Privorn" },
       { property: "og:description", content: "Start a project with the Privorn team." },
@@ -26,8 +27,9 @@ const serviceOptions = [
 ];
 
 const fieldClass =
-  "mt-2 w-full rounded-md border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:ring-1 focus:ring-primary";
-const labelClass = "block text-xs font-medium uppercase tracking-widest text-muted-foreground";
+  "mt-2 w-full rounded-sm border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary";
+const labelClass =
+  "block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground";
 
 function Contact() {
   const [sent, setSent] = useState(false);
@@ -39,49 +41,94 @@ function Contact() {
 
   return (
     <>
-      <section className="border-b border-hairline py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <p className="inline-flex items-center gap-3 font-display text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="h-px w-8 bg-primary" aria-hidden="true" />
+      <section className="border-b border-hairline pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
             Contact
           </p>
-          <h1 className="mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-foreground lg:text-6xl">
-            Tell us about your project.
+          <h1
+            className="enter-up mt-6 max-w-[16ch] text-balance font-display text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-6xl lg:text-[4.5rem]"
+            style={{ "--enter-delay": "60ms" } as React.CSSProperties}
+          >
+            Tell us what you're <span className="text-primary">building.</span>
           </h1>
+          <div
+            className="enter-up mt-8 grid gap-6 border-t border-hairline pt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
+            style={{ "--enter-delay": "140ms" } as React.CSSProperties}
+          >
+            <p className="max-w-[54ch] text-pretty text-base leading-8 text-muted-foreground sm:text-lg">
+              A short note is enough. Tell us what you're trying to solve and we'll reply with
+              practical next steps.
+            </p>
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+              Accra, Ghana <span className="mx-2 text-primary">/</span> Remote-friendly
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="light-section py-14">
-        <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[1.4fr_1fr] lg:px-8">
-          <form onSubmit={onSubmit} className="space-y-6">
-            <div className="grid gap-6 sm:grid-cols-2">
+      <section className="border-b border-hairline bg-primary py-12 sm:py-14 lg:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <p className="text-pretty font-display text-2xl font-semibold leading-[1.28] tracking-tight text-primary-foreground sm:text-3xl lg:text-4xl">
+            Direct conversation, honest advice, no runaround.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-20 lg:px-8">
+          <form onSubmit={onSubmit} className="space-y-7">
+            <div className="grid gap-7 sm:grid-cols-2">
               <div>
                 <label className={labelClass} htmlFor="name">
                   Name
                 </label>
-                <input id="name" name="name" required placeholder="Your full name" className={fieldClass} />
+                <input
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="Your full name"
+                  className={fieldClass}
+                />
               </div>
               <div>
                 <label className={labelClass} htmlFor="email">
                   Email
                 </label>
-                <input id="email" name="email" type="email" required placeholder="you@company.com" className={fieldClass} />
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@company.com"
+                  className={fieldClass}
+                />
               </div>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-7 sm:grid-cols-2">
               <div>
                 <label className={labelClass} htmlFor="company">
-                  Company name
+                  Company
                 </label>
-                <input id="company" name="company" placeholder="Company or organization" className={fieldClass} />
+                <input
+                  id="company"
+                  name="company"
+                  placeholder="Company or organization"
+                  className={fieldClass}
+                />
               </div>
               <div>
                 <label className={labelClass} htmlFor="service">
-                  Type of service needed
+                  Service
                 </label>
-                <select id="service" name="service" defaultValue={serviceOptions[0]} className={fieldClass}>
+                <select
+                  id="service"
+                  name="service"
+                  defaultValue={serviceOptions[0]}
+                  className={fieldClass}
+                >
                   {serviceOptions.map((option) => (
-                    <option key={option} value={option} className="bg-surface">
+                    <option key={option} value={option}>
                       {option}
                     </option>
                   ))}
@@ -90,7 +137,7 @@ function Contact() {
             </div>
             <div>
               <label className={labelClass} htmlFor="description">
-                Project description
+                Project details
               </label>
               <textarea
                 id="description"
@@ -101,41 +148,51 @@ function Contact() {
                 className={fieldClass}
               />
             </div>
-            <button
-              type="submit"
-              className="btn-cta rounded-sm bg-primary px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary-hover"
-            >
-              Submit
-            </button>
-            {sent && (
-              <p className="text-sm text-success" role="status">
-                Thanks — your message has been recorded. Our team will be in touch.
-              </p>
-            )}
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <button
+                type="submit"
+                className="btn-cta min-h-12 rounded-sm bg-primary px-8 text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground hover:bg-primary-hover"
+              >
+                Send message
+              </button>
+              {sent && (
+                <p className="text-sm text-success" role="status">
+                  Thanks — your message has been recorded. Our team will be in touch.
+                </p>
+              )}
+            </div>
           </form>
 
-          <aside className="space-y-10">
-            <div>
-              <h2 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Email</h2>
-              <a
-                href="mailto:hello@privorn.com"
-                className="mt-2 inline-block text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                hello@privorn.com
-              </a>
-            </div>
-            <div>
-              <h2 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Phone</h2>
-              <a
-                href="tel:+233592787726"
-                className="mt-2 inline-block text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                +233 (59) 278-7726
-              </a>
-            </div>
-            <div>
-              <h2 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Business location</h2>
-              <p className="mt-2 text-foreground">Nungua, Accra</p>
+          <aside className="border-t border-hairline pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+            <div className="divide-y divide-hairline">
+              <div className="py-6 first:pt-0">
+                <h2 className={labelClass}>Email</h2>
+                <a
+                  href="mailto:dev.privorn@gmail.com"
+                  className="mt-3 inline-block text-base font-medium text-foreground transition-colors hover:text-primary"
+                >
+                  dev.privorn@gmail.com
+                </a>
+              </div>
+              <div className="py-6">
+                <h2 className={labelClass}>Phone</h2>
+                <a
+                  href="tel:+233592787726"
+                  className="mt-3 inline-block text-base font-medium text-foreground transition-colors hover:text-primary"
+                >
+                  +233 (59) 278-7726
+                </a>
+              </div>
+              <div className="py-6">
+                <h2 className={labelClass}>Location</h2>
+                <p className="mt-3 text-base font-medium text-foreground">Nungua, Accra</p>
+              </div>
+              <div className="py-6">
+                <h2 className={labelClass}>Working hours</h2>
+                <p className="mt-3 text-base font-medium text-foreground">
+                  Mon – Fri, 9am – 6pm GMT
+                </p>
+              </div>
             </div>
           </aside>
         </div>

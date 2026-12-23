@@ -60,6 +60,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/work" className={linkClass}>
+                  Selected work
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className={linkClass}>
                   Contact
                 </Link>
@@ -72,8 +77,8 @@ export function SiteFooter() {
             </h4>
             <ul className="mt-5 space-y-3 text-sm text-nav-muted">
               <li>
-                <a href="mailto:hello@privorn.com" className="transition-colors hover:text-primary">
-                  hello@privorn.com
+                <a href="mailto:dev.privorn@gmail.com" className="transition-colors hover:text-primary">
+                  dev.privorn@gmail.com
                 </a>
               </li>
               <li>

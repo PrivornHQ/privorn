@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  ArrowUpRight,
   BrainCircuit,
   Code2,
   PanelsTopLeft,
@@ -9,6 +10,7 @@ import {
 } from "lucide-react";
 import heroImage from "@/assets/hero-devices.jpg";
 import { ProductRail } from "@/components/site/ProductRail";
+import { WorkRail } from "@/components/site/WorkRail";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/")({
@@ -20,7 +22,10 @@ export const Route = createFileRoute("/")({
         content:
           "Privorn builds software products, custom development, websites, AI solutions and business automation for organizations that want to operate smarter.",
       },
-      { property: "og:title", content: "Privorn — Modern Software Solutions for a Smarter Tomorrow" },
+      {
+        property: "og:title",
+        content: "Privorn — Modern Software Solutions for a Smarter Tomorrow",
+      },
       {
         property: "og:description",
         content:
@@ -34,8 +39,11 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-surface-alt via-surface to-surface py-12 sm:py-16 lg:py-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgb(49_197_217_/_10%),transparent_38%)]" aria-hidden="true" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-surface-alt via-surface to-surface pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgb(49_197_217_/_10%),transparent_38%)]"
+          aria-hidden="true"
+        />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:items-center lg:gap-12">
             <div className="min-w-0">
@@ -43,15 +51,14 @@ function Home() {
                 style={{ "--enter-delay": "0ms" } as React.CSSProperties}
                 className="enter-up inline-flex items-center gap-2.5 rounded-full bg-primary-light px-4 py-1.5 text-xs font-semibold text-primary sm:px-5 sm:text-sm"
               >
-                Build <span className="size-1 rounded-full bg-primary" aria-hidden="true" /> Automate{" "}
-                <span className="size-1 rounded-full bg-primary" aria-hidden="true" /> Grow
+                Build <span className="size-1 rounded-full bg-primary" aria-hidden="true" />{" "}
+                Automate <span className="size-1 rounded-full bg-primary" aria-hidden="true" /> Grow
               </span>
               <h1
                 style={{ "--enter-delay": "90ms" } as React.CSSProperties}
                 className="enter-up mt-5 text-balance font-display text-[2.15rem] font-bold leading-[1.12] tracking-tight text-ink min-[390px]:text-[2.4rem] sm:text-5xl lg:text-[3.4rem]"
               >
-                Modern Software Solutions for a{" "}
-                <span className="text-primary">Smarter</span>{" "}
+                Modern Software Solutions for a <span className="text-primary">Smarter</span>{" "}
                 <span
                   className="bg-clip-text text-transparent"
                   style={{
@@ -78,7 +85,12 @@ function Home() {
                   className="btn-cta group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-sm font-semibold text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
                 >
                   Get Started
-                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
                 </Link>
                 <a
                   href="#services"
@@ -96,8 +108,14 @@ function Home() {
                   { Icon: Workflow, t: "AI & Automation", d: "Simplify everyday work" },
                   { Icon: ShieldCheck, t: "Ongoing Support", d: "Support beyond launch" },
                 ].map((f) => (
-                  <div key={f.t} className="flex items-center gap-3 sm:border-l sm:border-border sm:px-4 sm:first:border-l-0 sm:first:pl-0">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-light text-primary" aria-hidden="true">
+                  <div
+                    key={f.t}
+                    className="flex items-center gap-3 sm:border-l sm:border-border sm:px-4 sm:first:border-l-0 sm:first:pl-0"
+                  >
+                    <span
+                      className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-light text-primary"
+                      aria-hidden="true"
+                    >
                       <f.Icon className="size-5" strokeWidth={1.8} />
                     </span>
                     <span>
@@ -120,17 +138,31 @@ function Home() {
                 className="h-auto w-full rounded-2xl object-cover sm:rounded-3xl"
               />
               <div className="absolute right-[3%] top-[5%] hidden max-w-[13rem] items-start gap-3 rounded-xl border border-border/70 bg-surface p-4 shadow-[0_18px_40px_-24px_rgb(31_41_55_/_35%)] sm:flex">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-light text-primary" aria-hidden="true"><BrainCircuit className="size-5" /></span>
+                <span
+                  className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-light text-primary"
+                  aria-hidden="true"
+                >
+                  <BrainCircuit className="size-5" />
+                </span>
                 <span>
                   <span className="block text-sm font-medium text-ink">Smarter Systems</span>
-                  <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">Automate your workflow and save time.</span>
+                  <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">
+                    Automate your workflow and save time.
+                  </span>
                 </span>
               </div>
               <div className="absolute bottom-[6%] left-[2%] hidden max-w-[13rem] items-start gap-3 rounded-xl border border-border/70 bg-surface p-4 shadow-[0_18px_40px_-24px_rgb(31_41_55_/_35%)] sm:flex">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-secondary-accent" aria-hidden="true"><ArrowRight className="size-5" /></span>
+                <span
+                  className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-secondary-accent"
+                  aria-hidden="true"
+                >
+                  <ArrowRight className="size-5" />
+                </span>
                 <span>
                   <span className="block text-sm font-medium text-ink">Real Results</span>
-                  <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">Technology that drives your business forward.</span>
+                  <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">
+                    Technology that drives your business forward.
+                  </span>
                 </span>
               </div>
             </div>
@@ -141,8 +173,12 @@ function Home() {
       <section id="services" className="scroll-mt-20 bg-surface-alt py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Our Services</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink lg:text-4xl">What We Do</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+              Our Services
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink lg:text-4xl">
+              What We Do
+            </h2>
             <p className="mx-auto mt-4 max-w-[52ch] text-sm leading-6 text-muted-foreground">
               Practical software and digital services that help organizations work with greater
               clarity and confidence.
@@ -153,35 +189,57 @@ function Home() {
               {
                 Icon: Code2,
                 title: "Custom Software Development",
-                description: "Web-based business systems and internal tools designed around your operation.",
+                description:
+                  "Web-based business systems and internal tools designed around your operation.",
+                slug: "custom-software-development",
               },
               {
                 Icon: BrainCircuit,
                 title: "AI & Business Automation",
                 description: "Useful AI assistants and automated workflows for repetitive work.",
+                slug: "ai-and-chatbots",
               },
               {
                 Icon: PanelsTopLeft,
                 title: "Websites & Web Applications",
                 description: "Fast, accessible websites, customer portals and dashboards.",
+                slug: "websites-and-web-applications",
               },
               {
                 Icon: Workflow,
                 title: "Integration & Technology Consulting",
-                description: "Connected tools and practical technical guidance for your next steps.",
+                description:
+                  "Connected tools and practical technical guidance for your next steps.",
+                slug: "technology-consulting",
               },
             ].map((s, i) => (
-              <Reveal key={s.title} delay={i * 70} className="lift-card flex h-full flex-col rounded-xl border border-border bg-surface p-6">
-                <span className={`grid size-11 place-items-center rounded-lg ${i % 2 === 0 ? "bg-primary-light text-primary" : "bg-accent text-secondary-accent"}`} aria-hidden="true">
+              <Reveal
+                key={s.title}
+                delay={i * 70}
+                className="lift-card flex h-full flex-col rounded-xl border border-border bg-surface p-6"
+              >
+                <span
+                  className={`grid size-11 place-items-center rounded-lg ${i % 2 === 0 ? "bg-primary-light text-primary" : "bg-accent text-secondary-accent"}`}
+                  aria-hidden="true"
+                >
                   <s.Icon className="size-5" strokeWidth={1.8} />
                 </span>
-                <h3 className="mt-5 font-display text-lg font-semibold leading-snug text-ink">{s.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{s.description}</p>
+                <h3 className="mt-5 font-display text-lg font-semibold leading-snug text-ink">
+                  {s.title}
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">
+                  {s.description}
+                </p>
                 <Link
                   to="/services"
+                  hash={s.slug}
                   className="group mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
                 >
-                  Learn More <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  Learn more{" "}
+                  <ArrowRight
+                    className="size-4 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
               </Reveal>
             ))}
@@ -192,8 +250,12 @@ function Home() {
       <section className="border-b border-hairline bg-surface py-14 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[1fr_2fr] lg:items-center lg:px-8">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Why Privorn</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink">Your Vision, Our Technology</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+              Why Privorn
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink">
+              Your Vision, Our Technology
+            </h2>
           </Reveal>
           <div className="grid gap-6 sm:grid-cols-3">
             {[
@@ -214,7 +276,10 @@ function Home() {
               },
             ].map((w, i) => (
               <Reveal key={w.t} delay={i * 70} className="flex items-start gap-3">
-                <span className={`grid size-12 shrink-0 place-items-center rounded-full ${i === 1 ? "bg-accent text-secondary-accent" : "bg-primary-light text-primary"}`} aria-hidden="true">
+                <span
+                  className={`grid size-12 shrink-0 place-items-center rounded-full ${i === 1 ? "bg-accent text-secondary-accent" : "bg-primary-light text-primary"}`}
+                  aria-hidden="true"
+                >
                   <w.Icon className="size-5" strokeWidth={1.8} />
                 </span>
                 <span>
@@ -229,43 +294,49 @@ function Home() {
 
       <ProductRail />
 
+      <WorkRail />
+
       <section className="light-section border-b border-hairline bg-surface py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <Reveal className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.22em] text-primary">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
                 About Privorn
               </p>
-              <h2 className="mt-4 font-display text-3xl font-medium tracking-tight text-foreground lg:text-4xl">
-                A studio for software that has to last.
+              <h2 className="mt-4 max-w-[14ch] font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem] lg:leading-[1.1]">
+                A studio for software that <span className="text-primary">has to last.</span>
               </h2>
             </div>
             <div>
-              <p className="text-pretty text-lg leading-relaxed text-foreground/90">
+              <p className="max-w-[46ch] text-pretty text-base leading-8 text-muted-foreground sm:text-lg">
                 We develop our own products while engineering custom solutions around how each
                 organization actually operates — not how a template assumes it should.
               </p>
               <Link
                 to="/about"
-                className="mt-8 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground transition-colors hover:text-primary"
+                className="group mt-7 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground transition-colors hover:text-primary"
               >
-                Learn more about us <span aria-hidden="true">→</span>
+                More about us
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </Reveal>
 
-          <dl className="mt-16 grid gap-8 border-t border-hairline pt-10 sm:grid-cols-4">
+          <dl className="mt-14 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-4">
             {[
               { value: "03", label: "Products in the line" },
               { value: "06", label: "Service capabilities" },
               { value: "100%", label: "Deployments with training" },
               { value: "24/7", label: "Support after launch" },
             ].map((stat, i) => (
-              <Reveal key={stat.label} delay={i * 80}>
-                <dt className="font-display text-3xl font-semibold tracking-tight text-primary">
+              <Reveal key={stat.label} delay={i * 80} className="bg-surface p-6 sm:p-7">
+                <dt className="font-display text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
                   {stat.value}
                 </dt>
-                <dd className="mt-2 text-sm text-muted-foreground">{stat.label}</dd>
+                <dd className="mt-2 text-xs leading-5 text-muted-foreground">{stat.label}</dd>
               </Reveal>
             ))}
           </dl>
@@ -274,54 +345,53 @@ function Home() {
 
       <section className="light-section border-t border-primary/10 bg-primary-soft py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+          <Reveal className="grid gap-6 border-b border-primary/15 pb-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.22em] text-primary">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
                 How we work
               </p>
-              <h2 className="mt-4 max-w-[14ch] font-display text-3xl font-medium tracking-tight text-foreground lg:text-4xl">
+              <h2 className="mt-4 max-w-[16ch] font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem] lg:leading-[1.1]">
                 A clear path from first conversation to useful software.
               </h2>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                {
-                  n: "01",
-                  title: "Understand",
-                  body: "We learn how your business works, where time is lost and what success should look like.",
-                },
-                {
-                  n: "02",
-                  title: "Shape",
-                  body: "We turn the opportunity into a practical scope, interface and delivery plan before building.",
-                },
-                {
-                  n: "03",
-                  title: "Build",
-                  body: "You see working software early, with decisions kept visible and feedback built into the process.",
-                },
-                {
-                  n: "04",
-                  title: "Stay close",
-                  body: "After launch, we improve, support and extend the system as your business changes.",
-                },
-              ].map((step, i) => (
-                <Reveal
-                  key={step.n}
-                  delay={i * 70}
-                  className="rounded-lg border border-primary/10 bg-surface p-7 shadow-[0_18px_44px_-42px_rgb(126_87_194_/_22%)]"
-                >
-                  <span className="font-display text-xs tracking-[0.16em] text-primary">
-                    {step.n}
-                  </span>
-                  <h3 className="mt-7 font-display text-lg font-medium text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-                </Reveal>
-              ))}
-            </div>
+            <p className="max-w-[42ch] text-pretty text-sm leading-7 text-muted-foreground lg:justify-self-end">
+              Four steps, visible at every stage, with no surprises along the way.
+            </p>
           </Reveal>
+          <div className="grid gap-px bg-primary/15 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                n: "01",
+                title: "Understand",
+                body: "We learn how your business works, where time is lost and what success should look like.",
+              },
+              {
+                n: "02",
+                title: "Shape",
+                body: "We turn the opportunity into a practical scope, interface and delivery plan before building.",
+              },
+              {
+                n: "03",
+                title: "Build",
+                body: "You see working software early, with decisions kept visible and feedback built into the process.",
+              },
+              {
+                n: "04",
+                title: "Stay close",
+                body: "After launch, we improve, support and extend the system as your business changes.",
+              },
+            ].map((step, i) => (
+              <Reveal key={step.n} delay={i * 70} className="bg-primary-soft p-6 sm:p-8">
+                <span className="font-display text-xs font-semibold tracking-[0.18em] text-primary">
+                  {step.n}
+                </span>
+                <h3 className="mt-8 font-display text-lg font-semibold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{step.body}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
