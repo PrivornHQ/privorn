@@ -5,7 +5,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { WorkSlideshow } from "@/components/site/WorkSlideshow";
 
 export function WorkRail() {
-  const featured = clientProjects.slice(0, 3);
+  const featured = clientProjects.slice(0, 2);
 
   return (
     <section className="border-b border-hairline bg-surface-alt py-20 sm:py-24 lg:py-28">
@@ -31,7 +31,7 @@ export function WorkRail() {
           </Link>
         </Reveal>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           {featured.map((project, i) => (
             <Reveal key={project.name + i} delay={i * 80} className="h-full">
               <div className="group flex h-full flex-col overflow-hidden rounded-md border border-primary/15 bg-surface transition-[border-color,box-shadow] duration-300 hover:border-primary/35 hover:shadow-[0_20px_40px_-34px_rgb(126_87_194_/_30%)]">
