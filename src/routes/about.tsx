@@ -91,29 +91,27 @@ function About() {
 
       <section className="border-b border-hairline bg-surface py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16 lg:px-8">
-          <Reveal>
-            <figure className="mx-auto max-w-[28rem] lg:mx-0">
-              <div className="overflow-hidden rounded-sm border border-primary/15 bg-primary-soft/40 p-2">
-                <img
-                  src={ceoImage}
-                  alt="Portrait of the CEO of Privorn"
-                  width={960}
-                  height={1200}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/5] w-full rounded-[2px] object-cover object-[center_20%] grayscale-[12%]"
-                />
-              </div>
-              <figcaption className="mt-4 border-l border-primary/30 pl-4">
-                <p className="font-display text-lg font-semibold tracking-tight text-foreground">
-                  Chief Executive Officer
-                </p>
-                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
-                  Privorn
-                </p>
-              </figcaption>
-            </figure>
-          </Reveal>
+          <figure className="mx-auto w-full max-w-[28rem] lg:mx-0">
+            <div className="overflow-hidden rounded-sm border border-primary/15 bg-primary-soft/40 p-2">
+              <img
+                src={ceoImage}
+                alt="Portrait of the CEO of Privorn"
+                width={960}
+                height={1200}
+                loading="eager"
+                decoding="async"
+                className="aspect-[4/5] w-full rounded-[2px] object-cover object-[center_20%] grayscale-[12%]"
+              />
+            </div>
+            <figcaption className="mt-4 border-l border-primary/30 pl-4">
+              <p className="font-display text-lg font-semibold tracking-tight text-foreground">
+                Chief Executive Officer
+              </p>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+                Privorn
+              </p>
+            </figcaption>
+          </figure>
 
           <Reveal delay={80}>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
