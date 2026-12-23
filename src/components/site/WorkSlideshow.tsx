@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 type WorkSlideshowProps = {
   images: string[];
   name: string;
+  compact?: boolean;
 };
 
-export function WorkSlideshow({ images, name }: WorkSlideshowProps) {
+export function WorkSlideshow({ images, name, compact = false }: WorkSlideshowProps) {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const total = images.length;
@@ -37,13 +38,23 @@ export function WorkSlideshow({ images, name }: WorkSlideshowProps) {
           aria-label={`Open ${name} image ${index + 1} larger`}
           className="block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
         >
-          <div className="max-h-[360px] overflow-hidden bg-[#f2f4f7] p-3 sm:max-h-[440px] sm:p-4">
+          <div
+            className={
+              compact
+                ? "max-h-[180px] overflow-hidden bg-[#f2f4f7] p-2 sm:max-h-[210px]"
+                : "max-h-[260px] overflow-hidden bg-[#f2f4f7] p-3 sm:max-h-[320px]"
+            }
+          >
             <img
               src={current}
               alt={`${name} screenshot ${index + 1}`}
               loading="lazy"
               decoding="async"
-              className="mx-auto h-full max-h-[336px] w-full object-contain transition-transform duration-500 group-hover/slides:scale-[1.02] sm:max-h-[408px]"
+              className={
+                compact
+                  ? "mx-auto h-full max-h-[164px] w-full object-contain transition-transform duration-500 group-hover/slides:scale-[1.02] sm:max-h-[194px]"
+                  : "mx-auto h-full max-h-[236px] w-full object-contain transition-transform duration-500 group-hover/slides:scale-[1.02] sm:max-h-[296px]"
+              }
             />
           </div>
         </button>

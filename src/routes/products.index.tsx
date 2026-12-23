@@ -40,7 +40,7 @@ function ProductsIndex() {
       </section>
 
       <section className="light-section bg-primary-soft py-16 lg:py-20">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-2 lg:px-8 xl:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-4 px-6 md:grid-cols-3 lg:px-8">
           {products.map((product, i) => (
             <Reveal key={product.slug} delay={i * 90} className="h-full">
               <SimpleProductCard product={product} heading="h2" />

@@ -65,17 +65,17 @@ function WorkIndex() {
       </section>
 
       <section className="py-16 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-6 md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-6 md:grid-cols-2 xl:grid-cols-3">
           {clientProjects.map((project, i) => (
-            <Reveal key={project.name + i} delay={(i % 2) * 80}>
-              <article className="group overflow-hidden rounded-lg border border-primary/15 bg-surface transition-[border-color,box-shadow] duration-300 hover:border-primary/35 hover:shadow-[0_24px_50px_-38px_rgb(126_87_194_/_28%)]">
-                <WorkSlideshow images={project.images} name={project.name} />
-                <div className="flex items-start justify-between gap-4 border-t border-hairline px-5 py-5">
+            <Reveal key={project.name + i} delay={(i % 3) * 70}>
+              <article className="group overflow-hidden rounded-md border border-primary/15 bg-surface transition-[border-color,box-shadow] duration-300 hover:border-primary/35 hover:shadow-[0_20px_40px_-34px_rgb(126_87_194_/_30%)]">
+                <WorkSlideshow images={project.images} name={project.name} compact />
+                <div className="flex items-start justify-between gap-3 border-t border-hairline px-4 py-4">
                   <div>
-                    <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                    <h2 className="font-display text-base font-semibold tracking-tight text-foreground">
                       {project.name}
                     </h2>
-                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                    <p className="mt-1 text-xs leading-5 text-muted-foreground">
                       {project.summary}
                     </p>
                   </div>
@@ -84,11 +84,11 @@ function WorkIndex() {
                       href={project.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/link mt-0.5 inline-flex min-h-11 shrink-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-primary-deep"
+                      className="group/link mt-0.5 inline-flex min-h-8 shrink-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary transition-colors hover:text-primary-deep"
                     >
                       Visit
                       <ArrowUpRight
-                        className="size-3.5 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                        className="size-3 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
                         aria-hidden="true"
                       />
                     </a>
