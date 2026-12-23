@@ -35,7 +35,7 @@ export function ProductRail() {
           </Link>
         </Reveal>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {products.map((product, i) => (
             <Reveal key={product.slug} delay={i * 90} className="h-full">
               <SimpleProductCard product={product} />
