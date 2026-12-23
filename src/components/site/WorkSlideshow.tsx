@@ -41,8 +41,8 @@ export function WorkSlideshow({ images, name, compact = false }: WorkSlideshowPr
           <div
             className={
               compact
-                ? "max-h-[180px] overflow-hidden bg-[#f2f4f7] p-2 sm:max-h-[210px]"
-                : "max-h-[260px] overflow-hidden bg-[#f2f4f7] p-3 sm:max-h-[320px]"
+                ? "max-h-[240px] overflow-hidden bg-[#f2f4f7] p-2 sm:max-h-[280px]"
+                : "max-h-[320px] overflow-hidden bg-[#f2f4f7] p-3 sm:max-h-[400px]"
             }
           >
             <img
@@ -52,8 +52,8 @@ export function WorkSlideshow({ images, name, compact = false }: WorkSlideshowPr
               decoding="async"
               className={
                 compact
-                  ? "mx-auto h-full max-h-[164px] w-full object-contain transition-transform duration-500 group-hover/slides:scale-[1.02] sm:max-h-[194px]"
-                  : "mx-auto h-full max-h-[236px] w-full object-contain transition-transform duration-500 group-hover/slides:scale-[1.02] sm:max-h-[296px]"
+                  ? "mx-auto h-full max-h-[224px] w-full object-contain transition-transform duration-500 group-hover/slides:scale-[1.02] sm:max-h-[264px]"
+                  : "mx-auto h-full max-h-[296px] w-full object-contain transition-transform duration-500 group-hover/slides:scale-[1.02] sm:max-h-[376px]"
               }
             />
           </div>
