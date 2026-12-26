@@ -2,7 +2,7 @@
 import { ProductScreenshot } from "@/components/site/ProductScreenshot";
 import { WorkSlideshow } from "@/components/site/WorkSlideshow";
 import { getProduct } from "@/lib/products";
-import { SITE_URL } from "@/lib/site";
+import { SITE_ORG_ID, SITE_URL, SITE_WEB_ID } from "@/lib/site";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -31,11 +31,22 @@ export const Route = createFileRoute("/products/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Product",
-            name: product.name,
-            description: product.short,
+            "@type": "WebPage",
+            "@id": `${url}#webpage`,
             url,
-            brand: { "@type": "Brand", name: "Privorn" },
+            name: `${product.name} | Privorn`,
+            description: product.short,
+            isPartOf: { "@id": SITE_WEB_ID },
+            publisher: { "@id": SITE_ORG_ID },
+            about: {
+              "@type": "SoftwareApplication",
+              "@id": `${url}#software`,
+              name: product.name,
+              description: product.short,
+              url,
+              applicationCategory: "BusinessApplication",
+              publisher: { "@id": SITE_ORG_ID },
+            },
           }),
         },
       ],
