@@ -13,5 +13,5 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://privorn.lovable.app/sitemap.xml
+Sitemap: https://privorn.com/sitemap.xml
 

@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import { TikTokLink } from "@/components/site/TikTokLink";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -12,7 +14,9 @@ export const Route = createFileRoute("/contact")({
       },
       { property: "og:title", content: "Contact Privorn" },
       { property: "og:description", content: "Start a project with the Privorn team." },
+      { property: "og:url", content: `${SITE_URL}/contact` },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
   }),
   component: Contact,
 });
@@ -192,6 +196,12 @@ function Contact() {
                 <p className="mt-3 text-base font-medium text-foreground">
                   Mon – Fri, 9am – 6pm GMT
                 </p>
+              </div>
+              <div className="py-6">
+                <h2 className={labelClass}>Follow</h2>
+                <div className="mt-3">
+                  <TikTokLink className="inline-flex items-center gap-2 text-base font-medium text-foreground transition-colors hover:text-primary" />
+                </div>
               </div>
             </div>
           </aside>

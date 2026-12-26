@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { organizationSchema, webSiteSchema } from "../lib/site";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 
@@ -85,15 +86,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Privorn" },
       {
         name: "description",
-        content: "Privorn builds software products, custom systems, websites, AI solutions and business automation.",
+        content:
+          "Privorn builds custom software, web applications, AI solutions and business automation, alongside its own software products.",
       },
       { name: "author", content: "Privorn" },
-      { property: "og:title", content: "Privorn — Technology Built for Growth" },
+      {
+        property: "og:title",
+        content: "Privorn — Modern Software Solutions for a Smarter Tomorrow",
+      },
       {
         property: "og:description",
-        content: "Software products, custom development, AI solutions and automation for growing businesses.",
+        content:
+          "Software products, custom development, AI solutions and automation for growing businesses.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Privorn" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -108,6 +115,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify([organizationSchema, webSiteSchema]),
+      },
     ],
   }),
 

@@ -2,6 +2,7 @@ import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/services";
+import { SITE_ORG_ID, SITE_URL } from "@/lib/site";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/services")({
@@ -19,9 +20,9 @@ export const Route = createFileRoute("/services")({
         content:
           "Software, web, AI, automation, integration and consulting delivered by one accountable team.",
       },
-      { property: "og:url", content: "https://privorn.lovable.app/services" },
+      { property: "og:url", content: `${SITE_URL}/services` },
     ],
-    links: [{ rel: "canonical", href: "https://privorn.lovable.app/services" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/services` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -36,8 +37,8 @@ export const Route = createFileRoute("/services")({
               "@type": "Service",
               name: service.title,
               description: service.short,
-              provider: { "@type": "Organization", name: "Privorn" },
-              url: "https://privorn.lovable.app/services",
+              provider: { "@id": SITE_ORG_ID },
+              url: `${SITE_URL}/services`,
             },
           })),
         }),

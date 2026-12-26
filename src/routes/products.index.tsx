@@ -2,11 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { products } from "@/lib/products";
 import { SimpleProductCard } from "@/components/site/SimpleProductCard";
 import { Reveal } from "@/components/site/Reveal";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/products/")({
   head: () => ({
     meta: [
-      { title: "Privorn" },
+      { title: "Products | Privorn" },
       {
         name: "description",
         content: "Explore Privorn's software products: PrivoPOS, PrivoSchool and PrivoPharm.",
@@ -16,7 +17,9 @@ export const Route = createFileRoute("/products/")({
         property: "og:description",
         content: "Software products built in-house and proven in production.",
       },
+      { property: "og:url", content: `${SITE_URL}/products` },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/products` }],
   }),
   component: ProductsIndex,
 });

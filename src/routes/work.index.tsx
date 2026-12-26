@@ -4,6 +4,7 @@ import { clientProjects } from "@/lib/client-work";
 import { products } from "@/lib/products";
 import { Reveal } from "@/components/site/Reveal";
 import { WorkSlideshow } from "@/components/site/WorkSlideshow";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -18,7 +19,9 @@ export const Route = createFileRoute("/work/")({
         property: "og:description",
         content: "Real websites and systems built for client organizations.",
       },
+      { property: "og:url", content: `${SITE_URL}/work` },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/work` }],
   }),
   component: WorkIndex,
 });

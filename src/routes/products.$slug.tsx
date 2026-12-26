@@ -2,6 +2,7 @@
 import { ProductScreenshot } from "@/components/site/ProductScreenshot";
 import { WorkSlideshow } from "@/components/site/WorkSlideshow";
 import { getProduct } from "@/lib/products";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -14,10 +15,10 @@ export const Route = createFileRoute("/products/$slug")({
       return { meta: [{ title: "Privorn" }, { name: "robots", content: "noindex" }] };
     }
     const { product } = loaderData;
-    const url = `https://privorn.lovable.app/products/${params.slug}`;
+    const url = `${SITE_URL}/products/${params.slug}`;
     return {
       meta: [
-        { title: "Privorn" },
+        { title: `${product.name} | Privorn` },
         { name: "description", content: product.short },
         { property: "og:title", content: `${product.name} | Privorn` },
         { property: "og:description", content: product.short },

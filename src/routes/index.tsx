@@ -12,6 +12,7 @@ import heroImage from "@/assets/hero-devices.jpg";
 import { ProductRail } from "@/components/site/ProductRail";
 import { WorkRail } from "@/components/site/WorkRail";
 import { Reveal } from "@/components/site/Reveal";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Privorn builds software products, custom development, websites, AI solutions and business automation for organizations that want to operate smarter.",
+          "Privorn builds custom software, web applications, AI solutions and business automation, alongside its own software products, for organizations that want to operate smarter.",
       },
       {
         property: "og:title",
@@ -29,9 +30,11 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Software products, custom development, AI solutions and automation for growing businesses.",
+          "Custom software, web development, AI solutions and business automation from Privorn.",
       },
+      { property: "og:url", content: `${SITE_URL}/` },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
   component: Home,
 });

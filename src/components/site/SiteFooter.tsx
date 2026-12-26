@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/site/BrandLogo";
+import { TikTokLink } from "@/components/site/TikTokLink";
 import { products } from "@/lib/products";
 
 const linkClass = "text-sm text-nav-muted transition-colors hover:text-primary";
@@ -88,6 +89,14 @@ export function SiteFooter() {
               </li>
               <li>Nungua, Accra</li>
             </ul>
+            <div className="mt-7">
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+                Follow
+              </h4>
+              <div className="mt-4">
+                <TikTokLink className={`${linkClass} inline-flex items-center gap-2`} />
+              </div>
+            </div>
           </div>
         </div>
         <div className="flex flex-col justify-between gap-3 py-6 text-xs text-nav-muted md:flex-row md:items-center">
