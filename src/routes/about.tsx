@@ -1,12 +1,11 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import ceoImage from "@/assets/ceo.jpeg";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About | Privorn" },
+      { title: "About — Privorn" },
       {
         name: "description",
         content:
@@ -89,54 +88,11 @@ function About() {
         </div>
       </section>
 
-      <section className="border-b border-hairline bg-surface py-16 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16 lg:px-8">
-          <figure className="mx-auto w-full max-w-[28rem] lg:mx-0">
-            <div className="overflow-hidden rounded-sm border border-primary/15 bg-primary-soft/40 p-2">
-              <img
-                src={ceoImage}
-                alt="Portrait of the CEO of Privorn"
-                width={960}
-                height={1200}
-                loading="eager"
-                decoding="async"
-                className="aspect-[4/5] w-full rounded-[2px] object-cover object-[center_20%] grayscale-[12%]"
-              />
-            </div>
-            <figcaption className="mt-4 border-l border-primary/30 pl-4">
-              <p className="font-display text-lg font-semibold tracking-tight text-foreground">
-                Chief Executive Officer
-              </p>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
-                Privorn
-              </p>
-            </figcaption>
-          </figure>
-
-          <Reveal delay={80}>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-              Leadership
-            </p>
-            <h2 className="mt-4 max-w-[16ch] font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Built with care, led with purpose.
-            </h2>
-            <p className="mt-6 max-w-[52ch] text-pretty text-base leading-8 text-muted-foreground">
-              Privorn is led with a clear focus: build software that solves real problems, respects
-              the people who use it, and stays dependable long after launch.
-            </p>
-            <p className="mt-5 max-w-[52ch] text-pretty text-base leading-8 text-muted-foreground">
-              That means listening first, making practical decisions, and taking responsibility for
-              the quality of every product and client system we put our name on.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="border-b border-hairline bg-primary py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal>
             <p className="text-pretty font-display text-2xl font-semibold leading-[1.28] tracking-tight text-primary-foreground sm:text-4xl lg:text-[2.9rem] lg:leading-[1.2]">
-              "Good software should feel like it was always meant to be there."
+              “Good software should feel like it was always meant to be there.”
             </p>
             <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
               How we think about the work
