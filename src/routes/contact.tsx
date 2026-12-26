@@ -1,22 +1,54 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { TikTokLink } from "@/components/site/TikTokLink";
-import { SITE_URL } from "@/lib/site";
+import {
+  SITE_EMAIL,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_PHONE,
+  SITE_PHONE_DISPLAY,
+  SITE_SOCIAL_IMAGE_URL,
+  SITE_URL,
+  SITE_WEB_ID,
+} from "@/lib/site";
+
+const CONTACT_DESCRIPTION =
+  "Contact Privorn about custom software, websites, AI chatbots, automation, or integrations.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Privorn" },
+      { title: `Contact - ${SITE_NAME}` },
       {
         name: "description",
-        content:
-          "Tell Privorn about your project: custom software, websites, AI chatbots, automation or integrations.",
+        content: CONTACT_DESCRIPTION,
       },
-      { property: "og:title", content: "Contact Privorn" },
-      { property: "og:description", content: "Start a project with the Privorn team." },
+      { property: "og:title", content: `Contact ${SITE_NAME}` },
+      { property: "og:description", content: CONTACT_DESCRIPTION },
       { property: "og:url", content: `${SITE_URL}/contact` },
+      { property: "og:image", content: SITE_SOCIAL_IMAGE_URL },
+      { name: "twitter:title", content: `Contact ${SITE_NAME}` },
+      { name: "twitter:description", content: CONTACT_DESCRIPTION },
+      { name: "twitter:image", content: SITE_SOCIAL_IMAGE_URL },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "@id": `${SITE_URL}/contact#webpage`,
+          url: `${SITE_URL}/contact`,
+          name: `Contact ${SITE_NAME}`,
+          description: CONTACT_DESCRIPTION,
+          isPartOf: { "@id": SITE_WEB_ID },
+          about: { "@id": SITE_ORG_ID },
+          publisher: { "@id": SITE_ORG_ID },
+          mainEntity: { "@id": SITE_ORG_ID },
+        }),
+      },
+    ],
   }),
   component: Contact,
 });
@@ -172,19 +204,19 @@ function Contact() {
               <div className="py-6 first:pt-0">
                 <h2 className={labelClass}>Email</h2>
                 <a
-                  href="mailto:dev.privorn@gmail.com"
+                  href={`mailto:${SITE_EMAIL}`}
                   className="mt-3 inline-block text-base font-medium text-foreground transition-colors hover:text-primary"
                 >
-                  dev.privorn@gmail.com
+                  {SITE_EMAIL}
                 </a>
               </div>
               <div className="py-6">
                 <h2 className={labelClass}>Phone</h2>
                 <a
-                  href="tel:+233592787726"
+                  href={`tel:${SITE_PHONE}`}
                   className="mt-3 inline-block text-base font-medium text-foreground transition-colors hover:text-primary"
                 >
-                  +233 (59) 278-7726
+                  {SITE_PHONE_DISPLAY}
                 </a>
               </div>
               <div className="py-6">

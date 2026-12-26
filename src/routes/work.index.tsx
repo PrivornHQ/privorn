@@ -4,22 +4,22 @@ import { clientProjects } from "@/lib/client-work";
 import { products } from "@/lib/products";
 import { Reveal } from "@/components/site/Reveal";
 import { WorkSlideshow } from "@/components/site/WorkSlideshow";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_SOCIAL_IMAGE_URL, SITE_URL } from "@/lib/site";
+
+const WORK_DESCRIPTION = "Websites and software Privorn has built for clients.";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
-      { title: "Selected Work | Privorn" },
-      {
-        name: "description",
-        content: "Websites and software Privorn has built for clients.",
-      },
-      { property: "og:title", content: "Selected Work | Privorn" },
-      {
-        property: "og:description",
-        content: "Real websites and systems built for client organizations.",
-      },
+      { title: `Selected Work | ${SITE_NAME}` },
+      { name: "description", content: WORK_DESCRIPTION },
+      { property: "og:title", content: `Selected Work | ${SITE_NAME}` },
+      { property: "og:description", content: WORK_DESCRIPTION },
       { property: "og:url", content: `${SITE_URL}/work` },
+      { property: "og:image", content: SITE_SOCIAL_IMAGE_URL },
+      { name: "twitter:title", content: `Selected Work | ${SITE_NAME}` },
+      { name: "twitter:description", content: WORK_DESCRIPTION },
+      { name: "twitter:image", content: SITE_SOCIAL_IMAGE_URL },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/work` }],
   }),

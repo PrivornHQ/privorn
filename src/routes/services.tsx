@@ -2,25 +2,30 @@ import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/services";
-import { SITE_ORG_ID, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_ORG_ID, SITE_SOCIAL_IMAGE_URL, SITE_URL } from "@/lib/site";
 import { Reveal } from "@/components/site/Reveal";
+
+const SERVICES_DESCRIPTION =
+  "Custom software development, websites and web applications, AI and chatbots, business automation, system integration and technology consulting by Privorn.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Privorn" },
+      { title: `Services - ${SITE_NAME}` },
       {
         name: "description",
-        content:
-          "Custom software development, websites and web applications, AI and chatbots, business automation, system integration and technology consulting.",
+        content: SERVICES_DESCRIPTION,
       },
-      { property: "og:title", content: "Privorn Services" },
+      { property: "og:title", content: `${SITE_NAME} Services` },
       {
         property: "og:description",
-        content:
-          "Software, web, AI, automation, integration and consulting delivered by one accountable team.",
+        content: SERVICES_DESCRIPTION,
       },
       { property: "og:url", content: `${SITE_URL}/services` },
+      { property: "og:image", content: SITE_SOCIAL_IMAGE_URL },
+      { name: "twitter:title", content: `${SITE_NAME} Services` },
+      { name: "twitter:description", content: SERVICES_DESCRIPTION },
+      { name: "twitter:image", content: SITE_SOCIAL_IMAGE_URL },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/services` }],
     scripts: [

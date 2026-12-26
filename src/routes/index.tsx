@@ -12,12 +12,12 @@ import heroImage from "@/assets/hero-devices.jpg";
 import { ProductRail } from "@/components/site/ProductRail";
 import { WorkRail } from "@/components/site/WorkRail";
 import { Reveal } from "@/components/site/Reveal";
-import { SITE_URL } from "@/lib/site";
+import { SITE_SOCIAL_IMAGE_URL, SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Privorn — Modern Software Solutions for a Smarter Tomorrow" },
+      { title: "Privorn - Modern Software Solutions for a Smarter Tomorrow" },
       {
         name: "description",
         content:
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "Privorn — Modern Software Solutions for a Smarter Tomorrow",
+        content: "Privorn - Modern Software Solutions for a Smarter Tomorrow",
       },
       {
         property: "og:description",
@@ -33,6 +33,17 @@ export const Route = createFileRoute("/")({
           "Custom software, web development, AI solutions and business automation from Privorn.",
       },
       { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: SITE_SOCIAL_IMAGE_URL },
+      {
+        name: "twitter:title",
+        content: "Privorn - Modern Software Solutions for a Smarter Tomorrow",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Custom software, web development, AI solutions and business automation from Privorn.",
+      },
+      { name: "twitter:image", content: SITE_SOCIAL_IMAGE_URL },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),

@@ -1,25 +1,51 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
-import { SITE_URL } from "@/lib/site";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_SOCIAL_IMAGE_URL,
+  SITE_URL,
+  SITE_WEB_ID,
+} from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Privorn" },
+      { title: `About - ${SITE_NAME}` },
       {
         name: "description",
-        content:
-          "Privorn is a technology company building its own software products and custom digital solutions for businesses and organizations.",
+        content: SITE_DESCRIPTION,
       },
-      { property: "og:title", content: "About Privorn" },
+      { property: "og:title", content: `About ${SITE_NAME}` },
       {
         property: "og:description",
-        content: "Who we are, our mission, our vision and how we build technology that lasts.",
+        content: SITE_DESCRIPTION,
       },
       { property: "og:url", content: `${SITE_URL}/about` },
+      { property: "og:image", content: SITE_SOCIAL_IMAGE_URL },
+      { name: "twitter:title", content: `About ${SITE_NAME}` },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: SITE_SOCIAL_IMAGE_URL },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "@id": `${SITE_URL}/about#webpage`,
+          url: `${SITE_URL}/about`,
+          name: `About ${SITE_NAME}`,
+          description: SITE_DESCRIPTION,
+          isPartOf: { "@id": SITE_WEB_ID },
+          about: { "@id": SITE_ORG_ID },
+          publisher: { "@id": SITE_ORG_ID },
+        }),
+      },
+    ],
   }),
   component: About,
 });

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { TikTokLink } from "@/components/site/TikTokLink";
 import { products } from "@/lib/products";
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
 const linkClass = "text-sm text-nav-muted transition-colors hover:text-primary";
 
@@ -78,13 +79,13 @@ export function SiteFooter() {
             </h4>
             <ul className="mt-5 space-y-3 text-sm text-nav-muted">
               <li>
-                <a href="mailto:dev.privorn@gmail.com" className="transition-colors hover:text-primary">
-                  dev.privorn@gmail.com
+                <a href={`mailto:${SITE_EMAIL}`} className="transition-colors hover:text-primary">
+                  {SITE_EMAIL}
                 </a>
               </li>
               <li>
-                <a href="tel:+233592787726" className="transition-colors hover:text-primary">
-                  +233 (59) 278-7726
+                <a href={`tel:${SITE_PHONE}`} className="transition-colors hover:text-primary">
+                  {SITE_PHONE_DISPLAY}
                 </a>
               </li>
               <li>Nungua, Accra</li>

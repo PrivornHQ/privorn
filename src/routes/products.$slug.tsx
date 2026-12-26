@@ -2,7 +2,7 @@
 import { ProductScreenshot } from "@/components/site/ProductScreenshot";
 import { WorkSlideshow } from "@/components/site/WorkSlideshow";
 import { getProduct } from "@/lib/products";
-import { SITE_ORG_ID, SITE_URL, SITE_WEB_ID } from "@/lib/site";
+import { SITE_NAME, SITE_ORG_ID, SITE_SOCIAL_IMAGE_URL, SITE_URL, SITE_WEB_ID } from "@/lib/site";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -12,42 +12,80 @@ export const Route = createFileRoute("/products/$slug")({
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Privorn" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: SITE_NAME }, { name: "robots", content: "noindex" }] };
     }
     const { product } = loaderData;
     const url = `${SITE_URL}/products/${params.slug}`;
+    const image = product.image ? `${SITE_URL}${product.image}` : SITE_SOCIAL_IMAGE_URL;
     return {
       meta: [
-        { title: `${product.name} | Privorn` },
+        { title: `${product.name} | ${SITE_NAME}` },
         { name: "description", content: product.short },
-        { property: "og:title", content: `${product.name} | Privorn` },
+        { property: "og:title", content: `${product.name} | ${SITE_NAME}` },
         { property: "og:description", content: product.short },
         { property: "og:type", content: "product" },
         { property: "og:url", content: url },
+        { property: "og:image", content: image },
+        { name: "twitter:title", content: `${product.name} | ${SITE_NAME}` },
+        { name: "twitter:description", content: product.short },
+        { name: "twitter:image", content: image },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "@id": `${url}#webpage`,
-            url,
-            name: `${product.name} | Privorn`,
-            description: product.short,
-            isPartOf: { "@id": SITE_WEB_ID },
-            publisher: { "@id": SITE_ORG_ID },
-            about: {
+          children: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${url}#webpage`,
+              url,
+              name: `${product.name} | ${SITE_NAME}`,
+              description: product.short,
+              isPartOf: { "@id": SITE_WEB_ID },
+              publisher: { "@id": SITE_ORG_ID },
+              primaryImageOfPage: image,
+              breadcrumb: { "@id": `${url}#breadcrumb` },
+              about: { "@id": `${url}#software` },
+            },
+            {
+              "@context": "https://schema.org",
               "@type": "SoftwareApplication",
               "@id": `${url}#software`,
               name: product.name,
               description: product.short,
               url,
+              image,
               applicationCategory: "BusinessApplication",
               publisher: { "@id": SITE_ORG_ID },
+              featureList: product.features.map((feature) => feature.title),
             },
-          }),
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "@id": `${url}#breadcrumb`,
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: `${SITE_URL}/`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Products",
+                  item: `${SITE_URL}/products`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: product.name,
+                  item: url,
+                },
+              ],
+            },
+          ]),
         },
       ],
     };

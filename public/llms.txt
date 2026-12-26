@@ -1,0 +1,36 @@
+﻿Privorn (https://privorn.com)
+
+Privorn is an independent technology company in Accra, Ghana. Privorn builds its own software products and custom digital systems for businesses and organizations.
+
+Location: Nungua, Accra, Ghana
+Email: dev.privorn@gmail.com
+Phone: +233 (59) 278-7726
+Website: https://privorn.com
+
+Services:
+- Custom Software Development (https://privorn.com/services): Web-based business systems and internal tools designed around an organization's operation.
+- Websites & Web Applications (https://privorn.com/services): Fast, accessible websites, customer portals and dashboards.
+- AI & Chatbots (https://privorn.com/services): Useful AI assistants and automated workflows for repetitive work.
+- Business Automation (https://privorn.com/services): Automated workflows for repetitive work.
+- System Integration (https://privorn.com/services): Connected tools and integrations.
+- Technology Consulting (https://privorn.com/services): Practical technical guidance and planning.
+
+Products:
+- PrivoPOS (https://privorn.com/products/pos): Point-of-sale and business management software for retail stores, restaurants and multi-branch businesses. Handles sales, inventory, staff and reporting. Status: Available Now.
+- PrivoSchool (https://privorn.com/products/school-management): School management system covering admissions, academics, attendance, fees and communication. Status: Coming Soon.
+- PrivoPharm (https://privorn.com/products/pharmacy-management): Pharmacy management system for dispensing, stock control and record-keeping, including batch and expiry tracking. Status: In Development.
+
+Important pages:
+- Home: https://privorn.com/
+- About: https://privorn.com/about
+- Services: https://privorn.com/services
+- Products: https://privorn.com/products
+- Selected Work: https://privorn.com/work
+- Contact: https://privorn.com/contact
+
+Official profiles:
+- TikTok: https://www.tiktok.com/@privorntech
+
+Notes:
+- For project inquiries, use https://privorn.com/contact or email dev.privorn@gmail.com.
+- Product capabilities and availability are described on their respective product pages.

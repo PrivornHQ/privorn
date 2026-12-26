@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { products } from "@/lib/products";
 import { SimpleProductCard } from "@/components/site/SimpleProductCard";
 import { Reveal } from "@/components/site/Reveal";
-import { SITE_URL } from "@/lib/site";
+import { SITE_SOCIAL_IMAGE_URL, SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/products/")({
   head: () => ({
@@ -18,6 +18,13 @@ export const Route = createFileRoute("/products/")({
         content: "Software products built in-house and proven in production.",
       },
       { property: "og:url", content: `${SITE_URL}/products` },
+      { property: "og:image", content: SITE_SOCIAL_IMAGE_URL },
+      { name: "twitter:title", content: "Privorn Products" },
+      {
+        name: "twitter:description",
+        content: "Software products built in-house and proven in production.",
+      },
+      { name: "twitter:image", content: SITE_SOCIAL_IMAGE_URL },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/products` }],
   }),

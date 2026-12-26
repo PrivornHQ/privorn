@@ -13,7 +13,14 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { organizationSchema, webSiteSchema } from "../lib/site";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_SOCIAL_IMAGE_URL,
+  SITE_URL,
+  organizationSchema,
+  webSiteSchema,
+} from "../lib/site";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 
@@ -83,25 +90,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Privorn" },
+      { title: SITE_NAME },
       {
         name: "description",
-        content:
-          "Privorn builds custom software, web applications, AI solutions and business automation, alongside its own software products.",
+        content: SITE_DESCRIPTION,
       },
-      { name: "author", content: "Privorn" },
+      { name: "author", content: SITE_NAME },
       {
         property: "og:title",
-        content: "Privorn — Modern Software Solutions for a Smarter Tomorrow",
+        content: `${SITE_NAME} - Modern Software Solutions for a Smarter Tomorrow`,
       },
       {
         property: "og:description",
-        content:
-          "Software products, custom development, AI solutions and automation for growing businesses.",
+        content: SITE_DESCRIPTION,
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Privorn" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: SITE_SOCIAL_IMAGE_URL },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: `${SITE_NAME} - Modern Software Solutions for a Smarter Tomorrow`,
+      },
+      {
+        name: "twitter:description",
+        content: SITE_DESCRIPTION,
+      },
+      { name: "twitter:image", content: SITE_SOCIAL_IMAGE_URL },
     ],
     links: [
       {
