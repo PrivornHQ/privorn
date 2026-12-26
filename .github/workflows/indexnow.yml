@@ -1,0 +1,40 @@
+﻿name: IndexNow (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (fetch/verify only; do not POST to IndexNow)"
+        required: false
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: indexnow-manual
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: Submit sitemap URLs to IndexNow
+    # Manual-only trigger; never runs on push/pull_request/page requests.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Submit URLs to IndexNow
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_HOST: privorn.com
+          INDEXNOW_SITEMAP: https://privorn.com/sitemap.xml
+          INDEXNOW_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node scripts/submit-indexnow.mjs
